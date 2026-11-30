@@ -1,0 +1,2 @@
+{"entry_id":"geom-7c4834f9c7083db03626","id":"annotation-000000000001","method":null,"observer":"demo-channel","reason":"expected concentration, not surprising","slot":"human_interest","status":"OBSERVED","timestamp":"2026-11-30T14:15:31.741915Z","value":false}
+{"entry_id":"geom-7c4834f9c7083db03626","id":"annotation-000000000002","method":null,"observer":"agent session","reason":"2D near-parallel pair with dot 0.9991; packing-tail instance worth compressing","slot":"ai_interest","status":"OBSERVED","timestamp":"2026-11-30T14:15:31.787961Z","value":true}
