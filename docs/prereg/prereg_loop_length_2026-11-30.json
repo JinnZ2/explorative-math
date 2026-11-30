@@ -1,0 +1,116 @@
+{
+  "prereg_version": "1",
+  "mode": "CONFIRM for L1-L4 and B1-B2; L5 is carried only and stays PROPOSED; anything else observed is EXPLORE",
+  "repo": "https://github.com/JinnZ2/explorative-math",
+  "repo_commit": "f3ae097f785f34d2e088533640e4f2b61f06cf7c (branch perplexity/wythoff-residual head, PR #6)",
+  "written_before_running": true,
+  "date": "2026-11-30",
+  "co_authored": "JinnZ2, Perplexity",
+  "question": "Does the compress -> leftover -> next compression loop end within a number of steps bounded by the rank of the space? Pointer, not a claim: Hilbert's syzygy theorem bounds the length of a minimal free resolution over a polynomial ring in n variables by n. The analogy is loose; this run tests only the counted version below.",
+  "definitions": {
+    "rank": "n, the dimension of the space the point sets live in (2, 3, 4, 5).",
+    "rule_menu_cut_A": {
+      "R1": "Wythoff's construction on an irreducible finite Coxeter diagram of rank n, any non-empty ring set, unit edges (rank 2: I2(p); rank 3: A3, B3, H3; rank 4: A4, B4, D4, F4, H4; rank 5: A5, B5, D5). A1 is the unit segment (rank 1), I2(p) the polygons (rank 2).",
+      "R2": "Cartesian product of reached objects whose ranks add to n.",
+      "R3": "alternation (the ax rule: defined when no odd branch joins a ringed and an unringed node; equal edges solved by Nelder-Mead) of a ringed-diagram object. A product of R1 objects is a ringed-diagram object of a reducible diagram, so alternating it uses R2 as well. Partial alternation (one factor only) is not in R3.",
+      "R4": "vertex removal from the 600-cell by av's named families: one inscribed 24-cell, one completely orthogonal decagon pair, two disjoint 24-cells. Defined in rank 4 only; reaches rank 5 only through R2."
+    },
+    "rule_menu_cut_B": "B1 = R1 on every finite Coxeter diagram, reducible included, every component ringed (products of Wythoff objects only); B3 = R3 on any B1 object; B4 = R4. No product of non-Wythoff objects.",
+    "step": "one rule kind from the declared menu. A step is not one application; the closure of a set of kinds under composition in any order is what the set reaches.",
+    "step_count": "the smallest number of rule kinds whose closure leaves a residual of 0 on the bounded target list. R1 (or B1) is always in the set. If no subset of the menu closes, the count is 'does not close' (not a number).",
+    "reached_in_target": "a distinct point set (vertex count + profile from vertex 0, KEY 7 digits, as az) that reads uniform at this run's bound: unit shortest edge, equal edges (alternation residual < 1e-9), one profile at every vertex (all vertices up to 400, 24 sampled above); for R4 outputs, toolkit/cells.read uniform cells as in aw. Prismatic members are counted only when every polygon factor has at most 12 sides (antiprisms: n <= 12).",
+    "residual": "target count minus reached_in_target count, for each subset of kinds. A negative residual or a reached uniform set outside the target list is an instrument or count mismatch and goes to next_starting_points."
+  },
+  "targets": {
+    "r2": {
+      "count": 10,
+      "members": "regular polygons {p}, p = 3..12",
+      "source": "derived"
+    },
+    "r3": {
+      "count": 36,
+      "members": "5 Platonic + 13 Archimedean + n-prisms n = 3..12 except 4 (cube) + n-antiprisms n = 3..12 except 3 (octahedron)",
+      "source": "carried: Wikipedia 'Archimedean solid' (13, two chiral snubs), fetched 2026-11-30; prism/antiprism identities derived"
+    },
+    "r4": {
+      "count": 127,
+      "members": "47 nonprismatic + 17 polyhedral prisms + antiprism prisms n = 4..12 (9) + duoprisms {p}x{q}, 3 <= p <= q <= 12, except {4}x{4} (54)",
+      "source": "carried: Wikipedia 'Uniform 4-polytope' (64 = 47 + 17; cube prism is the tesseract; duoprisms and antiprismatic prisms are the infinite families), fetched 2026-11-30; bounded family counts derived"
+    },
+    "r5": {
+      "count": 418,
+      "members": "104 known (az scope: A5 19, B5 31, D5 8, 46 polychoral prisms) + polyhedron x polygon over the r3 list and q = 3..12, deduplicated (cube x {q} = {4}x{q}x{}; n-prism x {q} = {n}x{q}x{}; cube x {4} = 5-cube): 170 + 54 + 90 = 314",
+      "source": "104 carried (az, R7); 314 derived here, before the run, by the identities listed"
+    }
+  },
+  "predictions": {
+    "L1_r2": {
+      "residual_by_subset": {
+        "R1": 0
+      },
+      "step_count": 1
+    },
+    "L2_r3": {
+      "residual_by_subset": {
+        "R1": 20,
+        "R1R2": 11,
+        "R1R3": 18,
+        "R1R2R3": 0
+      },
+      "R4": "undefined in rank 3: adds nothing",
+      "step_count": 3
+    },
+    "L3_r4": {
+      "residual_by_subset": {
+        "R1": 82,
+        "R1R2": 13,
+        "R1R3": 81,
+        "R1R4": 80,
+        "R1R2R3": 1,
+        "R1R2R4": 11,
+        "R1R3R4": 80,
+        "R1R2R3R4": 0
+      },
+      "step_count": 4
+    },
+    "L4_r5": {
+      "residual_by_subset": {
+        "R1": 360,
+        "R1R2": 112,
+        "R1R3": 360,
+        "R1R4": 360,
+        "R1R2R3": 1,
+        "R1R2R4": 110,
+        "R1R3R4": 360,
+        "R1R2R3R4": 0
+      },
+      "step_count": 4
+    },
+    "B1_cut_B_r3": {
+      "residual_by_subset": {
+        "B1": 11,
+        "B1B3": 0
+      },
+      "step_count": 2
+    },
+    "B2_cut_B_r4_r5": "does not close: the snub-polyhedron prisms and antiprism prisms (r4), and every product with a snub or antiprism factor (r5), need a product of an alternated object, which cut B lacks; whole-diagram alternation of those prism diagrams is predicted to stop at residual > 1e-9 (as az K3)",
+    "P1": "under cut A, step_count <= n in every computed rank",
+    "L5_carried_only": "non-convex rank 3 (75 nonprismatic uniform polyhedra): the great dirhombicosidodecahedron 'cannot be made by the Wythoff construction from a spherical triangle' (Wikipedia, fetched 2026-11-30). Under cut A extended to Schwarz triangles it would need a fifth kind, so step_count would be 4 > 3. NOT computed in this run; PROPOSED."
+  },
+  "refuted_by": {
+    "P1": "any computed rank with step_count > n under cut A",
+    "L1-L4, B1": "any subset residual differing from the predicted number; each difference is a next starting point, located (mathematics, carried count, instrument) where the run can say",
+    "B2": "cut B closing in rank 4 or 5"
+  },
+  "scope_written_before_running": [
+    "The menu has four kinds, so under cut A the count can never exceed 4: P1 can only bite in ranks 2 and 3. A pass in ranks 4 and 5 is guaranteed by the menu, not by the geometry.",
+    "The count depends on how rules are cut (A versus B). Two cuts are declared here so the dependence is measured, not chosen after.",
+    "Targets are bounded lists (polygon factors <= 12 sides). Nothing here says anything about the unbounded families beyond the bound.",
+    "Uniformity is read by necessary tests only (edges, profiles; cells in R^4 for R4 outputs). Faces are not read in R^3 or R^5.",
+    "A pass does not establish a general bound or the syzygy analogy."
+  ],
+  "observer_slots": {
+    "human_interest": null,
+    "ai_interest": null
+  }
+}
