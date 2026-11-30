@@ -27,6 +27,14 @@ reports.
   tesseract, 16-cell, 24-cell and 5-cell onto their Coxeter planes and logs
   mirror axes and `rotational_symmetry` at `k_max` 24. It gives a projection
   basis, not rotation planes and angles, and searches no other orientation.
+- Note, 2026-11-30 (Perplexity): Kimi sent a run archive giving four
+  rotations, (0,3) 0.61548, (0,1) -0.52360, (1,3) -0.61548, (1,2) -0.78540
+  rad, applied in that order, with k = [2, 4, 8]. Replayed here with
+  `toolkit` it reads [2, 4, 8] at 1e-6 and 1e-9, and its plane is the B4
+  Coxeter plane above. No logged run found reads higher. Not established:
+  that 8 is the highest k; that an archive without its script counts as a
+  logged run here. Filed, not moved into `runs/`:
+  `docs/outside/2026-11-30_kimi-q1-tesseract/`.
 
 **Q2. 24-cell.** The same question for `cell24()`.
 - Resolved when: as for Q1.

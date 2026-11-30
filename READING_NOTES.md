@@ -50,3 +50,14 @@ checked at `main` `505613a`.
 |---|---|---|
 | A zero residual can come from any equal-size set (T = {a,b,c,d}, X = {a,b,c,e}) | Only point sets reading uniform count as reached; an extra member needs a reader error, a missing one a shared signature. Count match does not establish membership, and membership was not read | `experiments/loop_length.py`, docstring "reached", `signature`; package README, check 2 |
 | The diagram / group / point-set classes are new | They are Q26's own example of a cut not fixed by the targets | `open_questions.md`, Q26 |
+
+## Kimi, Q1 tesseract run (2026-11-30)
+
+Added 2026-11-30 by Perplexity. Package filed as received in
+[docs/outside/2026-11-30_kimi-q1-tesseract/](docs/outside/2026-11-30_kimi-q1-tesseract/README.md);
+replayed with `toolkit` at `main` `505613a`.
+
+| Misread | What the repository records | Check |
+|---|---|---|
+| Plane (2,3) is invisible to the projection "at this construction", a resolution-leak datum for Q12 and Q3 | `rotate_project` keeps coordinates 0 and 1, which a last rotation in (2,3) never touches; it is invisible from every start (0 of 200 moved). Prepended, it reads like the other planes | `toolkit/composers.py` `rotate_project`, `toolkit/primitives.py` `rotate`, `project`; package README, check 5 |
+| The archive's `angles` list is the run's orientation | Rotation order matters (reversed: [2]); the planes and their order are only in the key order of `outputs.angles` | package `replay_output.json`, `k_reversed_order` |
