@@ -7225,17 +7225,17 @@
    },
    {
     "file": "toolkit/cells.py",
-    "line": 160,
-    "text": "edges.add((min(i, j), max(i, j), round(d, DIGITS)))"
+    "line": 180,
+    "text": "lens = {round(math.dist(points[a], points[b]), DIGITS) for a, b in boundary_edges(points, face)}"
    },
    {
     "file": "toolkit/cells.py",
-    "line": 189,
+    "line": 228,
     "text": "lens = {round(math.dist(points[a], points[b]), DIGITS) for a, b in es}"
    },
    {
     "file": "toolkit/cells.py",
-    "line": 199,
+    "line": 238,
     "text": "lens = {round(math.dist(points[a], points[b]), DIGITS) for a, b in all_edges}"
    },
    {
@@ -7289,6 +7289,21 @@
     "text": "nb = int(round((hi - lo) / width))"
    },
    {
+    "file": "experiments/alternation.py",
+    "line": 183,
+    "text": "n_classes = len({round(d, 9) for d in classes([1.0 * t for t in point(roots, [0.5 if i in rings else 0.0 for i in range(4)])], roots, mvs) if d > 1e-12})"
+   },
+   {
+    "file": "experiments/alternation.py",
+    "line": 186,
+    "text": "n_generic = len({round(d, 9) for d in classes(point(roots, cg), roots, mvs) if d > 1e-12})"
+   },
+   {
+    "file": "experiments/alternation.py",
+    "line": 190,
+    "text": "\"edge_lengths\": sorted(round(scale * d, 9) for d in ds)}"
+   },
+   {
     "file": "experiments/anchor_generate.py",
     "line": 118,
     "text": "\"n_distinct_projected_points\": len({(round(x, 6), round(y, 6)) for x, y in pts}),"
@@ -7315,12 +7330,12 @@
    },
    {
     "file": "experiments/cell_reading.py",
-    "line": 95,
+    "line": 101,
     "text": "\"seconds\": round(time.perf_counter() - t, 3)})"
    },
    {
     "file": "experiments/cell_reading.py",
-    "line": 121,
+    "line": 127,
     "text": "\"seconds\": round(time.perf_counter() - t, 3)})"
    },
    {
@@ -7645,17 +7660,17 @@
    },
    {
     "file": "experiments/rounding_bound.py",
-    "line": 46,
+    "line": 47,
     "text": "return tuple(round(x, d) + 0.0 for x in v)"
    },
    {
     "file": "experiments/rounding_bound.py",
-    "line": 171,
+    "line": 178,
     "text": "print(w[\"code\"], w[\"vertices\"], f'{w[\"drift\"]:.2e}', round(w[\"radius\"], 2),"
    },
    {
     "file": "experiments/rounding_bound.py",
-    "line": 173,
+    "line": 180,
     "text": "print(\"round( sites:\", len(out[\"inventory\"]))"
    },
    {
@@ -7699,6 +7714,16 @@
     "text": "dirs = [len({round(x, 9) for x in Q.polar_angles(u)}) for u in (a_union, b_union)]"
    },
    {
+    "file": "experiments/wythoff_rank5.py",
+    "line": 64,
+    "text": "return tuple(round(x, KEY) + 0.0 for x in v)"
+   },
+   {
+    "file": "experiments/wythoff_rank5.py",
+    "line": 174,
+    "text": "gen = len({round(d, 9) for d in AX.classes(solve(roots, cg), roots, mvs) if d > 1e-12})"
+   },
+   {
     "file": "experiments/wythoff_residual.py",
     "line": 143,
     "text": "return tuple(round(x, KEY_DIGITS) + 0.0 for x in v)"
@@ -7722,7 +7747,7 @@
  },
  "angles": null,
  "human_interest": null,
- "ai_interest": null,
+ "ai_interest": "AI reading (Perplexity): every orbit's correct-count window starts at 1 digit and ends where splits become likely, which scales with N times drift: 12-14 digits for orbits under ~100 points, 8 for the four largest H4 orbits (7200, 14400), the same four av's E11 over-counted at 9. G1's 0.01 threshold is about 3 digits conservative. One fixed key bound is safe only up to an orbit size; 7 covers everything run here, rank-5 prisms included.",
  "compressibility": {
   "definition": "per orbit, digits 0..DMAX: 1 = right count, 0 = wrong",
   "n": 900,

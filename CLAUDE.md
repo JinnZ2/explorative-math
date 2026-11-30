@@ -234,8 +234,8 @@ experiments/
   alternation.py          ax Q15: alternated ringed diagrams in rank 4, equal edges solved,
                              degrees-of-freedom count against the result; --small
   rounding_bound.py       ay Q17: float drift per orbit, key-digit sweep 0..17, inventory of
-                             every round( site; --small (full run is slow: H4 orbits run
-                             away past the drift bound)
+                             every round( site; --small (~3 min, digits 0..14); full run
+                             ~45 min: H4 orbits run away past the drift bound
   wythoff_rank5.py        az Q18: A5, B5, D5, prisms over rank-4 forms, alternations, C2
                              prisms; carried counts 104 set beside; --small
   exact_inflation.py      s  Fibonacci / pentagon / Penrose inflation in exact forms:

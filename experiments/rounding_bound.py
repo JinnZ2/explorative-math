@@ -25,7 +25,7 @@ key_digits 9 four H4 orbits were over-counted; at 5-8 none were.
              with file and line. Listed, not analysed.
 
   python3 experiments/rounding_bound.py [seed]
-  python3 experiments/rounding_bound.py --small [seed]   # drops H4
+  python3 experiments/rounding_bound.py --small [seed]   # drops H4, digits 0..14 (G2 untested)
 """
 import math
 import re
@@ -39,6 +39,7 @@ import wythoff_residual as W  # noqa: E402
 
 NAME = "rounding_bound"
 DMAX = 17
+SMALL_DMAX = 14  # small mode: phone-runnable; G2 is not tested below 15 digits
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -112,7 +113,7 @@ def run(small=False):
             n = len(pts)
             radius = math.sqrt(W.dot(pts[0], pts[0]))
             sweep = []
-            for d in range(0, DMAX + 1):
+            for d in range(0, (SMALL_DMAX if small else DMAX) + 1):
                 c = orbit_at(p, roots, d)
                 sweep.append({"digits": d, "count": c,
                               "right": c == n and W.ORDER[g] % n == 0 if c else False,
@@ -149,10 +150,16 @@ def run(small=False):
                         "radius": r["radius"], "right_at_digits": good})
     return {"rows": rows, "windows": windows, "expectations": checks,
             "next_starting_points": nexts, "inventory": inventory(),
-            "instrument": {"drift_read_at_digits": 6, "dmax": DMAX, "groups": list(groups)}}
+            "instrument": {"drift_read_at_digits": 6, "dmax": SMALL_DMAX if small else DMAX, "groups": list(groups)}}
 
 
-AI_INTEREST = None
+AI_INTEREST = (
+    "AI reading (Perplexity): every orbit's correct-count window starts at 1 digit "
+    "and ends where splits become likely, which scales with N times drift: 12-14 "
+    "digits for orbits under ~100 points, 8 for the four largest H4 orbits (7200, "
+    "14400), the same four av's E11 over-counted at 9. G1's 0.01 threshold is "
+    "about 3 digits conservative. One fixed key bound is safe only up to an orbit "
+    "size; 7 covers everything run here, rank-5 prisms included.")
 
 
 def main(argv):
@@ -163,7 +170,7 @@ def main(argv):
     syms = ["".join("1" if x["right"] else "0" for x in r["sweep"]) for r in out["rows"]]
     comp = emlib.compressibility(syms, "per orbit, digits 0..DMAX: 1 = right count, 0 = wrong")
     path = emlib.write_run(NAME + ("_small" if small else ""), seed,
-                           {"small": small, "dmax": DMAX}, out, None, AI_INTEREST, comp, None)
+                           {"small": small, "dmax": SMALL_DMAX if small else DMAX}, out, None, AI_INTEREST, comp, None)
     print(path)
     for k, c in out["expectations"].items():
         print(k, c["verdict"], c["observed_count"], c["observed"][:6])
