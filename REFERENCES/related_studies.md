@@ -154,3 +154,36 @@ DERIVED here from the relayed equation, n = 4: the bracket is
 3 lambda^2 + 4 lambda + 3, whose roots have modulus 1 and real part -2/3,
 so 2 theta = acos(-2/3) = 131.81 degrees, the turn of the R^3 tetrahedral
 helix logged in `runs/corkscrew_seed0.json`.
+
+---
+
+## R6. Uniform 4-polytope (Wikipedia)
+
+```text
+where     https://en.wikipedia.org/wiki/Uniform_4-polytope
+status    BODY READ 2026-11-30 (fetched through a summarising reader by a
+          co-author, Perplexity; the page itself was not stored here)
+carried   46 Wythoffian nonprismatic convex uniform 4-polytopes, counted
+          9 (A4) + 15 (B4, 3 shared with F4) + 9 (F4) + 1 (snub 24-cell,
+          "1 special snub form in the [3,4,3] group") + 15 (H4) - 3;
+          D4 adds none; the grand antiprism is the one non-Wythoffian form
+          (Conway and Guy, 1965); the bi-24-diminished 600-cell is listed
+          as nonuniform, cells "(6) tdi"
+used by   experiments/wythoff_residual.py (E1, E3, E6, E7, E9)
+```
+
+## R7. Convex uniform 5-polytopes
+
+```text
+where     https://en.wikipedia.org/wiki/Uniform_5-polytope
+          https://hexagonmath.org/pdf/2611.00845v1
+          https://zenodo.org/records/23751484
+status    SEARCH SNIPPET ONLY, 2026-11-30. Not read.
+carried   Wikipedia: 104 known convex uniform 5-polytopes, the complete set
+          not determined; the grand antiprism prism the only known
+          non-Wythoffian one. Preprint (Nov 2026): completeness of the list
+          claimed, conditional on cited lower-dimensional classifications,
+          written reductions and certificate checkers.
+used by   open_questions.md Q18
+```
+

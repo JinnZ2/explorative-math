@@ -117,6 +117,14 @@ toolkit/
                        the turns / mirrors that leave it unchanged, voids, angular gaps;
                        on the sphere, voids by a seeded hill climb
   hull4.py             facets of the convex hull of points on a sphere in R^4, brute force
+  pieces.py            split a long run into saved pieces: each call computes missing
+                       pieces for a time budget and writes each as it finishes (temp
+                       file + rename); stale versions moved to stale/; assemble when
+                       complete; imported pieces from earlier runs are labelled
+  cells.py             facets of points on a sphere in R^4 anchored at near neighbours
+                       (shells), 2-faces, closure certificate (each 2-face in exactly 2
+                       facets), Euler number, regular_face / one_profile / uniform_reading
+                       (readings, not proofs); widen_to retries with more shells
   generator.py         seed -> random pipeline (shape / cut / orbit) -> probes -> log
                        cut_weighted: asked for by name, never drawn, own run files
   loghook.py           log_run() and @logged: every run writes the schema,
@@ -218,6 +226,24 @@ experiments/
                              together; --small (full ~25 s)
   ten_vertex_volume.py    ai exact volume of two ten-point hulls on S^3 against a stated
                              bound (REFERENCES R4): match or miss
+  wythoff_residual.py     av where the ringed-diagram compression stops in R^4: every Wythoff
+                             orbit of A4, B4, D4, F4, H4; the 600-cell's 24-cells and decagon
+                             pairs; snub 24-cell, grand antiprism, bi-24-diminished; code
+                             lengths; pre-registered expectations, each 'fails' kept as a
+                             next starting point (docs/where_a_compression_stops.md);
+                             --small, --key-digits
+  cell_reading.py         aw Q16: cells, 2-faces, closure certificate and Euler number of
+                             C1 controls and C2 outputs (toolkit/cells.py); --small,
+                             --edges-nearest (the first edge method, kept)
+  alternation.py          ax Q15: alternated ringed diagrams in rank 4, equal edges solved,
+                             degrees-of-freedom count against the result; --small
+  rounding_bound.py       ay Q17: float drift per orbit, key-digit sweep 0..17, inventory of
+                             every round( site; --small (~3 min, digits 0..14); full run
+                             ~45 min: H4 orbits run away past the drift bound;
+                             --pieces / --import / --status / --assemble run it in
+                             saved pieces (toolkit/pieces.py), --dmax to go further
+  wythoff_rank5.py        az Q18: A5, B5, D5, prisms over rank-4 forms, alternations, C2
+                             prisms; carried counts 104 set beside; --small
   exact_inflation.py      s  Fibonacci / pentagon / Penrose inflation in exact forms:
                              two constructions per level must be EQUAL; --small
   field_response.py       t  hexagonal sheet under a gradient field + uniform control;

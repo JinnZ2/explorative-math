@@ -16,6 +16,10 @@ build/
 runs/*
 !runs/*.json
 !runs/*.json.gz
+# Added 2026-11-30: saved run pieces (toolkit/pieces.py) are part of the record.
+# Only runs/pieces/ is re-included; other directories under runs/ stay local.
+!runs/pieces/
+runs/pieces/**/*.tmp
 .env
 .env.*
 .dataset.lock

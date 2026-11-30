@@ -1,0 +1,900 @@
+{
+ "params": {
+  "small": false,
+  "seed": 0
+ },
+ "outputs": {
+  "rows": [
+   {
+    "code": "A4[0]",
+    "defined": false
+   },
+   {
+    "code": "A4[1]",
+    "defined": false
+   },
+   {
+    "code": "A4[2]",
+    "defined": false
+   },
+   {
+    "code": "A4[3]",
+    "defined": false
+   },
+   {
+    "code": "A4[0, 1]",
+    "defined": false
+   },
+   {
+    "code": "A4[0, 2]",
+    "defined": false
+   },
+   {
+    "code": "A4[0, 3]",
+    "defined": false
+   },
+   {
+    "code": "A4[1, 2]",
+    "defined": false
+   },
+   {
+    "code": "A4[1, 3]",
+    "defined": false
+   },
+   {
+    "code": "A4[2, 3]",
+    "defined": false
+   },
+   {
+    "code": "A4[0, 1, 2]",
+    "defined": false
+   },
+   {
+    "code": "A4[0, 1, 3]",
+    "defined": false
+   },
+   {
+    "code": "A4[0, 2, 3]",
+    "defined": false
+   },
+   {
+    "code": "A4[1, 2, 3]",
+    "defined": false
+   },
+   {
+    "code": "A4[0, 1, 2, 3]",
+    "defined": true,
+    "free_parameters": 3,
+    "conditions": 1,
+    "conditions_generic": 5,
+    "residual": 0.08169287850592193,
+    "equal_edges": false,
+    "c_solved": [
+     0.35169447689590905,
+     0.2847518299516904,
+     0.284751845508836,
+     0.3516944761679634
+    ],
+    "edge_lengths_solved": [
+     0.905036152,
+     0.905036173,
+     0.986409301,
+     0.994742197,
+     1.104388076,
+     1.104388101
+    ],
+    "vertices_full_orbit": 120,
+    "vertices": 60,
+    "parity_clash": false,
+    "shortest_from_vertex0": 0.9050361522677302,
+    "matches_c1": null,
+    "matches_snub_24_cell": false
+   },
+   {
+    "code": "B4[0]",
+    "defined": true,
+    "free_parameters": 0,
+    "conditions": 0,
+    "conditions_generic": 0,
+    "residual": 0.0,
+    "equal_edges": true,
+    "c_solved": [
+     0.35355339059327373,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "edge_lengths_solved": [
+     1.0
+    ],
+    "vertices_full_orbit": 16,
+    "vertices": 8,
+    "parity_clash": false,
+    "shortest_from_vertex0": 1.0,
+    "matches_c1": "B4[3]",
+    "matches_snub_24_cell": false,
+    "reading": {
+     "vertices": 8,
+     "edges": 24,
+     "faces": 32,
+     "cells": 16,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 4,
+       "faces": 4,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": true,
+       "count": 16
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform"
+   },
+   {
+    "code": "B4[1]",
+    "defined": false
+   },
+   {
+    "code": "B4[2]",
+    "defined": false
+   },
+   {
+    "code": "B4[3]",
+    "defined": false
+   },
+   {
+    "code": "B4[0, 1]",
+    "defined": false
+   },
+   {
+    "code": "B4[0, 2]",
+    "defined": false
+   },
+   {
+    "code": "B4[0, 3]",
+    "defined": false
+   },
+   {
+    "code": "B4[1, 2]",
+    "defined": false
+   },
+   {
+    "code": "B4[1, 3]",
+    "defined": false
+   },
+   {
+    "code": "B4[2, 3]",
+    "defined": false
+   },
+   {
+    "code": "B4[0, 1, 2]",
+    "defined": false
+   },
+   {
+    "code": "B4[0, 1, 3]",
+    "defined": false
+   },
+   {
+    "code": "B4[0, 2, 3]",
+    "defined": false
+   },
+   {
+    "code": "B4[1, 2, 3]",
+    "defined": true,
+    "free_parameters": 2,
+    "conditions": 1,
+    "conditions_generic": 3,
+    "residual": 1.0355470984145578e-15,
+    "equal_edges": true,
+    "c_solved": [
+     0.0,
+     0.35355339059327323,
+     0.21850801222441046,
+     0.3535533905932744
+    ],
+    "edge_lengths_solved": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_full_orbit": 192,
+    "vertices": 96,
+    "parity_clash": false,
+    "shortest_from_vertex0": 0.9999999999999987,
+    "matches_c1": null,
+    "matches_snub_24_cell": true,
+    "reading": {
+     "vertices": 96,
+     "edges": 432,
+     "faces": 480,
+     "cells": 144,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 4,
+       "faces": 4,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": true,
+       "count": 120
+      },
+      {
+       "vertices": 12,
+       "faces": 20,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": true,
+       "count": 24
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform"
+   },
+   {
+    "code": "B4[0, 1, 2, 3]",
+    "defined": true,
+    "free_parameters": 3,
+    "conditions": 2,
+    "conditions_generic": 5,
+    "residual": 0.09548144458564253,
+    "equal_edges": false,
+    "c_solved": [
+     0.33706466383268885,
+     0.2671418171818759,
+     0.2954836430040773,
+     0.3581058078125302
+    ],
+    "edge_lengths_solved": [
+     0.893542433,
+     0.896489087,
+     0.974907936,
+     0.983569738,
+     1.117709942,
+     1.133780863
+    ],
+    "vertices_full_orbit": 384,
+    "vertices": 192,
+    "parity_clash": false,
+    "shortest_from_vertex0": 0.8935424334105231,
+    "matches_c1": null,
+    "matches_snub_24_cell": false
+   },
+   {
+    "code": "D4[0]",
+    "defined": false
+   },
+   {
+    "code": "D4[1]",
+    "defined": false
+   },
+   {
+    "code": "D4[2]",
+    "defined": false
+   },
+   {
+    "code": "D4[3]",
+    "defined": false
+   },
+   {
+    "code": "D4[0, 1]",
+    "defined": false
+   },
+   {
+    "code": "D4[0, 2]",
+    "defined": false
+   },
+   {
+    "code": "D4[0, 3]",
+    "defined": false
+   },
+   {
+    "code": "D4[1, 2]",
+    "defined": false
+   },
+   {
+    "code": "D4[1, 3]",
+    "defined": false
+   },
+   {
+    "code": "D4[2, 3]",
+    "defined": false
+   },
+   {
+    "code": "D4[0, 1, 2]",
+    "defined": false
+   },
+   {
+    "code": "D4[0, 1, 3]",
+    "defined": false
+   },
+   {
+    "code": "D4[0, 2, 3]",
+    "defined": false
+   },
+   {
+    "code": "D4[1, 2, 3]",
+    "defined": false
+   },
+   {
+    "code": "D4[0, 1, 2, 3]",
+    "defined": true,
+    "free_parameters": 3,
+    "conditions": 1,
+    "conditions_generic": 5,
+    "residual": 1.6037503680636607e-15,
+    "equal_edges": true,
+    "c_solved": [
+     0.35355339059327284,
+     0.21850801222441105,
+     0.35355339059327323,
+     0.3535533905932749
+    ],
+    "edge_lengths_solved": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertices_full_orbit": 192,
+    "vertices": 96,
+    "parity_clash": false,
+    "shortest_from_vertex0": 0.9999999999999978,
+    "matches_c1": null,
+    "matches_snub_24_cell": true,
+    "reading": {
+     "vertices": 96,
+     "edges": 432,
+     "faces": 480,
+     "cells": 144,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 4,
+       "faces": 4,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": true,
+       "count": 120
+      },
+      {
+       "vertices": 12,
+       "faces": 20,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": true,
+       "count": 24
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform"
+   },
+   {
+    "code": "F4[0]",
+    "defined": false
+   },
+   {
+    "code": "F4[1]",
+    "defined": false
+   },
+   {
+    "code": "F4[2]",
+    "defined": false
+   },
+   {
+    "code": "F4[3]",
+    "defined": false
+   },
+   {
+    "code": "F4[0, 1]",
+    "defined": true,
+    "free_parameters": 1,
+    "conditions": 1,
+    "conditions_generic": 1,
+    "residual": 5.822223029678794e-16,
+    "equal_edges": true,
+    "c_solved": [
+     0.21850801222441116,
+     0.3535533905932735,
+     0.0,
+     0.0
+    ],
+    "edge_lengths_solved": [
+     1.0,
+     1.0
+    ],
+    "vertices_full_orbit": 192,
+    "vertices": 96,
+    "parity_clash": false,
+    "shortest_from_vertex0": 0.9999999999999992,
+    "matches_c1": null,
+    "matches_snub_24_cell": true,
+    "reading": {
+     "vertices": 96,
+     "edges": 432,
+     "faces": 480,
+     "cells": 144,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 4,
+       "faces": 4,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": true,
+       "count": 120
+      },
+      {
+       "vertices": 12,
+       "faces": 20,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": true,
+       "count": 24
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform"
+   },
+   {
+    "code": "F4[0, 2]",
+    "defined": false
+   },
+   {
+    "code": "F4[0, 3]",
+    "defined": false
+   },
+   {
+    "code": "F4[1, 2]",
+    "defined": false
+   },
+   {
+    "code": "F4[1, 3]",
+    "defined": false
+   },
+   {
+    "code": "F4[2, 3]",
+    "defined": true,
+    "free_parameters": 1,
+    "conditions": 1,
+    "conditions_generic": 1,
+    "residual": 7.850462293418871e-16,
+    "equal_edges": true,
+    "c_solved": [
+     0.0,
+     0.0,
+     0.35355339059327356,
+     0.2185080122244113
+    ],
+    "edge_lengths_solved": [
+     1.0,
+     1.0
+    ],
+    "vertices_full_orbit": 192,
+    "vertices": 96,
+    "parity_clash": false,
+    "shortest_from_vertex0": 0.9999999999999994,
+    "matches_c1": null,
+    "matches_snub_24_cell": true,
+    "reading": {
+     "vertices": 96,
+     "edges": 432,
+     "faces": 480,
+     "cells": 144,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 4,
+       "faces": 4,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": true,
+       "count": 120
+      },
+      {
+       "vertices": 12,
+       "faces": 20,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": true,
+       "count": 24
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform"
+   },
+   {
+    "code": "F4[0, 1, 2]",
+    "defined": false
+   },
+   {
+    "code": "F4[0, 1, 3]",
+    "defined": false
+   },
+   {
+    "code": "F4[0, 2, 3]",
+    "defined": false
+   },
+   {
+    "code": "F4[1, 2, 3]",
+    "defined": false
+   },
+   {
+    "code": "F4[0, 1, 2, 3]",
+    "defined": true,
+    "free_parameters": 3,
+    "conditions": 2,
+    "conditions_generic": 5,
+    "residual": 0.0798587626869796,
+    "equal_edges": false,
+    "c_solved": [
+     0.3592243335765768,
+     0.27017700517877147,
+     0.2701770154540389,
+     0.3592243319969512
+    ],
+    "edge_lengths_solved": [
+     0.898972157,
+     0.898972172,
+     0.99844404,
+     1.016039847,
+     1.093785885,
+     1.093785899
+    ],
+    "vertices_full_orbit": 1152,
+    "vertices": 576,
+    "parity_clash": false,
+    "shortest_from_vertex0": 0.8989721571350823,
+    "matches_c1": null,
+    "matches_snub_24_cell": false
+   },
+   {
+    "code": "H4[0]",
+    "defined": false
+   },
+   {
+    "code": "H4[1]",
+    "defined": false
+   },
+   {
+    "code": "H4[2]",
+    "defined": false
+   },
+   {
+    "code": "H4[3]",
+    "defined": false
+   },
+   {
+    "code": "H4[0, 1]",
+    "defined": false
+   },
+   {
+    "code": "H4[0, 2]",
+    "defined": false
+   },
+   {
+    "code": "H4[0, 3]",
+    "defined": false
+   },
+   {
+    "code": "H4[1, 2]",
+    "defined": false
+   },
+   {
+    "code": "H4[1, 3]",
+    "defined": false
+   },
+   {
+    "code": "H4[2, 3]",
+    "defined": false
+   },
+   {
+    "code": "H4[0, 1, 2]",
+    "defined": false
+   },
+   {
+    "code": "H4[0, 1, 3]",
+    "defined": false
+   },
+   {
+    "code": "H4[0, 2, 3]",
+    "defined": false
+   },
+   {
+    "code": "H4[1, 2, 3]",
+    "defined": false
+   },
+   {
+    "code": "H4[0, 1, 2, 3]",
+    "defined": true,
+    "free_parameters": 3,
+    "conditions": 2,
+    "conditions_generic": 5,
+    "residual": 0.10145221875110073,
+    "equal_edges": false,
+    "c_solved": [
+     0.33053281662806167,
+     0.25905336738984447,
+     0.30032804696069065,
+     0.3610156668169872
+    ],
+    "edge_lengths_solved": [
+     0.888686579,
+     0.893193996,
+     0.969755794,
+     0.978946892,
+     1.122329336,
+     1.147087403
+    ],
+    "vertices_full_orbit": 14400,
+    "vertices": 7200,
+    "parity_clash": false,
+    "shortest_from_vertex0": 0.8886865788191736,
+    "matches_c1": null,
+    "matches_snub_24_cell": false,
+    "reading": null,
+    "bound": "vertices > VMAX = 600"
+   }
+  ],
+  "defined": 9,
+  "new_uniform": [
+   "B4[1, 2, 3]",
+   "D4[0, 1, 2, 3]",
+   "F4[0, 1]",
+   "F4[2, 3]"
+  ],
+  "snub_24_cell_from": [
+   "B4[1, 2, 3]",
+   "D4[0, 1, 2, 3]",
+   "F4[0, 1]",
+   "F4[2, 3]"
+  ],
+  "expectations": {
+   "H1": {
+    "expectation": "equal edges reached exactly when conditions <= free parameters",
+    "expected": [],
+    "observed": [
+     "A4[0, 1, 2, 3]",
+     "B4[0, 1, 2, 3]",
+     "F4[0, 1, 2, 3]",
+     "H4[0, 1, 2, 3]"
+    ],
+    "source": "proposed",
+    "verdict": "fails"
+   },
+   "H1b": {
+    "expectation": "post-hoc (2026-11-30, after the --small run was read): the same law with conditions counted at random ring values (classes_generic - 1); H1 counted them at equal ring values, where distinct moves can share a length",
+    "expected": [],
+    "observed": [
+     "B4[1, 2, 3]",
+     "D4[0, 1, 2, 3]"
+    ],
+    "source": "post-hoc",
+    "verdict": "fails"
+   },
+   "H2": {
+    "expectation": "the only alternation outside C1 that reads uniform is the snub 24-cell",
+    "expected": true,
+    "observed": true,
+    "source": "carried: Wikipedia, 'Uniform 4-polytope' (1 special snub form; R6)",
+    "verdict": "holds"
+   },
+   "H3": {
+    "expectation": "C1 with alternation reaches 46 distinct uniform point sets; the grand antiprism is the whole residual",
+    "expected": 46,
+    "observed": 46,
+    "source": "carried: R6",
+    "verdict": "holds"
+   }
+  },
+  "next_starting_points": [
+   {
+    "from": "H1",
+    "mismatch": "equal edges reached exactly when conditions <= free parameters: expected [], got ['A4[0, 1, 2, 3]', 'B4[0, 1, 2, 3]', 'F4[0, 1, 2, 3]', 'H4[0, 1, 2, 3]']",
+    "status": "PROPOSED: new starting point, not yet run"
+   },
+   {
+    "from": "H1b",
+    "mismatch": "post-hoc (2026-11-30, after the --small run was read): the same law with conditions counted at random ring values (classes_generic - 1); H1 counted them at equal ring values, where distinct moves can share a length: expected [], got ['B4[1, 2, 3]', 'D4[0, 1, 2, 3]']",
+    "status": "PROPOSED: new starting point, not yet run"
+   }
+  ],
+  "instrument": {
+   "tol": 1e-09,
+   "vmax": 600,
+   "groups": [
+    "A4",
+    "B4",
+    "D4",
+    "F4",
+    "H4"
+   ],
+   "solver": "Nelder-Mead on log ring ratios, two passes"
+  }
+ },
+ "angles": null,
+ "human_interest": null,
+ "ai_interest": "AI reading (Perplexity): the degrees-of-freedom count (free ring ratios vs generic edge-class conditions) predicts equal edges except on B4[1,2,3] and D4 all-ringed, and both exceptions return the snub 24-cell, whose symmetry (576) is larger than the construction's kernel (192, 96). Where the count fails the output has hidden symmetry, so the failure locates that symmetry. All four omnisnubs (A4, B4, F4, H4) stay at residual 0.08-0.10: alternation adds exactly one uniform 4-polytope.",
+ "compressibility": {
+  "definition": "per ringed diagram in run order: - alternation not defined, E equal edges reached, X not reached",
+  "n": 75,
+  "phrases": 8,
+  "zlib_ratio": 0.3466666666666667
+ },
+ "nature_match": null,
+ "divergence_note": null
+}

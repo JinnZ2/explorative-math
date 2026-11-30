@@ -1,0 +1,1270 @@
+{
+ "params": {
+  "small": false,
+  "seed": 0
+ },
+ "outputs": {
+  "irreducible": [
+   {
+    "code": "A5[0]",
+    "vertices": 6,
+    "divides_order": true,
+    "new": true,
+    "same_as": "A5[0]",
+    "profiles": 1,
+    "profiles_read": 6
+   },
+   {
+    "code": "A5[1]",
+    "vertices": 15,
+    "divides_order": true,
+    "new": true,
+    "same_as": "A5[1]",
+    "profiles": 1,
+    "profiles_read": 15
+   },
+   {
+    "code": "A5[2]",
+    "vertices": 20,
+    "divides_order": true,
+    "new": true,
+    "same_as": "A5[2]",
+    "profiles": 1,
+    "profiles_read": 20
+   },
+   {
+    "code": "A5[3]",
+    "vertices": 15,
+    "divides_order": true,
+    "new": false,
+    "same_as": "A5[1]",
+    "profiles": 1,
+    "profiles_read": 15
+   },
+   {
+    "code": "A5[4]",
+    "vertices": 6,
+    "divides_order": true,
+    "new": false,
+    "same_as": "A5[0]",
+    "profiles": 1,
+    "profiles_read": 6
+   },
+   {
+    "code": "A5[0, 1]",
+    "vertices": 30,
+    "divides_order": true,
+    "new": true,
+    "same_as": "A5[0, 1]",
+    "profiles": 1,
+    "profiles_read": 30
+   },
+   {
+    "code": "A5[0, 2]",
+    "vertices": 60,
+    "divides_order": true,
+    "new": true,
+    "same_as": "A5[0, 2]",
+    "profiles": 1,
+    "profiles_read": 60
+   },
+   {
+    "code": "A5[0, 3]",
+    "vertices": 60,
+    "divides_order": true,
+    "new": true,
+    "same_as": "A5[0, 3]",
+    "profiles": 1,
+    "profiles_read": 60
+   },
+   {
+    "code": "A5[0, 4]",
+    "vertices": 30,
+    "divides_order": true,
+    "new": true,
+    "same_as": "A5[0, 4]",
+    "profiles": 1,
+    "profiles_read": 30
+   },
+   {
+    "code": "A5[1, 2]",
+    "vertices": 60,
+    "divides_order": true,
+    "new": true,
+    "same_as": "A5[1, 2]",
+    "profiles": 1,
+    "profiles_read": 60
+   },
+   {
+    "code": "A5[1, 3]",
+    "vertices": 90,
+    "divides_order": true,
+    "new": true,
+    "same_as": "A5[1, 3]",
+    "profiles": 1,
+    "profiles_read": 90
+   },
+   {
+    "code": "A5[1, 4]",
+    "vertices": 60,
+    "divides_order": true,
+    "new": false,
+    "same_as": "A5[0, 3]",
+    "profiles": 1,
+    "profiles_read": 60
+   },
+   {
+    "code": "A5[2, 3]",
+    "vertices": 60,
+    "divides_order": true,
+    "new": false,
+    "same_as": "A5[1, 2]",
+    "profiles": 1,
+    "profiles_read": 60
+   },
+   {
+    "code": "A5[2, 4]",
+    "vertices": 60,
+    "divides_order": true,
+    "new": false,
+    "same_as": "A5[0, 2]",
+    "profiles": 1,
+    "profiles_read": 60
+   },
+   {
+    "code": "A5[3, 4]",
+    "vertices": 30,
+    "divides_order": true,
+    "new": false,
+    "same_as": "A5[0, 1]",
+    "profiles": 1,
+    "profiles_read": 30
+   },
+   {
+    "code": "A5[0, 1, 2]",
+    "vertices": 120,
+    "divides_order": true,
+    "new": true,
+    "same_as": "A5[0, 1, 2]",
+    "profiles": 1,
+    "profiles_read": 120
+   },
+   {
+    "code": "A5[0, 1, 3]",
+    "vertices": 180,
+    "divides_order": true,
+    "new": true,
+    "same_as": "A5[0, 1, 3]",
+    "profiles": 1,
+    "profiles_read": 180
+   },
+   {
+    "code": "A5[0, 1, 4]",
+    "vertices": 120,
+    "divides_order": true,
+    "new": true,
+    "same_as": "A5[0, 1, 4]",
+    "profiles": 1,
+    "profiles_read": 120
+   },
+   {
+    "code": "A5[0, 2, 3]",
+    "vertices": 180,
+    "divides_order": true,
+    "new": true,
+    "same_as": "A5[0, 2, 3]",
+    "profiles": 1,
+    "profiles_read": 180
+   },
+   {
+    "code": "A5[0, 2, 4]",
+    "vertices": 180,
+    "divides_order": true,
+    "new": true,
+    "same_as": "A5[0, 2, 4]",
+    "profiles": 1,
+    "profiles_read": 180
+   },
+   {
+    "code": "A5[0, 3, 4]",
+    "vertices": 120,
+    "divides_order": true,
+    "new": false,
+    "same_as": "A5[0, 1, 4]",
+    "profiles": 1,
+    "profiles_read": 120
+   },
+   {
+    "code": "A5[1, 2, 3]",
+    "vertices": 180,
+    "divides_order": true,
+    "new": true,
+    "same_as": "A5[1, 2, 3]",
+    "profiles": 1,
+    "profiles_read": 180
+   },
+   {
+    "code": "A5[1, 2, 4]",
+    "vertices": 180,
+    "divides_order": true,
+    "new": false,
+    "same_as": "A5[0, 2, 3]",
+    "profiles": 1,
+    "profiles_read": 180
+   },
+   {
+    "code": "A5[1, 3, 4]",
+    "vertices": 180,
+    "divides_order": true,
+    "new": false,
+    "same_as": "A5[0, 1, 3]",
+    "profiles": 1,
+    "profiles_read": 180
+   },
+   {
+    "code": "A5[2, 3, 4]",
+    "vertices": 120,
+    "divides_order": true,
+    "new": false,
+    "same_as": "A5[0, 1, 2]",
+    "profiles": 1,
+    "profiles_read": 120
+   },
+   {
+    "code": "A5[0, 1, 2, 3]",
+    "vertices": 360,
+    "divides_order": true,
+    "new": true,
+    "same_as": "A5[0, 1, 2, 3]",
+    "profiles": 1,
+    "profiles_read": 360
+   },
+   {
+    "code": "A5[0, 1, 2, 4]",
+    "vertices": 360,
+    "divides_order": true,
+    "new": true,
+    "same_as": "A5[0, 1, 2, 4]",
+    "profiles": 1,
+    "profiles_read": 360
+   },
+   {
+    "code": "A5[0, 1, 3, 4]",
+    "vertices": 360,
+    "divides_order": true,
+    "new": true,
+    "same_as": "A5[0, 1, 3, 4]",
+    "profiles": 1,
+    "profiles_read": 360
+   },
+   {
+    "code": "A5[0, 2, 3, 4]",
+    "vertices": 360,
+    "divides_order": true,
+    "new": false,
+    "same_as": "A5[0, 1, 2, 4]",
+    "profiles": 1,
+    "profiles_read": 360
+   },
+   {
+    "code": "A5[1, 2, 3, 4]",
+    "vertices": 360,
+    "divides_order": true,
+    "new": false,
+    "same_as": "A5[0, 1, 2, 3]",
+    "profiles": 1,
+    "profiles_read": 360
+   },
+   {
+    "code": "A5[0, 1, 2, 3, 4]",
+    "vertices": 720,
+    "divides_order": true,
+    "new": true,
+    "same_as": "A5[0, 1, 2, 3, 4]",
+    "profiles": 1,
+    "profiles_read": 24
+   },
+   {
+    "code": "B5[0]",
+    "vertices": 32,
+    "divides_order": true,
+    "new": true,
+    "same_as": "B5[0]",
+    "profiles": 1,
+    "profiles_read": 32
+   },
+   {
+    "code": "B5[1]",
+    "vertices": 80,
+    "divides_order": true,
+    "new": true,
+    "same_as": "B5[1]",
+    "profiles": 1,
+    "profiles_read": 80
+   },
+   {
+    "code": "B5[2]",
+    "vertices": 80,
+    "divides_order": true,
+    "new": true,
+    "same_as": "B5[2]",
+    "profiles": 1,
+    "profiles_read": 80
+   },
+   {
+    "code": "B5[3]",
+    "vertices": 40,
+    "divides_order": true,
+    "new": true,
+    "same_as": "B5[3]",
+    "profiles": 1,
+    "profiles_read": 40
+   },
+   {
+    "code": "B5[4]",
+    "vertices": 10,
+    "divides_order": true,
+    "new": true,
+    "same_as": "B5[4]",
+    "profiles": 1,
+    "profiles_read": 10
+   },
+   {
+    "code": "B5[0, 1]",
+    "vertices": 160,
+    "divides_order": true,
+    "new": true,
+    "same_as": "B5[0, 1]",
+    "profiles": 1,
+    "profiles_read": 160
+   },
+   {
+    "code": "B5[0, 2]",
+    "vertices": 320,
+    "divides_order": true,
+    "new": true,
+    "same_as": "B5[0, 2]",
+    "profiles": 1,
+    "profiles_read": 320
+   },
+   {
+    "code": "B5[0, 3]",
+    "vertices": 320,
+    "divides_order": true,
+    "new": true,
+    "same_as": "B5[0, 3]",
+    "profiles": 1,
+    "profiles_read": 320
+   },
+   {
+    "code": "B5[0, 4]",
+    "vertices": 160,
+    "divides_order": true,
+    "new": true,
+    "same_as": "B5[0, 4]",
+    "profiles": 1,
+    "profiles_read": 160
+   },
+   {
+    "code": "B5[1, 2]",
+    "vertices": 320,
+    "divides_order": true,
+    "new": true,
+    "same_as": "B5[1, 2]",
+    "profiles": 1,
+    "profiles_read": 320
+   },
+   {
+    "code": "B5[1, 3]",
+    "vertices": 480,
+    "divides_order": true,
+    "new": true,
+    "same_as": "B5[1, 3]",
+    "profiles": 1,
+    "profiles_read": 24
+   },
+   {
+    "code": "B5[1, 4]",
+    "vertices": 320,
+    "divides_order": true,
+    "new": true,
+    "same_as": "B5[1, 4]",
+    "profiles": 1,
+    "profiles_read": 320
+   },
+   {
+    "code": "B5[2, 3]",
+    "vertices": 240,
+    "divides_order": true,
+    "new": true,
+    "same_as": "B5[2, 3]",
+    "profiles": 1,
+    "profiles_read": 240
+   },
+   {
+    "code": "B5[2, 4]",
+    "vertices": 240,
+    "divides_order": true,
+    "new": true,
+    "same_as": "B5[2, 4]",
+    "profiles": 1,
+    "profiles_read": 240
+   },
+   {
+    "code": "B5[3, 4]",
+    "vertices": 80,
+    "divides_order": true,
+    "new": true,
+    "same_as": "B5[3, 4]",
+    "profiles": 1,
+    "profiles_read": 80
+   },
+   {
+    "code": "B5[0, 1, 2]",
+    "vertices": 640,
+    "divides_order": true,
+    "new": true,
+    "same_as": "B5[0, 1, 2]",
+    "profiles": 1,
+    "profiles_read": 24
+   },
+   {
+    "code": "B5[0, 1, 3]",
+    "vertices": 960,
+    "divides_order": true,
+    "new": true,
+    "same_as": "B5[0, 1, 3]",
+    "profiles": 1,
+    "profiles_read": 24
+   },
+   {
+    "code": "B5[0, 1, 4]",
+    "vertices": 640,
+    "divides_order": true,
+    "new": true,
+    "same_as": "B5[0, 1, 4]",
+    "profiles": 1,
+    "profiles_read": 24
+   },
+   {
+    "code": "B5[0, 2, 3]",
+    "vertices": 960,
+    "divides_order": true,
+    "new": true,
+    "same_as": "B5[0, 2, 3]",
+    "profiles": 1,
+    "profiles_read": 24
+   },
+   {
+    "code": "B5[0, 2, 4]",
+    "vertices": 960,
+    "divides_order": true,
+    "new": true,
+    "same_as": "B5[0, 2, 4]",
+    "profiles": 1,
+    "profiles_read": 24
+   },
+   {
+    "code": "B5[0, 3, 4]",
+    "vertices": 640,
+    "divides_order": true,
+    "new": true,
+    "same_as": "B5[0, 3, 4]",
+    "profiles": 1,
+    "profiles_read": 24
+   },
+   {
+    "code": "B5[1, 2, 3]",
+    "vertices": 960,
+    "divides_order": true,
+    "new": true,
+    "same_as": "B5[1, 2, 3]",
+    "profiles": 1,
+    "profiles_read": 24
+   },
+   {
+    "code": "B5[1, 2, 4]",
+    "vertices": 960,
+    "divides_order": true,
+    "new": true,
+    "same_as": "B5[1, 2, 4]",
+    "profiles": 1,
+    "profiles_read": 24
+   },
+   {
+    "code": "B5[1, 3, 4]",
+    "vertices": 960,
+    "divides_order": true,
+    "new": true,
+    "same_as": "B5[1, 3, 4]",
+    "profiles": 1,
+    "profiles_read": 24
+   },
+   {
+    "code": "B5[2, 3, 4]",
+    "vertices": 480,
+    "divides_order": true,
+    "new": true,
+    "same_as": "B5[2, 3, 4]",
+    "profiles": 1,
+    "profiles_read": 24
+   },
+   {
+    "code": "B5[0, 1, 2, 3]",
+    "vertices": 1920,
+    "divides_order": true,
+    "new": true,
+    "same_as": "B5[0, 1, 2, 3]",
+    "profiles": 1,
+    "profiles_read": 24
+   },
+   {
+    "code": "B5[0, 1, 2, 4]",
+    "vertices": 1920,
+    "divides_order": true,
+    "new": true,
+    "same_as": "B5[0, 1, 2, 4]",
+    "profiles": 1,
+    "profiles_read": 24
+   },
+   {
+    "code": "B5[0, 1, 3, 4]",
+    "vertices": 1920,
+    "divides_order": true,
+    "new": true,
+    "same_as": "B5[0, 1, 3, 4]",
+    "profiles": 1,
+    "profiles_read": 24
+   },
+   {
+    "code": "B5[0, 2, 3, 4]",
+    "vertices": 1920,
+    "divides_order": true,
+    "new": true,
+    "same_as": "B5[0, 2, 3, 4]",
+    "profiles": 1,
+    "profiles_read": 24
+   },
+   {
+    "code": "B5[1, 2, 3, 4]",
+    "vertices": 1920,
+    "divides_order": true,
+    "new": true,
+    "same_as": "B5[1, 2, 3, 4]",
+    "profiles": 1,
+    "profiles_read": 24
+   },
+   {
+    "code": "B5[0, 1, 2, 3, 4]",
+    "vertices": 3840,
+    "divides_order": true,
+    "new": true,
+    "same_as": "B5[0, 1, 2, 3, 4]",
+    "profiles": 1,
+    "profiles_read": 24
+   },
+   {
+    "code": "D5[0]",
+    "vertices": 10,
+    "divides_order": true,
+    "new": false,
+    "same_as": "B5[4]",
+    "profiles": 1,
+    "profiles_read": 10
+   },
+   {
+    "code": "D5[1]",
+    "vertices": 40,
+    "divides_order": true,
+    "new": false,
+    "same_as": "B5[3]",
+    "profiles": 1,
+    "profiles_read": 40
+   },
+   {
+    "code": "D5[2]",
+    "vertices": 80,
+    "divides_order": true,
+    "new": false,
+    "same_as": "B5[2]",
+    "profiles": 1,
+    "profiles_read": 80
+   },
+   {
+    "code": "D5[3]",
+    "vertices": 16,
+    "divides_order": true,
+    "new": true,
+    "same_as": "D5[3]",
+    "profiles": 1,
+    "profiles_read": 16
+   },
+   {
+    "code": "D5[4]",
+    "vertices": 16,
+    "divides_order": true,
+    "new": false,
+    "same_as": "D5[3]",
+    "profiles": 1,
+    "profiles_read": 16
+   },
+   {
+    "code": "D5[0, 1]",
+    "vertices": 80,
+    "divides_order": true,
+    "new": false,
+    "same_as": "B5[3, 4]",
+    "profiles": 1,
+    "profiles_read": 80
+   },
+   {
+    "code": "D5[0, 2]",
+    "vertices": 240,
+    "divides_order": true,
+    "new": false,
+    "same_as": "B5[2, 4]",
+    "profiles": 1,
+    "profiles_read": 240
+   },
+   {
+    "code": "D5[0, 3]",
+    "vertices": 80,
+    "divides_order": true,
+    "new": true,
+    "same_as": "D5[0, 3]",
+    "profiles": 1,
+    "profiles_read": 80
+   },
+   {
+    "code": "D5[0, 4]",
+    "vertices": 80,
+    "divides_order": true,
+    "new": false,
+    "same_as": "D5[0, 3]",
+    "profiles": 1,
+    "profiles_read": 80
+   },
+   {
+    "code": "D5[1, 2]",
+    "vertices": 240,
+    "divides_order": true,
+    "new": false,
+    "same_as": "B5[2, 3]",
+    "profiles": 1,
+    "profiles_read": 240
+   },
+   {
+    "code": "D5[1, 3]",
+    "vertices": 160,
+    "divides_order": true,
+    "new": true,
+    "same_as": "D5[1, 3]",
+    "profiles": 1,
+    "profiles_read": 160
+   },
+   {
+    "code": "D5[1, 4]",
+    "vertices": 160,
+    "divides_order": true,
+    "new": false,
+    "same_as": "D5[1, 3]",
+    "profiles": 1,
+    "profiles_read": 160
+   },
+   {
+    "code": "D5[2, 3]",
+    "vertices": 160,
+    "divides_order": true,
+    "new": true,
+    "same_as": "D5[2, 3]",
+    "profiles": 1,
+    "profiles_read": 160
+   },
+   {
+    "code": "D5[2, 4]",
+    "vertices": 160,
+    "divides_order": true,
+    "new": false,
+    "same_as": "D5[2, 3]",
+    "profiles": 1,
+    "profiles_read": 160
+   },
+   {
+    "code": "D5[3, 4]",
+    "vertices": 80,
+    "divides_order": true,
+    "new": false,
+    "same_as": "B5[1]",
+    "profiles": 1,
+    "profiles_read": 80
+   },
+   {
+    "code": "D5[0, 1, 2]",
+    "vertices": 480,
+    "divides_order": true,
+    "new": false,
+    "same_as": "B5[2, 3, 4]",
+    "profiles": 1,
+    "profiles_read": 24
+   },
+   {
+    "code": "D5[0, 1, 3]",
+    "vertices": 320,
+    "divides_order": true,
+    "new": true,
+    "same_as": "D5[0, 1, 3]",
+    "profiles": 1,
+    "profiles_read": 320
+   },
+   {
+    "code": "D5[0, 1, 4]",
+    "vertices": 320,
+    "divides_order": true,
+    "new": false,
+    "same_as": "D5[0, 1, 3]",
+    "profiles": 1,
+    "profiles_read": 320
+   },
+   {
+    "code": "D5[0, 2, 3]",
+    "vertices": 480,
+    "divides_order": true,
+    "new": true,
+    "same_as": "D5[0, 2, 3]",
+    "profiles": 1,
+    "profiles_read": 24
+   },
+   {
+    "code": "D5[0, 2, 4]",
+    "vertices": 480,
+    "divides_order": true,
+    "new": false,
+    "same_as": "D5[0, 2, 3]",
+    "profiles": 1,
+    "profiles_read": 24
+   },
+   {
+    "code": "D5[0, 3, 4]",
+    "vertices": 320,
+    "divides_order": true,
+    "new": false,
+    "same_as": "B5[1, 4]",
+    "profiles": 1,
+    "profiles_read": 320
+   },
+   {
+    "code": "D5[1, 2, 3]",
+    "vertices": 480,
+    "divides_order": true,
+    "new": true,
+    "same_as": "D5[1, 2, 3]",
+    "profiles": 1,
+    "profiles_read": 24
+   },
+   {
+    "code": "D5[1, 2, 4]",
+    "vertices": 480,
+    "divides_order": true,
+    "new": false,
+    "same_as": "D5[1, 2, 3]",
+    "profiles": 1,
+    "profiles_read": 24
+   },
+   {
+    "code": "D5[1, 3, 4]",
+    "vertices": 480,
+    "divides_order": true,
+    "new": false,
+    "same_as": "B5[1, 3]",
+    "profiles": 1,
+    "profiles_read": 24
+   },
+   {
+    "code": "D5[2, 3, 4]",
+    "vertices": 320,
+    "divides_order": true,
+    "new": false,
+    "same_as": "B5[1, 2]",
+    "profiles": 1,
+    "profiles_read": 320
+   },
+   {
+    "code": "D5[0, 1, 2, 3]",
+    "vertices": 960,
+    "divides_order": true,
+    "new": true,
+    "same_as": "D5[0, 1, 2, 3]",
+    "profiles": 1,
+    "profiles_read": 24
+   },
+   {
+    "code": "D5[0, 1, 2, 4]",
+    "vertices": 960,
+    "divides_order": true,
+    "new": false,
+    "same_as": "D5[0, 1, 2, 3]",
+    "profiles": 1,
+    "profiles_read": 24
+   },
+   {
+    "code": "D5[0, 1, 3, 4]",
+    "vertices": 960,
+    "divides_order": true,
+    "new": false,
+    "same_as": "B5[1, 3, 4]",
+    "profiles": 1,
+    "profiles_read": 24
+   },
+   {
+    "code": "D5[0, 2, 3, 4]",
+    "vertices": 960,
+    "divides_order": true,
+    "new": false,
+    "same_as": "B5[1, 2, 4]",
+    "profiles": 1,
+    "profiles_read": 24
+   },
+   {
+    "code": "D5[1, 2, 3, 4]",
+    "vertices": 960,
+    "divides_order": true,
+    "new": false,
+    "same_as": "B5[1, 2, 3]",
+    "profiles": 1,
+    "profiles_read": 24
+   },
+   {
+    "code": "D5[0, 1, 2, 3, 4]",
+    "vertices": 1920,
+    "divides_order": true,
+    "new": false,
+    "same_as": "B5[1, 2, 3, 4]",
+    "profiles": 1,
+    "profiles_read": 24
+   }
+  ],
+  "per_group_new": {
+   "A5": 19,
+   "B5": 31,
+   "D5": 8
+  },
+  "prisms": [
+   {
+    "code": "A4[0] x A1",
+    "vertices": 10,
+    "new": true,
+    "same_as": "A4[0] x A1"
+   },
+   {
+    "code": "A4[1] x A1",
+    "vertices": 20,
+    "new": true,
+    "same_as": "A4[1] x A1"
+   },
+   {
+    "code": "A4[0, 1] x A1",
+    "vertices": 40,
+    "new": true,
+    "same_as": "A4[0, 1] x A1"
+   },
+   {
+    "code": "A4[0, 2] x A1",
+    "vertices": 60,
+    "new": true,
+    "same_as": "A4[0, 2] x A1"
+   },
+   {
+    "code": "A4[0, 3] x A1",
+    "vertices": 40,
+    "new": true,
+    "same_as": "A4[0, 3] x A1"
+   },
+   {
+    "code": "A4[1, 2] x A1",
+    "vertices": 60,
+    "new": true,
+    "same_as": "A4[1, 2] x A1"
+   },
+   {
+    "code": "A4[0, 1, 2] x A1",
+    "vertices": 120,
+    "new": true,
+    "same_as": "A4[0, 1, 2] x A1"
+   },
+   {
+    "code": "A4[0, 1, 3] x A1",
+    "vertices": 120,
+    "new": true,
+    "same_as": "A4[0, 1, 3] x A1"
+   },
+   {
+    "code": "A4[0, 1, 2, 3] x A1",
+    "vertices": 240,
+    "new": true,
+    "same_as": "A4[0, 1, 2, 3] x A1"
+   },
+   {
+    "code": "B4[0] x A1",
+    "vertices": 32,
+    "new": false,
+    "same_as": "B5[0]"
+   },
+   {
+    "code": "B4[1] x A1",
+    "vertices": 64,
+    "new": true,
+    "same_as": "B4[1] x A1"
+   },
+   {
+    "code": "B4[2] x A1",
+    "vertices": 48,
+    "new": true,
+    "same_as": "B4[2] x A1"
+   },
+   {
+    "code": "B4[3] x A1",
+    "vertices": 16,
+    "new": true,
+    "same_as": "B4[3] x A1"
+   },
+   {
+    "code": "B4[0, 1] x A1",
+    "vertices": 128,
+    "new": true,
+    "same_as": "B4[0, 1] x A1"
+   },
+   {
+    "code": "B4[0, 2] x A1",
+    "vertices": 192,
+    "new": true,
+    "same_as": "B4[0, 2] x A1"
+   },
+   {
+    "code": "B4[0, 3] x A1",
+    "vertices": 128,
+    "new": true,
+    "same_as": "B4[0, 3] x A1"
+   },
+   {
+    "code": "B4[1, 2] x A1",
+    "vertices": 192,
+    "new": true,
+    "same_as": "B4[1, 2] x A1"
+   },
+   {
+    "code": "B4[1, 3] x A1",
+    "vertices": 192,
+    "new": true,
+    "same_as": "B4[1, 3] x A1"
+   },
+   {
+    "code": "B4[2, 3] x A1",
+    "vertices": 96,
+    "new": true,
+    "same_as": "B4[2, 3] x A1"
+   },
+   {
+    "code": "B4[0, 1, 2] x A1",
+    "vertices": 384,
+    "new": true,
+    "same_as": "B4[0, 1, 2] x A1"
+   },
+   {
+    "code": "B4[0, 1, 3] x A1",
+    "vertices": 384,
+    "new": true,
+    "same_as": "B4[0, 1, 3] x A1"
+   },
+   {
+    "code": "B4[0, 2, 3] x A1",
+    "vertices": 384,
+    "new": true,
+    "same_as": "B4[0, 2, 3] x A1"
+   },
+   {
+    "code": "B4[1, 2, 3] x A1",
+    "vertices": 384,
+    "new": true,
+    "same_as": "B4[1, 2, 3] x A1"
+   },
+   {
+    "code": "B4[0, 1, 2, 3] x A1",
+    "vertices": 768,
+    "new": true,
+    "same_as": "B4[0, 1, 2, 3] x A1"
+   },
+   {
+    "code": "F4[0, 2] x A1",
+    "vertices": 576,
+    "new": true,
+    "same_as": "F4[0, 2] x A1"
+   },
+   {
+    "code": "F4[0, 3] x A1",
+    "vertices": 288,
+    "new": true,
+    "same_as": "F4[0, 3] x A1"
+   },
+   {
+    "code": "F4[1, 2] x A1",
+    "vertices": 576,
+    "new": true,
+    "same_as": "F4[1, 2] x A1"
+   },
+   {
+    "code": "F4[0, 1, 2] x A1",
+    "vertices": 1152,
+    "new": true,
+    "same_as": "F4[0, 1, 2] x A1"
+   },
+   {
+    "code": "F4[0, 1, 3] x A1",
+    "vertices": 1152,
+    "new": true,
+    "same_as": "F4[0, 1, 3] x A1"
+   },
+   {
+    "code": "F4[0, 1, 2, 3] x A1",
+    "vertices": 2304,
+    "new": true,
+    "same_as": "F4[0, 1, 2, 3] x A1"
+   },
+   {
+    "code": "H4[0] x A1",
+    "vertices": 1200,
+    "new": true,
+    "same_as": "H4[0] x A1"
+   },
+   {
+    "code": "H4[1] x A1",
+    "vertices": 2400,
+    "new": true,
+    "same_as": "H4[1] x A1"
+   },
+   {
+    "code": "H4[2] x A1",
+    "vertices": 1440,
+    "new": true,
+    "same_as": "H4[2] x A1"
+   },
+   {
+    "code": "H4[3] x A1",
+    "vertices": 240,
+    "new": true,
+    "same_as": "H4[3] x A1"
+   },
+   {
+    "code": "H4[0, 1] x A1",
+    "vertices": 4800,
+    "new": true,
+    "same_as": "H4[0, 1] x A1"
+   },
+   {
+    "code": "H4[0, 2] x A1",
+    "vertices": 7200,
+    "new": true,
+    "same_as": "H4[0, 2] x A1"
+   },
+   {
+    "code": "H4[0, 3] x A1",
+    "vertices": 4800,
+    "new": true,
+    "same_as": "H4[0, 3] x A1"
+   },
+   {
+    "code": "H4[1, 2] x A1",
+    "vertices": 7200,
+    "new": true,
+    "same_as": "H4[1, 2] x A1"
+   },
+   {
+    "code": "H4[1, 3] x A1",
+    "vertices": 7200,
+    "new": true,
+    "same_as": "H4[1, 3] x A1"
+   },
+   {
+    "code": "H4[2, 3] x A1",
+    "vertices": 2880,
+    "new": true,
+    "same_as": "H4[2, 3] x A1"
+   },
+   {
+    "code": "H4[0, 1, 2] x A1",
+    "vertices": 14424,
+    "new": true,
+    "same_as": "H4[0, 1, 2] x A1"
+   },
+   {
+    "code": "H4[0, 1, 3] x A1",
+    "vertices": 14424,
+    "new": true,
+    "same_as": "H4[0, 1, 3] x A1"
+   },
+   {
+    "code": "H4[0, 2, 3] x A1",
+    "vertices": 14400,
+    "new": true,
+    "same_as": "H4[0, 2, 3] x A1"
+   },
+   {
+    "code": "H4[1, 2, 3] x A1",
+    "vertices": 14436,
+    "new": true,
+    "same_as": "H4[1, 2, 3] x A1"
+   },
+   {
+    "code": "H4[0, 1, 2, 3] x A1",
+    "vertices": 29064,
+    "new": true,
+    "same_as": "H4[0, 1, 2, 3] x A1"
+   }
+  ],
+  "alternations": [
+   {
+    "code": "s A5[0, 1, 2, 3, 4]",
+    "free": 4,
+    "conditions_generic": 9,
+    "residual": 0.09103008807469558,
+    "equal_edges": false
+   },
+   {
+    "code": "s B5[0]",
+    "free": 0,
+    "conditions_generic": 0,
+    "residual": 0.0,
+    "equal_edges": true,
+    "vertices": 16,
+    "profiles": 1,
+    "profiles_read": 16,
+    "shortest": 1.0,
+    "new": false,
+    "same_as": "D5[3]"
+   },
+   {
+    "code": "s B5[1, 2, 3, 4]",
+    "free": 3,
+    "conditions_generic": 6,
+    "residual": 0.07565479077134254,
+    "equal_edges": false
+   },
+   {
+    "code": "s B5[0, 1, 2, 3, 4]",
+    "free": 4,
+    "conditions_generic": 9,
+    "residual": 0.10193317569195119,
+    "equal_edges": false
+   },
+   {
+    "code": "s D5[0, 1, 2, 3, 4]",
+    "free": 4,
+    "conditions_generic": 9,
+    "residual": 0.07280059835369015,
+    "equal_edges": false
+   }
+  ],
+  "alternate_the_prism": [
+   {
+    "code": "s (B4 x A1) rings [1, 2, 3, 4]",
+    "free": 3,
+    "conditions_generic": 6,
+    "residual": 0.040310354324569725,
+    "equal_edges": false
+   },
+   {
+    "code": "s (D4 x A1) rings [0, 1, 2, 3, 4]",
+    "free": 4,
+    "conditions_generic": 9,
+    "residual": 0.038459555996658366,
+    "equal_edges": false
+   },
+   {
+    "code": "s (F4 x A1) rings [0, 1, 4]",
+    "free": 2,
+    "conditions_generic": 3,
+    "residual": 0.04390303366942906,
+    "equal_edges": false
+   }
+  ],
+  "c2_prisms": [
+   {
+    "object": "snub 24-cell prism",
+    "vertices": 192,
+    "new": true,
+    "same_as": null,
+    "shortest": 1.0
+   },
+   {
+    "object": "grand antiprism prism",
+    "vertices": 200,
+    "new": true,
+    "same_as": null,
+    "shortest": 1.0
+   }
+  ],
+  "distinct_total": 104,
+  "snub_prism_reached_by_alternation": false,
+  "expectations": {
+   "K1": {
+    "expectation": "distinct irreducible C1 point sets: A5 19, B5 31, D5 8 new (58)",
+    "expected": [
+     19,
+     31,
+     8
+    ],
+    "observed": [
+     19,
+     31,
+     8
+    ],
+    "source": "carried: R7 (Wikipedia; preprint (K1)), not read",
+    "verdict": "holds"
+   },
+   "K2": {
+    "expectation": "prisms over rank-4 C1 add 44 new point sets (45 bases, the tesseract prism is the 5-cube)",
+    "expected": 44,
+    "observed": 44,
+    "source": "carried: R7 preprint (K2), not read",
+    "verdict": "holds"
+   },
+   "K3": {
+    "expectation": "alternation adds exactly one new equal-edge point set with one profile: the snub 24-cell prism",
+    "expected": 1,
+    "observed": 0,
+    "source": "carried: R7 (every known convex uniform 5-polytope but the grand antiprism prism is Wythoffian or a prism)",
+    "verdict": "fails"
+   },
+   "K4": {
+    "expectation": "C2 prisms add the grand antiprism prism, and nothing reaches the residual outside the 104 known",
+    "expected": 104,
+    "observed": 104,
+    "source": "carried: R7",
+    "verdict": "holds"
+   }
+  },
+  "next_starting_points": [
+   {
+    "from": "K3",
+    "mismatch": "alternation adds exactly one new equal-edge point set with one profile: the snub 24-cell prism: expected 1, got 0",
+    "status": "PROPOSED: new starting point, not yet run"
+   }
+  ],
+  "instrument": {
+   "key_digits": 7,
+   "sample_all": 400,
+   "uniformity": "NOT read in rank 5: cells.read is R^4 only",
+   "small": false
+  }
+ },
+ "angles": null,
+ "human_interest": null,
+ "ai_interest": "AI reading (Perplexity): ringed C1 plus prisms plus the two C2 prisms gives 104 distinct point sets, the carried known count, and the per-group counts 19/31/8 and 44 new prisms match. No irreducible rank-5 alternation reaches equal edges except the demicube (already in C1), and in rank 5 the degrees-of-freedom count never fails, so no hidden symmetry shows. Alternating a prism diagram (A1 ringed) also misses equal edges: the snub 24-cell prism comes only from building the prism after the alternation. The operations do not commute, and the 104 is reached by an ordered composition, not by one rule applied inside one diagram. Uniformity is not read in rank 5.",
+ "compressibility": {
+  "definition": "per C1 code in run order: N new point set, o repeat",
+  "n": 138,
+  "phrases": 16,
+  "zlib_ratio": 0.2971014492753623
+ },
+ "nature_match": null,
+ "divergence_note": null
+}
