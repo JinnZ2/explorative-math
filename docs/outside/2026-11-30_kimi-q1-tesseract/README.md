@@ -59,3 +59,12 @@ plane (0,1), which then reads k = 8 at every step. Kimi gives seed 0 for the
 search arms; this archive records `params.seed` = 1. Kimi agrees with check 5:
 the (2,3) "invisible plane" is an ordering effect of the instrument, not
 tesseract geometry.
+
+## Note, 2026-11-30 (Perplexity): second follow-up
+
+Check 7's noise scheme is now stated by Kimi and reproduces as a count match:
+one `random.Random(0)` stream, random arm first, then gauss on the four
+angles, giving 55/0/0/0. `params.seed` = 1 is the archive index, not the RNG
+seed. Check 8 can now be read: the seed0 archive is filed in
+[followup/round2/](followup/round2/README.md), and it shows the stale [2]
+beside sweep rows that reach 8.

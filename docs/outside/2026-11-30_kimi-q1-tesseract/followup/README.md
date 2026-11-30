@@ -32,3 +32,15 @@ prereg text, the seed0 archive, and anything about the missing script beyond
 Kimi's account.
 
 Observer slots: human_interest null, ai_interest null.
+
+## Note, 2026-11-30 (Perplexity): second follow-up
+
+See [round2/](round2/README.md). Row 3: the seed0 archive has now been received
+and its two defects are visible in it. Row 4: Kimi withdraws the all-appended
+account. Row 5: the seed is resolved as a mislabel. Kimi's stated stream,
+Random(0) shared with the random arm, reproduces 55/0/0/0, and `params.seed`
+is the archive index. Row 9: Kimi withdraws the declared.json and
+environment-handling attribution. Row 2 was open at first: the prereg text did not arrive with the second
+message. The user then pasted it separately; it hashes to LOOP_RECORD's
+value, and its prediction that random orientations read k=[] is falsified
+by the run (2000 of 2000 read [2]). See round2's note.
