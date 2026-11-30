@@ -79,5 +79,20 @@ class RoundingPieces(unittest.TestCase):
         self.assertEqual(out["rows"][0]["sweep"][3]["count"], 5)
 
 
+class CommittedPieces(unittest.TestCase):
+    """The pieces in runs/pieces/rounding_bound assemble into the one-sitting
+    full run, value for value."""
+    def test_assemble_equals_full_run(self):
+        import wythoff_residual as W
+        store = pieces.Store("rounding_bound")
+        keys = RB.plan(tuple(W.GROUPS), RB.DMAX)
+        values, meta = store.assemble(keys, RB.piece_version())
+        self.assertIsNotNone(values, "pieces missing or stale")
+        self.assertEqual(meta["imported"], 0)
+        full = json.loads((pieces.ROOT.parent / "rounding_bound_seed0.json").read_text())
+        out = RB.from_pieces(values, tuple(W.GROUPS), RB.DMAX)
+        self.assertEqual(out["rows"], full["outputs"]["rows"])
+
+
 if __name__ == "__main__":
     unittest.main()

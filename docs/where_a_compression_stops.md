@@ -159,6 +159,14 @@ the orbit's size; those pieces are most of the full run's time. Not run: a
 phone; beyond 17 digits (a double holds about 15-17 significant digits, so
 the count there reads rounding of the float, not of the geometry).
 
+Note, 2026-11-30: every piece of the full plan (digits 0..17, all five
+groups, 1425 pieces) is committed in `runs/pieces/rounding_bound/`, one code
+version (54f4d83c880d503a), none imported. 960 came from the six-call small
+plan above, 465 from 16 calls of 120 s; total piece time 2156 s. Assembled
+as `runs/rounding_bound_pieces_d17_seed0.json`; rows, windows and verdicts
+equal the one-sitting full run, and `tests/test_pieces.py` checks that on
+every suite run.
+
 ## Scope map
 
 Where each thing holds, where it breaks, why, and what still works past
