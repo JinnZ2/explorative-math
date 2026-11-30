@@ -1,0 +1,154 @@
+{
+  "R01": [
+    {
+      "id": "G-56a2a3c0dd55",
+      "status": "SEEDED",
+      "row": "/tmp/tmpreev477f/an",
+      "spec": "S-56a2a3c0dd55",
+      "spec_status": "PROPOSED"
+    },
+    {
+      "id": "G-56a2a3c0dd55",
+      "status": "EXISTS",
+      "note": "idempotent: identical seed already present, nothing appended"
+    }
+  ],
+  "R02": [
+    {
+      "id": "G-31f4b65e08c1",
+      "status": "SEEDED",
+      "row": "/tmp/tmpreev477f/bn",
+      "spec": "S-31f4b65e08c1",
+      "spec_status": "PROPOSED"
+    },
+    {
+      "id": "G-a662a3f8582d",
+      "status": "SEEDED",
+      "row": "/tmp/tmpreev477f/bn",
+      "spec": "S-a662a3f8582d",
+      "spec_status": "PROPOSED"
+    }
+  ],
+  "R03": [
+    {
+      "id": "G-670278747713",
+      "status": "SEEDED",
+      "row": "/tmp/tmpreev477f/cn",
+      "spec": "S-670278747713",
+      "spec_status": "PROPOSED"
+    },
+    {
+      "id": "G-a7eb942a10fb",
+      "status": "SEEDED",
+      "row": "/tmp/tmpreev477f/cn",
+      "spec": "S-a7eb942a10fb",
+      "spec_status": "PROPOSED"
+    },
+    {
+      "id": "G-fceee3d0f00d",
+      "status": "SEEDED",
+      "row": "/tmp/tmpreev477f/cn",
+      "spec": "S-fceee3d0f00d",
+      "spec_status": "PROPOSED"
+    }
+  ],
+  "R04": {
+    "id": "G-1acf94a04e36",
+    "status": "SEEDED",
+    "row": "/tmp/tmpreev477f/dn",
+    "spec": "S-1acf94a04e36",
+    "spec_status": "PROPOSED"
+  },
+  "R05": {
+    "retry": {
+      "id": "G-56a2a3c0dd55",
+      "status": "EXISTS",
+      "note": "idempotent: identical seed already present, nothing appended"
+    },
+    "spec_exists": false
+  },
+  "R06": [
+    {
+      "kind": "fillable_unsearched",
+      "status": "OBSERVED",
+      "gap_id": "g",
+      "repo": "r",
+      "detail": "x",
+      "evidence": {
+        "register_row": "g"
+      },
+      "note": "has fill_condition, search slots VOID; searchable",
+      "certainty": "row fields observed; candidacy is PROPOSED"
+    }
+  ],
+  "R07": [
+    {
+      "kind": "ai_interest",
+      "status": "OBSERVED",
+      "gap_id": null,
+      "repo": null,
+      "detail": "entry x marked ai_interest=true",
+      "evidence": {
+        "dataset": "/tmp/tmpreev477f/dataset",
+        "annotation_id": "0",
+        "entry_id": "x",
+        "observer": null,
+        "reason": null,
+        "params": null
+      },
+      "note": "AI curiosity landed; a compression target exists",
+      "certainty": "annotation observed; restart need is PROPOSED"
+    }
+  ],
+  "R08": "parent event1 not found in register/native; VOID, not guessed",
+  "R09": [
+    [],
+    []
+  ],
+  "math": {
+    "fibers": {
+      "0": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "1": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "kernel": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "derived_from_a": {
+      "0": [
+        "a XOR 1 = 1"
+      ],
+      "1": [
+        "a XOR 1 = 0"
+      ]
+    },
+    "reseeds": {
+      "zero_map_kernel_size": 2,
+      "identity_map_kernel_size": 1
+    }
+  }
+}
