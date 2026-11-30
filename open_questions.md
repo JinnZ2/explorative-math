@@ -330,6 +330,11 @@ fixed order?
   and against ba's 418, marking which orders close. (Added 2026-11-30 by
   Perplexity: the entry was written without one; Kimi's bridge-gaps scan read
   it as having no falsifier.)
+- Note, 2026-11-30 (Perplexity, after ChatGPT's Q26 specification): "reaches
+  104 core + 314 product forms" above is a count. ba's residual is the
+  target count minus the number of distinct signatures reading uniform; which
+  forms were reached was not set against a named list. Count matched,
+  membership not read. See `docs/outside/2026-11-30_chatgpt-q26-spec/`.
 
 **Q21. The cell reader's size bound.** (from aw) 600-cell 16 s, a 720-point
 set 40 s; 13 of 45 controls above VMAX = 720 are void, including F4

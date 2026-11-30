@@ -39,3 +39,14 @@ rerun on `main` `505613a`.
 | `restart.py` collapses fill conditions, splits reordered params, accepts non-object params, and ignores search state and later annotations (R01-R03, R06, R07) | The only `restart.py` here is Kimi's package copy, with those fixed; ChatGPT's probe confirms the fixes when run against it | `docs/outside/2026-11-30_kimi-okcomputer/as_received/restart/RESTART.md`, fixture table; package README, checks 1-7 |
 | `restart.py` is this repository's tooling | It is outside-package material filed as received, not part of `explorative_math/` or `toolkit/` | `docs/outside/2026-11-30_kimi-okcomputer/README.md` |
 | The `math` block was executed | Its values are literals in the script; they are correct, not computed | `as_received/residual_probe.py`, last `results['math']` line |
+
+## ChatGPT, Q26 specification (2026-11-30)
+
+Added 2026-11-30 by Perplexity. Package filed as received in
+[docs/outside/2026-11-30_chatgpt-q26-spec/](docs/outside/2026-11-30_chatgpt-q26-spec/README.md);
+checked at `main` `505613a`.
+
+| Misread | What the repository records | Check |
+|---|---|---|
+| A zero residual can come from any equal-size set (T = {a,b,c,d}, X = {a,b,c,e}) | Only point sets reading uniform count as reached; an extra member needs a reader error, a missing one a shared signature. Count match does not establish membership, and membership was not read | `experiments/loop_length.py`, docstring "reached", `signature`; package README, check 2 |
+| The diagram / group / point-set classes are new | They are Q26's own example of a cut not fixed by the targets | `open_questions.md`, Q26 |
