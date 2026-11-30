@@ -184,6 +184,13 @@ removal, no product of an alternated or removed object. Targets are the
 convex uniform lists with polygon factors of at most 12 sides: 10, 36, 127,
 418 in ranks 2-5.
 
+Note, 2026-11-30: PR #8 was rebased onto main and merged by rebase, at the
+human's request ("rebase and merge PR #8"). That rewrites commit hashes:
+326a77f above, and in `experiments/loop_length.py`, is the hash as first
+pushed. On main the same commit is the one titled "Pre-register the
+loop-length test before any run", still before the experiment commit. The
+original hashes stay visible in PR #8's history.
+
 OBSERVED (`runs/loop_length_seed0.json.gz`, 31 s; `_small`, ranks 2-4, 16 s):
 
 ```text
