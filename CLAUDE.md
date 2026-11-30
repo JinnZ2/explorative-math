@@ -218,6 +218,12 @@ experiments/
                              together; --small (full ~25 s)
   ten_vertex_volume.py    ai exact volume of two ten-point hulls on S^3 against a stated
                              bound (REFERENCES R4): match or miss
+  wythoff_residual.py     av where the ringed-diagram compression stops in R^4: every Wythoff
+                             orbit of A4, B4, D4, F4, H4; the 600-cell's 24-cells and decagon
+                             pairs; snub 24-cell, grand antiprism, bi-24-diminished; code
+                             lengths; pre-registered expectations, each 'fails' kept as a
+                             next starting point (docs/where_a_compression_stops.md);
+                             --small, --key-digits
   exact_inflation.py      s  Fibonacci / pentagon / Penrose inflation in exact forms:
                              two constructions per level must be EQUAL; --small
   field_response.py       t  hexagonal sheet under a gradient field + uniform control;

@@ -224,3 +224,53 @@ from the nearest m + n*slope?
 - Known limit: a stretch too short for the frequency it is measuring
   reads zero. See `docs/resolution_leak.md`.
 
+## Where a compression stops
+
+Added 2026-11-30 from the mismatches of `experiments/wythoff_residual.py`
+(av). Procedure and readings: `docs/where_a_compression_stops.md`.
+
+**Q15. Alternation inside or outside the compression.** (from E1)
+Ringed diagrams reach 45 distinct point sets in rank 4; the carried count is
+46 with the snub 24-cell inside as an alternation. Add alternated diagrams
+(remove every other vertex of a ringed form, where that is defined) to C1.
+Which alternations give a point set with one profile at every vertex, which
+of those are new, and is the grand antiprism then the whole residual?
+- Status: PROPOSED (not run).
+- Resolved when: a logged run lists every alternation tried, whether it is
+  defined, its signature, and the residual under the enlarged C1, with the
+  code length of the enlarged C1 beside the old one.
+- Tools: `wythoff_residual.wythoff`, `signature`, `profile_count`.
+
+**Q16. An instrument that sees cells.** (from E9)
+Distance profiles cannot tell the bi-24-diminished 600-cell from a uniform
+polytope. Read cells: convex hull facets, then whether each cell is a
+uniform polyhedron. Does C2 then split into uniform and nonuniform outputs,
+and is the nonuniform part the residual of C2?
+- Status: PROPOSED (not run).
+- Resolved when: facets logged for the 96-, 100- and 72-point sets (and the
+  bound the hull was read at), with each cell type and whether it is
+  uniform.
+- Tools: `toolkit/hull4.py` (brute force; cost on 100 points not measured).
+
+**Q17. Where does rounding start to merge or split points?** (from E11)
+At key_digits 9 four H4 orbits are over-counted; at 5-8 none are. Sweep the
+key bound per orbit and log the first value at which the count departs from
+a divisor of |W|, against the orbit's radius. Do any other experiments here
+deduplicate by rounding at a bound that sits near such an edge?
+- Status: PROPOSED (not run).
+- Resolved when: the sweep is logged per orbit, and every other dedup site
+  in `toolkit/` and `experiments/` is listed with its bound.
+
+**Q18. The same loop in rank 5.** Run C1 on A5, B5, D5 and the prisms over
+rank-4 forms. Carried, not checked: Wikipedia ("Uniform 5-polytope") lists
+104 known convex uniform 5-polytopes and calls the set undetermined; a
+preprint dated November 2026 (hexagonmath.org, 2611.00845v1; Zenodo record
+23751484) claims completeness conditional on its cited classifications and
+certificate checkers. Where does C1 stop in rank 5, and does the residual
+read the same as either source?
+- Status: PROPOSED (not run). Neither source has been read past a search
+  snippet; see `REFERENCES/related_studies.md` R6, R7.
+- Resolved when: a logged run with every ring set, its signature, the
+  residual, and each source's count set beside it as holds / fails / not
+  interpretable atm.
+

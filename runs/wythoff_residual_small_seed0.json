@@ -1,0 +1,1849 @@
+{
+ "params": {
+  "small": true,
+  "groups": [
+   "A4",
+   "B4",
+   "D4",
+   "F4"
+  ],
+  "literal_bits": [
+   16,
+   32
+  ],
+  "key_digits": 9,
+  "profile_digits": 6,
+  "seed": 0
+ },
+ "outputs": {
+  "instrument": {
+   "key_digits": 9,
+   "profile_digits": 6,
+   "same_set_test": "vertex count + profile from vertex 0 (necessary, not sufficient)",
+   "transitivity_test": "one profile at every vertex read (necessary, not sufficient; faces not read)",
+   "groups": [
+    "A4",
+    "B4",
+    "D4",
+    "F4"
+   ]
+  },
+  "c1_codes": [
+   {
+    "group": "A4",
+    "rings": [
+     0
+    ],
+    "vertices": 5,
+    "shortest": 1.0,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 5,
+    "same_point_set_as": [
+     "A4[0]",
+     "A4[3]"
+    ]
+   },
+   {
+    "group": "A4",
+    "rings": [
+     1
+    ],
+    "vertices": 10,
+    "shortest": 1.0,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 10,
+    "same_point_set_as": [
+     "A4[1]",
+     "A4[2]"
+    ]
+   },
+   {
+    "group": "A4",
+    "rings": [
+     2
+    ],
+    "vertices": 10,
+    "shortest": 1.0,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 10,
+    "same_point_set_as": [
+     "A4[1]",
+     "A4[2]"
+    ]
+   },
+   {
+    "group": "A4",
+    "rings": [
+     3
+    ],
+    "vertices": 5,
+    "shortest": 0.9999999999999999,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 5,
+    "same_point_set_as": [
+     "A4[0]",
+     "A4[3]"
+    ]
+   },
+   {
+    "group": "A4",
+    "rings": [
+     0,
+     1
+    ],
+    "vertices": 20,
+    "shortest": 0.9999999999999998,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 20,
+    "same_point_set_as": [
+     "A4[0, 1]",
+     "A4[2, 3]"
+    ]
+   },
+   {
+    "group": "A4",
+    "rings": [
+     0,
+     2
+    ],
+    "vertices": 30,
+    "shortest": 0.9999999999999999,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 30,
+    "same_point_set_as": [
+     "A4[0, 2]",
+     "A4[1, 3]"
+    ]
+   },
+   {
+    "group": "A4",
+    "rings": [
+     0,
+     3
+    ],
+    "vertices": 20,
+    "shortest": 0.9999999999999999,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 20,
+    "same_point_set_as": [
+     "A4[0, 3]"
+    ]
+   },
+   {
+    "group": "A4",
+    "rings": [
+     1,
+     2
+    ],
+    "vertices": 30,
+    "shortest": 0.9999999999999999,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 30,
+    "same_point_set_as": [
+     "A4[1, 2]"
+    ]
+   },
+   {
+    "group": "A4",
+    "rings": [
+     1,
+     3
+    ],
+    "vertices": 30,
+    "shortest": 1.0,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 30,
+    "same_point_set_as": [
+     "A4[0, 2]",
+     "A4[1, 3]"
+    ]
+   },
+   {
+    "group": "A4",
+    "rings": [
+     2,
+     3
+    ],
+    "vertices": 20,
+    "shortest": 0.9999999999999999,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 20,
+    "same_point_set_as": [
+     "A4[0, 1]",
+     "A4[2, 3]"
+    ]
+   },
+   {
+    "group": "A4",
+    "rings": [
+     0,
+     1,
+     2
+    ],
+    "vertices": 60,
+    "shortest": 0.9999999999999996,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 60,
+    "same_point_set_as": [
+     "A4[0, 1, 2]",
+     "A4[1, 2, 3]"
+    ]
+   },
+   {
+    "group": "A4",
+    "rings": [
+     0,
+     1,
+     3
+    ],
+    "vertices": 60,
+    "shortest": 0.9999999999999997,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 60,
+    "same_point_set_as": [
+     "A4[0, 1, 3]",
+     "A4[0, 2, 3]"
+    ]
+   },
+   {
+    "group": "A4",
+    "rings": [
+     0,
+     2,
+     3
+    ],
+    "vertices": 60,
+    "shortest": 0.9999999999999997,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 60,
+    "same_point_set_as": [
+     "A4[0, 1, 3]",
+     "A4[0, 2, 3]"
+    ]
+   },
+   {
+    "group": "A4",
+    "rings": [
+     1,
+     2,
+     3
+    ],
+    "vertices": 60,
+    "shortest": 0.9999999999999997,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 60,
+    "same_point_set_as": [
+     "A4[0, 1, 2]",
+     "A4[1, 2, 3]"
+    ]
+   },
+   {
+    "group": "A4",
+    "rings": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "vertices": 120,
+    "shortest": 0.9999999999999993,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 120,
+    "same_point_set_as": [
+     "A4[0, 1, 2, 3]"
+    ]
+   },
+   {
+    "group": "B4",
+    "rings": [
+     0
+    ],
+    "vertices": 16,
+    "shortest": 1.0,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 16,
+    "same_point_set_as": [
+     "B4[0]"
+    ]
+   },
+   {
+    "group": "B4",
+    "rings": [
+     1
+    ],
+    "vertices": 32,
+    "shortest": 0.9999999999999998,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 32,
+    "same_point_set_as": [
+     "B4[1]",
+     "D4[0, 2]",
+     "D4[0, 3]",
+     "D4[2, 3]"
+    ]
+   },
+   {
+    "group": "B4",
+    "rings": [
+     2
+    ],
+    "vertices": 24,
+    "shortest": 0.9999999999999998,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 24,
+    "same_point_set_as": [
+     "B4[2]",
+     "D4[1]",
+     "F4[0]",
+     "F4[3]"
+    ]
+   },
+   {
+    "group": "B4",
+    "rings": [
+     3
+    ],
+    "vertices": 8,
+    "shortest": 0.9999999999999996,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 8,
+    "same_point_set_as": [
+     "B4[3]",
+     "D4[0]",
+     "D4[2]",
+     "D4[3]"
+    ]
+   },
+   {
+    "group": "B4",
+    "rings": [
+     0,
+     1
+    ],
+    "vertices": 64,
+    "shortest": 0.9999999999999992,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 64,
+    "same_point_set_as": [
+     "B4[0, 1]"
+    ]
+   },
+   {
+    "group": "B4",
+    "rings": [
+     0,
+     2
+    ],
+    "vertices": 96,
+    "shortest": 0.9999999999999994,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 96,
+    "same_point_set_as": [
+     "B4[0, 2]"
+    ]
+   },
+   {
+    "group": "B4",
+    "rings": [
+     0,
+     3
+    ],
+    "vertices": 64,
+    "shortest": 0.9999999999999996,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 64,
+    "same_point_set_as": [
+     "B4[0, 3]"
+    ]
+   },
+   {
+    "group": "B4",
+    "rings": [
+     1,
+     2
+    ],
+    "vertices": 96,
+    "shortest": 0.9999999999999992,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 96,
+    "same_point_set_as": [
+     "B4[1, 2]",
+     "D4[0, 1, 2]",
+     "D4[0, 1, 3]",
+     "D4[1, 2, 3]"
+    ]
+   },
+   {
+    "group": "B4",
+    "rings": [
+     1,
+     3
+    ],
+    "vertices": 96,
+    "shortest": 0.9999999999999992,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 96,
+    "same_point_set_as": [
+     "B4[1, 3]",
+     "D4[0, 2, 3]",
+     "F4[1]",
+     "F4[2]"
+    ]
+   },
+   {
+    "group": "B4",
+    "rings": [
+     2,
+     3
+    ],
+    "vertices": 48,
+    "shortest": 0.999999999999999,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 48,
+    "same_point_set_as": [
+     "B4[2, 3]",
+     "D4[0, 1]",
+     "D4[1, 2]",
+     "D4[1, 3]"
+    ]
+   },
+   {
+    "group": "B4",
+    "rings": [
+     0,
+     1,
+     2
+    ],
+    "vertices": 192,
+    "shortest": 0.9999999999999991,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 192,
+    "same_point_set_as": [
+     "B4[0, 1, 2]"
+    ]
+   },
+   {
+    "group": "B4",
+    "rings": [
+     0,
+     1,
+     3
+    ],
+    "vertices": 192,
+    "shortest": 0.9999999999999987,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 192,
+    "same_point_set_as": [
+     "B4[0, 1, 3]"
+    ]
+   },
+   {
+    "group": "B4",
+    "rings": [
+     0,
+     2,
+     3
+    ],
+    "vertices": 192,
+    "shortest": 0.9999999999999987,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 192,
+    "same_point_set_as": [
+     "B4[0, 2, 3]"
+    ]
+   },
+   {
+    "group": "B4",
+    "rings": [
+     1,
+     2,
+     3
+    ],
+    "vertices": 192,
+    "shortest": 0.9999999999999982,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 192,
+    "same_point_set_as": [
+     "B4[1, 2, 3]",
+     "D4[0, 1, 2, 3]",
+     "F4[0, 1]",
+     "F4[2, 3]"
+    ]
+   },
+   {
+    "group": "B4",
+    "rings": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "vertices": 384,
+    "shortest": 0.9999999999999984,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 384,
+    "same_point_set_as": [
+     "B4[0, 1, 2, 3]"
+    ]
+   },
+   {
+    "group": "D4",
+    "rings": [
+     0
+    ],
+    "vertices": 8,
+    "shortest": 0.9999999999999999,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 8,
+    "same_point_set_as": [
+     "B4[3]",
+     "D4[0]",
+     "D4[2]",
+     "D4[3]"
+    ]
+   },
+   {
+    "group": "D4",
+    "rings": [
+     1
+    ],
+    "vertices": 24,
+    "shortest": 1.0,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 24,
+    "same_point_set_as": [
+     "B4[2]",
+     "D4[1]",
+     "F4[0]",
+     "F4[3]"
+    ]
+   },
+   {
+    "group": "D4",
+    "rings": [
+     2
+    ],
+    "vertices": 8,
+    "shortest": 1.0,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 8,
+    "same_point_set_as": [
+     "B4[3]",
+     "D4[0]",
+     "D4[2]",
+     "D4[3]"
+    ]
+   },
+   {
+    "group": "D4",
+    "rings": [
+     3
+    ],
+    "vertices": 8,
+    "shortest": 1.0,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 8,
+    "same_point_set_as": [
+     "B4[3]",
+     "D4[0]",
+     "D4[2]",
+     "D4[3]"
+    ]
+   },
+   {
+    "group": "D4",
+    "rings": [
+     0,
+     1
+    ],
+    "vertices": 48,
+    "shortest": 0.9999999999999998,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 48,
+    "same_point_set_as": [
+     "B4[2, 3]",
+     "D4[0, 1]",
+     "D4[1, 2]",
+     "D4[1, 3]"
+    ]
+   },
+   {
+    "group": "D4",
+    "rings": [
+     0,
+     2
+    ],
+    "vertices": 32,
+    "shortest": 0.9999999999999999,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 32,
+    "same_point_set_as": [
+     "B4[1]",
+     "D4[0, 2]",
+     "D4[0, 3]",
+     "D4[2, 3]"
+    ]
+   },
+   {
+    "group": "D4",
+    "rings": [
+     0,
+     3
+    ],
+    "vertices": 32,
+    "shortest": 0.9999999999999998,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 32,
+    "same_point_set_as": [
+     "B4[1]",
+     "D4[0, 2]",
+     "D4[0, 3]",
+     "D4[2, 3]"
+    ]
+   },
+   {
+    "group": "D4",
+    "rings": [
+     1,
+     2
+    ],
+    "vertices": 48,
+    "shortest": 0.9999999999999999,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 48,
+    "same_point_set_as": [
+     "B4[2, 3]",
+     "D4[0, 1]",
+     "D4[1, 2]",
+     "D4[1, 3]"
+    ]
+   },
+   {
+    "group": "D4",
+    "rings": [
+     1,
+     3
+    ],
+    "vertices": 48,
+    "shortest": 0.9999999999999999,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 48,
+    "same_point_set_as": [
+     "B4[2, 3]",
+     "D4[0, 1]",
+     "D4[1, 2]",
+     "D4[1, 3]"
+    ]
+   },
+   {
+    "group": "D4",
+    "rings": [
+     2,
+     3
+    ],
+    "vertices": 32,
+    "shortest": 0.9999999999999999,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 32,
+    "same_point_set_as": [
+     "B4[1]",
+     "D4[0, 2]",
+     "D4[0, 3]",
+     "D4[2, 3]"
+    ]
+   },
+   {
+    "group": "D4",
+    "rings": [
+     0,
+     1,
+     2
+    ],
+    "vertices": 96,
+    "shortest": 0.9999999999999994,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 96,
+    "same_point_set_as": [
+     "B4[1, 2]",
+     "D4[0, 1, 2]",
+     "D4[0, 1, 3]",
+     "D4[1, 2, 3]"
+    ]
+   },
+   {
+    "group": "D4",
+    "rings": [
+     0,
+     1,
+     3
+    ],
+    "vertices": 96,
+    "shortest": 0.9999999999999997,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 96,
+    "same_point_set_as": [
+     "B4[1, 2]",
+     "D4[0, 1, 2]",
+     "D4[0, 1, 3]",
+     "D4[1, 2, 3]"
+    ]
+   },
+   {
+    "group": "D4",
+    "rings": [
+     0,
+     2,
+     3
+    ],
+    "vertices": 96,
+    "shortest": 0.9999999999999996,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 96,
+    "same_point_set_as": [
+     "B4[1, 3]",
+     "D4[0, 2, 3]",
+     "F4[1]",
+     "F4[2]"
+    ]
+   },
+   {
+    "group": "D4",
+    "rings": [
+     1,
+     2,
+     3
+    ],
+    "vertices": 96,
+    "shortest": 0.9999999999999993,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 96,
+    "same_point_set_as": [
+     "B4[1, 2]",
+     "D4[0, 1, 2]",
+     "D4[0, 1, 3]",
+     "D4[1, 2, 3]"
+    ]
+   },
+   {
+    "group": "D4",
+    "rings": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "vertices": 192,
+    "shortest": 0.9999999999999989,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 192,
+    "same_point_set_as": [
+     "B4[1, 2, 3]",
+     "D4[0, 1, 2, 3]",
+     "F4[0, 1]",
+     "F4[2, 3]"
+    ]
+   },
+   {
+    "group": "F4",
+    "rings": [
+     0
+    ],
+    "vertices": 24,
+    "shortest": 0.9999999999999999,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 24,
+    "same_point_set_as": [
+     "B4[2]",
+     "D4[1]",
+     "F4[0]",
+     "F4[3]"
+    ]
+   },
+   {
+    "group": "F4",
+    "rings": [
+     1
+    ],
+    "vertices": 96,
+    "shortest": 0.9999999999999994,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 96,
+    "same_point_set_as": [
+     "B4[1, 3]",
+     "D4[0, 2, 3]",
+     "F4[1]",
+     "F4[2]"
+    ]
+   },
+   {
+    "group": "F4",
+    "rings": [
+     2
+    ],
+    "vertices": 96,
+    "shortest": 0.9999999999999994,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 96,
+    "same_point_set_as": [
+     "B4[1, 3]",
+     "D4[0, 2, 3]",
+     "F4[1]",
+     "F4[2]"
+    ]
+   },
+   {
+    "group": "F4",
+    "rings": [
+     3
+    ],
+    "vertices": 24,
+    "shortest": 0.9999999999999997,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 24,
+    "same_point_set_as": [
+     "B4[2]",
+     "D4[1]",
+     "F4[0]",
+     "F4[3]"
+    ]
+   },
+   {
+    "group": "F4",
+    "rings": [
+     0,
+     1
+    ],
+    "vertices": 192,
+    "shortest": 0.9999999999999991,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 192,
+    "same_point_set_as": [
+     "B4[1, 2, 3]",
+     "D4[0, 1, 2, 3]",
+     "F4[0, 1]",
+     "F4[2, 3]"
+    ]
+   },
+   {
+    "group": "F4",
+    "rings": [
+     0,
+     2
+    ],
+    "vertices": 288,
+    "shortest": 0.9999999999999991,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 288,
+    "same_point_set_as": [
+     "F4[0, 2]",
+     "F4[1, 3]"
+    ]
+   },
+   {
+    "group": "F4",
+    "rings": [
+     0,
+     3
+    ],
+    "vertices": 144,
+    "shortest": 0.9999999999999993,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 144,
+    "same_point_set_as": [
+     "F4[0, 3]"
+    ]
+   },
+   {
+    "group": "F4",
+    "rings": [
+     1,
+     2
+    ],
+    "vertices": 288,
+    "shortest": 0.9999999999999991,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 288,
+    "same_point_set_as": [
+     "F4[1, 2]"
+    ]
+   },
+   {
+    "group": "F4",
+    "rings": [
+     1,
+     3
+    ],
+    "vertices": 288,
+    "shortest": 0.9999999999999991,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 288,
+    "same_point_set_as": [
+     "F4[0, 2]",
+     "F4[1, 3]"
+    ]
+   },
+   {
+    "group": "F4",
+    "rings": [
+     2,
+     3
+    ],
+    "vertices": 192,
+    "shortest": 0.9999999999999988,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 192,
+    "same_point_set_as": [
+     "B4[1, 2, 3]",
+     "D4[0, 1, 2, 3]",
+     "F4[0, 1]",
+     "F4[2, 3]"
+    ]
+   },
+   {
+    "group": "F4",
+    "rings": [
+     0,
+     1,
+     2
+    ],
+    "vertices": 576,
+    "shortest": 0.9999999999999984,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 576,
+    "same_point_set_as": [
+     "F4[0, 1, 2]",
+     "F4[1, 2, 3]"
+    ]
+   },
+   {
+    "group": "F4",
+    "rings": [
+     0,
+     1,
+     3
+    ],
+    "vertices": 576,
+    "shortest": 0.999999999999998,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 576,
+    "same_point_set_as": [
+     "F4[0, 1, 3]",
+     "F4[0, 2, 3]"
+    ]
+   },
+   {
+    "group": "F4",
+    "rings": [
+     0,
+     2,
+     3
+    ],
+    "vertices": 576,
+    "shortest": 0.9999999999999984,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 576,
+    "same_point_set_as": [
+     "F4[0, 1, 3]",
+     "F4[0, 2, 3]"
+    ]
+   },
+   {
+    "group": "F4",
+    "rings": [
+     1,
+     2,
+     3
+    ],
+    "vertices": 576,
+    "shortest": 0.9999999999999979,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 576,
+    "same_point_set_as": [
+     "F4[0, 1, 2]",
+     "F4[1, 2, 3]"
+    ]
+   },
+   {
+    "group": "F4",
+    "rings": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "vertices": 1152,
+    "shortest": 0.9999999999999973,
+    "shortest_read_as": "all pairs",
+    "profiles_distinct": 1,
+    "profiles_read_at": 8,
+    "same_point_set_as": [
+     "F4[0, 1, 2, 3]"
+    ]
+   }
+  ],
+  "c1_distinct_point_sets": 30,
+  "cell600": {
+   "vertices": 120,
+   "matches_c1": null
+  },
+  "families": {
+   "binary_tetrahedral_order": 24,
+   "conjugate_subgroups": 5,
+   "inscribed_24_cells": 25,
+   "each_is_a_24_cell": true,
+   "disjoint_24_cell_pairs": 100,
+   "great_decagons": 72,
+   "orthogonal_decagon_pairs": 36
+  },
+  "code": "literal: N vertices x 4 coordinates x b bits, b in LITERAL_BITS. C1: log2(#groups) + log2(#non-empty ring sets) for an object a C1 code reaches, null otherwise. C2: 1 flag bit + C1, or 1 flag bit + C1(600-cell) + log2(#families) + log2(#choices of the k-set inside the family). The code is one declared choice; another code moves every number.",
+  "description_lengths_bits": [
+   {
+    "object": "A4[0]",
+    "vertices": 5,
+    "literal": {
+     "16": 320,
+     "32": 640
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "A4[1]",
+    "vertices": 10,
+    "literal": {
+     "16": 640,
+     "32": 1280
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "A4[2]",
+    "vertices": 10,
+    "literal": {
+     "16": 640,
+     "32": 1280
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "A4[3]",
+    "vertices": 5,
+    "literal": {
+     "16": 320,
+     "32": 640
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "A4[0, 1]",
+    "vertices": 20,
+    "literal": {
+     "16": 1280,
+     "32": 2560
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "A4[0, 2]",
+    "vertices": 30,
+    "literal": {
+     "16": 1920,
+     "32": 3840
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "A4[0, 3]",
+    "vertices": 20,
+    "literal": {
+     "16": 1280,
+     "32": 2560
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "A4[1, 2]",
+    "vertices": 30,
+    "literal": {
+     "16": 1920,
+     "32": 3840
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "A4[1, 3]",
+    "vertices": 30,
+    "literal": {
+     "16": 1920,
+     "32": 3840
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "A4[2, 3]",
+    "vertices": 20,
+    "literal": {
+     "16": 1280,
+     "32": 2560
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "A4[0, 1, 2]",
+    "vertices": 60,
+    "literal": {
+     "16": 3840,
+     "32": 7680
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "A4[0, 1, 3]",
+    "vertices": 60,
+    "literal": {
+     "16": 3840,
+     "32": 7680
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "A4[0, 2, 3]",
+    "vertices": 60,
+    "literal": {
+     "16": 3840,
+     "32": 7680
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "A4[1, 2, 3]",
+    "vertices": 60,
+    "literal": {
+     "16": 3840,
+     "32": 7680
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "A4[0, 1, 2, 3]",
+    "vertices": 120,
+    "literal": {
+     "16": 7680,
+     "32": 15360
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "B4[0]",
+    "vertices": 16,
+    "literal": {
+     "16": 1024,
+     "32": 2048
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "B4[1]",
+    "vertices": 32,
+    "literal": {
+     "16": 2048,
+     "32": 4096
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "B4[2]",
+    "vertices": 24,
+    "literal": {
+     "16": 1536,
+     "32": 3072
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "B4[3]",
+    "vertices": 8,
+    "literal": {
+     "16": 512,
+     "32": 1024
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "B4[0, 1]",
+    "vertices": 64,
+    "literal": {
+     "16": 4096,
+     "32": 8192
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "B4[0, 2]",
+    "vertices": 96,
+    "literal": {
+     "16": 6144,
+     "32": 12288
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "B4[0, 3]",
+    "vertices": 64,
+    "literal": {
+     "16": 4096,
+     "32": 8192
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "B4[1, 2]",
+    "vertices": 96,
+    "literal": {
+     "16": 6144,
+     "32": 12288
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "B4[1, 3]",
+    "vertices": 96,
+    "literal": {
+     "16": 6144,
+     "32": 12288
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "B4[2, 3]",
+    "vertices": 48,
+    "literal": {
+     "16": 3072,
+     "32": 6144
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "B4[0, 1, 2]",
+    "vertices": 192,
+    "literal": {
+     "16": 12288,
+     "32": 24576
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "B4[0, 1, 3]",
+    "vertices": 192,
+    "literal": {
+     "16": 12288,
+     "32": 24576
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "B4[0, 2, 3]",
+    "vertices": 192,
+    "literal": {
+     "16": 12288,
+     "32": 24576
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "B4[1, 2, 3]",
+    "vertices": 192,
+    "literal": {
+     "16": 12288,
+     "32": 24576
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "B4[0, 1, 2, 3]",
+    "vertices": 384,
+    "literal": {
+     "16": 24576,
+     "32": 49152
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "D4[0]",
+    "vertices": 8,
+    "literal": {
+     "16": 512,
+     "32": 1024
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "D4[1]",
+    "vertices": 24,
+    "literal": {
+     "16": 1536,
+     "32": 3072
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "D4[2]",
+    "vertices": 8,
+    "literal": {
+     "16": 512,
+     "32": 1024
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "D4[3]",
+    "vertices": 8,
+    "literal": {
+     "16": 512,
+     "32": 1024
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "D4[0, 1]",
+    "vertices": 48,
+    "literal": {
+     "16": 3072,
+     "32": 6144
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "D4[0, 2]",
+    "vertices": 32,
+    "literal": {
+     "16": 2048,
+     "32": 4096
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "D4[0, 3]",
+    "vertices": 32,
+    "literal": {
+     "16": 2048,
+     "32": 4096
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "D4[1, 2]",
+    "vertices": 48,
+    "literal": {
+     "16": 3072,
+     "32": 6144
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "D4[1, 3]",
+    "vertices": 48,
+    "literal": {
+     "16": 3072,
+     "32": 6144
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "D4[2, 3]",
+    "vertices": 32,
+    "literal": {
+     "16": 2048,
+     "32": 4096
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "D4[0, 1, 2]",
+    "vertices": 96,
+    "literal": {
+     "16": 6144,
+     "32": 12288
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "D4[0, 1, 3]",
+    "vertices": 96,
+    "literal": {
+     "16": 6144,
+     "32": 12288
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "D4[0, 2, 3]",
+    "vertices": 96,
+    "literal": {
+     "16": 6144,
+     "32": 12288
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "D4[1, 2, 3]",
+    "vertices": 96,
+    "literal": {
+     "16": 6144,
+     "32": 12288
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "D4[0, 1, 2, 3]",
+    "vertices": 192,
+    "literal": {
+     "16": 12288,
+     "32": 24576
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "F4[0]",
+    "vertices": 24,
+    "literal": {
+     "16": 1536,
+     "32": 3072
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "F4[1]",
+    "vertices": 96,
+    "literal": {
+     "16": 6144,
+     "32": 12288
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "F4[2]",
+    "vertices": 96,
+    "literal": {
+     "16": 6144,
+     "32": 12288
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "F4[3]",
+    "vertices": 24,
+    "literal": {
+     "16": 1536,
+     "32": 3072
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "F4[0, 1]",
+    "vertices": 192,
+    "literal": {
+     "16": 12288,
+     "32": 24576
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "F4[0, 2]",
+    "vertices": 288,
+    "literal": {
+     "16": 18432,
+     "32": 36864
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "F4[0, 3]",
+    "vertices": 144,
+    "literal": {
+     "16": 9216,
+     "32": 18432
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "F4[1, 2]",
+    "vertices": 288,
+    "literal": {
+     "16": 18432,
+     "32": 36864
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "F4[1, 3]",
+    "vertices": 288,
+    "literal": {
+     "16": 18432,
+     "32": 36864
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "F4[2, 3]",
+    "vertices": 192,
+    "literal": {
+     "16": 12288,
+     "32": 24576
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "F4[0, 1, 2]",
+    "vertices": 576,
+    "literal": {
+     "16": 36864,
+     "32": 73728
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "F4[0, 1, 3]",
+    "vertices": 576,
+    "literal": {
+     "16": 36864,
+     "32": 73728
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "F4[0, 2, 3]",
+    "vertices": 576,
+    "literal": {
+     "16": 36864,
+     "32": 73728
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "F4[1, 2, 3]",
+    "vertices": 576,
+    "literal": {
+     "16": 36864,
+     "32": 73728
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "F4[0, 1, 2, 3]",
+    "vertices": 1152,
+    "literal": {
+     "16": 73728,
+     "32": 147456
+    },
+    "C1": 5.906890595608519,
+    "C2": 6.906890595608519
+   },
+   {
+    "object": "snub 24-cell (600-cell minus one 24-cell)",
+    "vertices": 96,
+    "literal": {
+     "16": 6144,
+     "32": 12288
+    },
+    "C1": null,
+    "C2": 12.550746785383243
+   },
+   {
+    "object": "grand antiprism (600-cell minus an orthogonal decagon pair)",
+    "vertices": 100,
+    "literal": {
+     "16": 6400,
+     "32": 12800
+    },
+    "C1": null,
+    "C2": 13.076815597050832
+   },
+   {
+    "object": "bi-24-diminished 600-cell (two disjoint 24-cells)",
+    "vertices": 72,
+    "literal": {
+     "16": 4608,
+     "32": 9216
+    },
+    "C1": null,
+    "C2": 14.550746785383243
+   }
+  ],
+  "residual_objects": {
+   "snub 24-cell (600-cell minus one 24-cell)": {
+    "family": "24-cell",
+    "vertices": 96,
+    "choices": 25,
+    "point_sets_over_all_choices": 1,
+    "profiles_distinct": 1,
+    "profiles_read_at": 96,
+    "shortest_over_600cell_edge": 1.0,
+    "matches_c1": null
+   },
+   "grand antiprism (600-cell minus an orthogonal decagon pair)": {
+    "family": "decagon pair",
+    "vertices": 100,
+    "choices": 36,
+    "point_sets_over_all_choices": 1,
+    "profiles_distinct": 1,
+    "profiles_read_at": 100,
+    "shortest_over_600cell_edge": 1.0,
+    "matches_c1": null
+   },
+   "bi-24-diminished 600-cell (two disjoint 24-cells)": {
+    "family": "24-cell",
+    "vertices": 72,
+    "choices": 100,
+    "point_sets_over_all_choices": 1,
+    "profiles_distinct": 1,
+    "profiles_read_at": 72,
+    "shortest_over_600cell_edge": 1.0,
+    "matches_c1": null
+   }
+  },
+  "expectations": {
+   "E1": {
+    "expectation": "distinct C1 point sets over A4, B4, D4, F4, H4 = 46",
+    "expected": 46,
+    "observed": 30,
+    "source": "carried: Wikipedia, 'Uniform 4-polytope' (46 nonprismatic Wythoffian)",
+    "verdict": "not interpretable atm",
+    "note": "H4 dropped under --small"
+   },
+   "E2": {
+    "expectation": "the 600-cell built from coordinates matches one H4 Wythoff orbit",
+    "expected": true,
+    "observed": false,
+    "source": "derived: the 600-cell is {3,3,5}",
+    "verdict": "not interpretable atm",
+    "note": "H4 dropped under --small"
+   },
+   "E3": {
+    "expectation": "neither the grand antiprism nor the snub 24-cell matches any C1 point set",
+    "expected": true,
+    "observed": true,
+    "source": "carried: Wikipedia, 'Uniform 4-polytope' (nonwythoffian construction)",
+    "verdict": "holds",
+    "note": null
+   },
+   "E4": {
+    "expectation": "inscribed 24-cells in the 600-cell (coset construction) = 25",
+    "expected": 25,
+    "observed": 25,
+    "source": "carried from memory, not read this session",
+    "verdict": "holds",
+    "note": null
+   },
+   "E5": {
+    "expectation": "great decagons in the 600-cell = 72; completely orthogonal pairs = 36",
+    "expected": [
+     72,
+     36
+    ],
+    "observed": [
+     72,
+     36
+    ],
+    "source": "carried from memory, not read this session",
+    "verdict": "holds",
+    "note": null
+   },
+   "E6": {
+    "expectation": "grand antiprism: 100 vertices, one profile at every vertex",
+    "expected": [
+     100,
+     1
+    ],
+    "observed": [
+     100,
+     1
+    ],
+    "source": "carried: Wikipedia, 'Grand antiprism' (100 vertices, uniform)",
+    "verdict": "holds",
+    "note": null
+   },
+   "E7": {
+    "expectation": "snub 24-cell: 96 vertices, one profile at every vertex",
+    "expected": [
+     96,
+     1
+    ],
+    "observed": [
+     96,
+     1
+    ],
+    "source": "carried: Wikipedia, 'Uniform 4-polytope' (snub 24-cell, 96 vertices)",
+    "verdict": "holds",
+    "note": null
+   },
+   "E8": {
+    "expectation": "every choice inside a family gives the same diminished point set",
+    "expected": true,
+    "observed": true,
+    "source": "proposed: the families are single orbits of the 600-cell's symmetry",
+    "verdict": "holds",
+    "note": null
+   },
+   "E9": {
+    "expectation": "bi-24-diminished 600-cell (two disjoint 24-cells removed) is told apart from a uniform polytope by this run's instruments",
+    "expected": true,
+    "observed": false,
+    "source": "carried: Wikipedia, 'Uniform 4-polytope' lists it as nonuniform",
+    "verdict": "fails",
+    "note": null
+   },
+   "E11": {
+    "expectation": "every C1 orbit's vertex count divides the group order, and every orbit reads one profile",
+    "expected": true,
+    "observed": true,
+    "source": "post-hoc: added 2026-11-30 after the key_digits=9 run was read (H4 orbits of 7212 / 7218 / 14532 points); kept beside the first run",
+    "verdict": "holds",
+    "note": null
+   },
+   "E10": {
+    "expectation": "C2 is shorter than the literal code on every residual object, and costs every C1 object at most 1 extra bit",
+    "expected": true,
+    "observed": true,
+    "source": "proposed",
+    "verdict": "holds",
+    "note": null
+   }
+  },
+  "next_starting_points": [
+   {
+    "from": "E9",
+    "mismatch": "bi-24-diminished 600-cell (two disjoint 24-cells removed) is told apart from a uniform polytope by this run's instruments: expected True, got False",
+    "status": "PROPOSED: new starting point, not yet run"
+   }
+  ]
+ },
+ "angles": null,
+ "human_interest": null,
+ "ai_interest": "AI reading (Perplexity, written after the key_digits=9 run was read): where C1 stops depends on what C1 is allowed to hold. Ringed diagrams alone reach 45 distinct point sets; the carried count of 46 holds the snub 24-cell inside, as an alternation. The residual moves with the definition of the compression, not only with computation. C2 reaches the residual in about 13 bits against 6144 or more literal bits, but it also reaches the bi-24-diminished 600-cell, which the carried table calls nonuniform and which this run's probes cannot tell apart: C2 overgenerates, and the instrument does not see it.",
+ "compressibility": {
+  "definition": "one symbol per object, in run order: W = a C1 code reaches it, R = residual (C1 null)",
+  "n": 63,
+  "phrases": 3,
+  "zlib_ratio": 0.23809523809523808
+ },
+ "nature_match": null,
+ "divergence_note": null
+}

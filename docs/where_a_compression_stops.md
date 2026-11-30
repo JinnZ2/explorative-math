@@ -1,0 +1,88 @@
+# Where a compression stops
+
+CC0. Co-authored (JinnZ2, Perplexity). Started 2026-11-30.
+
+## The question (from the human, restated, not quoted)
+
+Everything computed up to a compression is known: the compression (a short
+rule, an equation set, a diagram) summarises it. Keep computing from it. The
+place where results stop being short under it is where it leaves off. What
+makes those results short again is the next compression. This happens in
+n-dimensional space.
+
+The method has no English name here (see CLAUDE.md, "words"). Pointers to
+related names, not a name for it: two-part minimum description length,
+matching pursuit / boosting (fit, take the residual, refit), cokernels,
+Alexander duality (the topology of a complement is fixed by the shape).
+
+## Procedure
+
+```text
+1  declare the compression C_k as a code, and its code length
+2  generate everything C_k reaches; keep every output
+3  write EXPECTATIONS before the run (text, expected value, source of the
+   value: computed, carried with a page, carried from memory, proposed)
+4  run; read each as holds / fails / not interpretable atm
+5  every 'fails' is copied into outputs.next_starting_points, and becomes an
+   open question in open_questions.md. A mismatch is not fixed in place:
+   the run that showed it is kept, and the follow-up is a new run
+6  a candidate C_{k+1} is kept only if it shortens the residual AND its cost
+   on what C_k already reached is logged
+7  an expectation added after a run was read is tagged post-hoc, with the
+   date, and kept beside the pre-registered ones
+```
+
+A mismatch can sit in three places, and the run says which when it can:
+in the mathematics, in the carried count, or in the instrument. All three
+are starting points.
+
+## First run: av, `experiments/wythoff_residual.py` (rank 4)
+
+C1 = ringed Coxeter diagrams of A4, B4, D4, F4, H4 under Wythoff's
+construction. C2 = C1, plus "the 600-cell with k disjoint members of a
+family deleted" (families: the 25 inscribed 24-cells, the 36 completely
+orthogonal decagon pairs).
+
+OBSERVED (`runs/wythoff_residual_seed0.json`, key_digits 9, and
+`runs/wythoff_residual_key{5,6,7,8}_seed0.json`):
+
+```text
+E1  fails  45 distinct C1 point sets, 46 expected (A4 9, B4 15, F4 6 new, H4 15,
+           D4 0 new)
+E2  holds  the 600-cell from coordinates matches an H4 Wythoff orbit
+E3  holds  grand antiprism and snub 24-cell match no C1 point set
+E4  holds  25 inscribed 24-cells (5 conjugate binary tetrahedral subgroups)
+E5  holds  72 great decagons, 36 completely orthogonal pairs
+E6  holds  grand antiprism: 100 vertices, one profile at every vertex
+E7  holds  snub 24-cell: 96 vertices, one profile at every vertex
+E8  holds  every choice inside a family gives the same point set
+           (25 snub, 36 grand antiprism, 100 bi-24-diminished choices)
+E9  fails  the bi-24-diminished 600-cell (72 vertices) reads one profile at
+           every vertex: this run's probes cannot tell it from a uniform one
+E10 holds  C2 ~12.9 / 13.4 bits for snub / grand antiprism, against 6144 /
+           6400 literal bits at b = 16; every C1 object costs 1 bit more
+E11 fails  (post-hoc) at key_digits 9, four H4 orbits read 7212, 7218, 7212,
+           14532 points; at key_digits 5-8 every orbit divides |W| and reads
+           one profile
+```
+
+DERIVED, with reasoning: E1. The carried page (Wikipedia, "Uniform
+4-polytope", fetched 2026-11-30) counts 9 + 15 + 9 + 1 + 15 - 3 = 46, where
+the 1 is the snub 24-cell, "1 special snub form in the [3,4,3] group". The
+same page labels a construction of the snub 24-cell "Nonwythoffian
+construction" in the H4 table. So the count of 46 holds the snub 24-cell
+inside the compression (as an alternation of a ringed diagram); this run's
+C1 has no alternation and holds it outside. 45 + 1 = 46. The mismatch is in
+the definition of C1, not in the arithmetic. Where a compression stops moves
+with what the compression is allowed to contain.
+
+Note, 2026-11-30: E3's source line, written before the run, cites the page
+for "nonwythoffian construction" for both objects. The page, read after the
+run, counts the snub 24-cell among the 46 Wythoffian forms. E3's text is
+kept as written; it holds for this run's C1 and does not hold for the page's.
+
+E9. C2 reaches the bi-24-diminished 600-cell, which the carried table calls
+nonuniform (cells: tridiminished icosahedra). The probes used here read
+distances only. C2 overgenerates and the instrument does not see it.
+
+The follow-ups are Q15-Q18 in open_questions.md.
