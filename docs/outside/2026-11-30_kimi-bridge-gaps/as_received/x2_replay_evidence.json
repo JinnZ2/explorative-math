@@ -1,0 +1,16 @@
+{
+ "schema": "bridge_gaps:v0.1",
+ "check": "X2 replay: em archive re-execution",
+ "experiment": "coxeter_plane",
+ "seed": 0,
+ "archive": "explorative-math/runs/coxeter_plane_seed0.json",
+ "method": "re-run experiments/coxeter_plane.py run(seed=0); recursive diff of archive outputs/cases + outputs/prediction + angles vs replay, tol 1e-9",
+ "result": {
+  "diffs": 0,
+  "tolerance": 1e-09,
+  "volatile_keys_in_archive": [],
+  "observer_slots_void": true
+ },
+ "verdict": "CONTEXT_FREE_EXACT under the bridge's T4 taxonomy: replays exactly, no volatile keys, observer slots VOID",
+ "note": "evidence, not promotion: one family at one seed; other families need the same check"
+}

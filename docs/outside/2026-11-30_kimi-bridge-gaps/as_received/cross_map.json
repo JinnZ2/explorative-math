@@ -1,0 +1,110 @@
+{
+ "schema": "bridge_gaps:v0.1",
+ "links": [
+  {
+   "id": "X1",
+   "direction": "bridge -> em",
+   "name": "claims_index scanner on explorative-math",
+   "what": "Run the bridge's FAIL-class scanner over em. em has probes and check() calls but no claim register; this says which em claims are executable and which are prose.",
+   "proof": "python claims_index.py with ROOT pointed at em; classes emitted",
+   "runnable_now": true,
+   "observed_support": {
+    "em_open_questions": 13,
+    "em_seeded_families": 79,
+    "em_volatile_families": 7,
+    "bridge_claim_ids": 251,
+    "bridge_prose_claims": 50
+   }
+  },
+  {
+   "id": "X2",
+   "direction": "bridge -> em",
+   "name": "printed-vs-executed replay harness for em runs",
+   "what": "em keeps 79 seeded run families; 7 carry volatile timing keys. The bridge's replay pattern (re-execute, diff excluding declared volatile fields) gives every em run archive a verification harness it currently lacks.",
+   "proof": "re-run one family (e.g. coxeter_plane --seed 0) to a tmp dir; diff against runs/coxeter_plane_seed0.json minus volatile keys",
+   "runnable_now": true,
+   "observed_support": {
+    "em_open_questions": 13,
+    "em_seeded_families": 79,
+    "em_volatile_families": 7,
+    "bridge_claim_ids": 251,
+    "bridge_prose_claims": 50
+   }
+  },
+  {
+   "id": "X3",
+   "direction": "bridge -> register",
+   "name": "EBR refuters as register fill conditions",
+   "what": "Every EBR row carries a Refuter. Register rows harvested from the bridge get fill_condition for free; UNVERIFIED rows (e.g. EBR_006) become seeded gaps restart.py can propose experiments against.",
+   "proof": "emit row count = EBR count; each row's fill_condition non-VOID",
+   "runnable_now": true,
+   "observed_support": {
+    "em_open_questions": 13,
+    "em_seeded_families": 79,
+    "em_volatile_families": 7,
+    "bridge_claim_ids": 251,
+    "bridge_prose_claims": 50
+   }
+  },
+  {
+   "id": "X4",
+   "direction": "bridge -> em",
+   "name": "snapshot classes (T4) as resume rules for em experiments",
+   "what": "The bridge's four-class snapshot taxonomy classifies which em run archives are resumable (CONTEXT_FREE_EXACT) and which need refresh bounds (CHAOTIC_REFRESH).",
+   "proof": "classify each family by volatile_keys + growth; one rule per class",
+   "runnable_now": true,
+   "observed_support": {
+    "em_open_questions": 13,
+    "em_seeded_families": 79,
+    "em_volatile_families": 7,
+    "bridge_claim_ids": 251,
+    "bridge_prose_claims": 50
+   }
+  },
+  {
+   "id": "X5",
+   "direction": "em -> register",
+   "name": "em 'Resolved when' probes are fill conditions already",
+   "what": "13 open questions carry explicit resolution probes -- the rarest shape in the v1 register (44 of 5,206 rows). Harvesting them raises the register's fill-condition coverage with zero new writing.",
+   "proof": "every Q-row emitted with fill_condition_source=repo_declared",
+   "runnable_now": true,
+   "observed_support": {
+    "em_open_questions": 13,
+    "em_seeded_families": 79,
+    "em_volatile_families": 7,
+    "bridge_claim_ids": 251,
+    "bridge_prose_claims": 50
+   }
+  },
+  {
+   "id": "X6",
+   "direction": "em -> bridge",
+   "name": "emlib probes as instruments for the bridge semantic-assignment gap",
+   "what": "RESEARCH_GAPS 'Semantic assignment' (NOT_STUDIED) needs a checkpoint-bound code-to-predicate mapping. em's probes (rotational_symmetry, mirror_residual) are measurement instruments that could score geometric codes once a checkpoint exists.",
+   "proof": "VOID until an identified NCM checkpoint is supplied",
+   "runnable_now": false,
+   "observed_support": {
+    "em_open_questions": 13,
+    "em_seeded_families": 79,
+    "em_volatile_families": 7,
+    "bridge_claim_ids": 251,
+    "bridge_prose_claims": 50
+   }
+  },
+  {
+   "id": "X7",
+   "direction": "restart.py -> both",
+   "name": "one scanner over both repos' disagreement logs",
+   "what": "em has divergence.jsonl semantics (latest-annotation-wins); the bridge has EBR status transitions. restart.py scan treats both as event sources and seeds the next experiment per gap.",
+   "proof": "restart.py scan over emitted bridge_gaps.jsonl finds fillable_unsearched rows",
+   "runnable_now": true,
+   "observed_support": {
+    "em_open_questions": 13,
+    "em_seeded_families": 79,
+    "em_volatile_families": 7,
+    "bridge_claim_ids": 251,
+    "bridge_prose_claims": 50
+   }
+  }
+ ]
+}
