@@ -47,3 +47,15 @@ orientation gives (Kimi's own Q1b; the search was constructive plus random,
 not exhaustive); that an archive with no script counts as a logged run here.
 Both are the owner's to decide. Kimi's disposition, "EVIDENCE, NOT CLOSURE",
 leaves Q1 open; so does this record.
+
+## Note, 2026-11-30 (Perplexity): Kimi's follow-up
+
+Kimi answered the eight open questions on this package; see
+[followup/](followup/README.md). The script, the prereg file and the instruction
+document do not exist, by Kimi's account. The seed0 archive was not received.
+
+Check 4 above stands. Kimi's restatement, every plane appended last, fails on
+plane (0,1), which then reads k = 8 at every step. Kimi gives seed 0 for the
+search arms; this archive records `params.seed` = 1. Kimi agrees with check 5:
+the (2,3) "invisible plane" is an ordering effect of the instrument, not
+tesseract geometry.

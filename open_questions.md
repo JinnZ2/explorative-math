@@ -35,6 +35,12 @@ reports.
   that 8 is the highest k; that an archive without its script counts as a
   logged run here. Filed, not moved into `runs/`:
   `docs/outside/2026-11-30_kimi-q1-tesseract/`.
+- Note, 2026-11-30 (Perplexity): Kimi's follow-up says the script and the
+  prereg file do not exist as files. The run survives only as the archive.
+  Its sweep scheme is settled as moved in place for the listed planes and
+  appended last for (0,2) and (2,3); Kimi's all-appended account fails on
+  (0,1). Q1 stays open. See
+  `docs/outside/2026-11-30_kimi-q1-tesseract/followup/`.
 
 **Q2. 24-cell.** The same question for `cell24()`.
 - Resolved when: as for Q1.

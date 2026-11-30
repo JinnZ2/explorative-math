@@ -1,0 +1,259 @@
+{
+ "item4_sweep_scheme": {
+  "(0, 3)": {
+   "archive": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    8,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "append_last": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    8,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "append_last_matches": true,
+   "in_place_matches": true
+  },
+  "(0, 1)": {
+   "archive": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    8,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "append_last": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "append_last_matches": false,
+   "in_place_matches": true
+  },
+  "(1, 3)": {
+   "archive": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    8,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "append_last": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    8,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "append_last_matches": true,
+   "in_place_matches": true
+  },
+  "(1, 2)": {
+   "archive": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    8,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "append_last": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    8,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "append_last_matches": true,
+   "in_place_matches": true
+  },
+  "(0, 2)": {
+   "archive": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    8,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "append_last_matches": true
+  },
+  "(2, 3)": {
+   "archive": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "append_last_matches": true
+  }
+ },
+ "item5_6_archive": {
+  "params_seed": 1,
+  "perturb_sigmas": [
+   1e-06,
+   0.0001,
+   0.01,
+   0.1
+  ],
+  "perturbation_arm": {
+   "1e-06": {
+    "n": 200,
+    "k>2 count": 55
+   },
+   "0.0001": {
+    "n": 200,
+    "k>2 count": 0
+   },
+   "0.01": {
+    "n": 200,
+    "k>2 count": 0
+   },
+   "0.1": {
+    "n": 200,
+    "k>2 count": 0
+   }
+  },
+  "random_arm": {
+   "n": 2000,
+   "best_k": [
+    2
+   ],
+   "n_with_k_gt_2": 0
+  },
+  "seed_fields_in_arms": [
+   "seed0 archive stored [2] from a stale loop variable; rounded-angle replay reads [2] at rel_tol=1e-9, [2,4,8] at 1e-6"
+  ]
+ },
+ "item5_binomial_sd_at_p_55_over_200": 6.314665470157545,
+ "item2_files_matching_prereg_sha256": [],
+ "item8_defined_in": {
+  "hypercube": [
+   "toolkit/primitives.py"
+  ],
+  "rotate_many": [
+   "toolkit/primitives.py"
+  ],
+  "project": [
+   "toolkit/primitives.py"
+  ],
+  "all_planes": [
+   "toolkit/primitives.py"
+  ],
+  "coxeter_plane": [
+   "toolkit/primitives.py"
+  ],
+  "rotational_symmetry": [
+   "toolkit/probes.py"
+  ],
+  "rotate_project": [
+   "toolkit/composers.py"
+  ],
+  "write_run": [
+   "emlib.py"
+  ]
+ },
+ "restart": {
+  "md5": "5c53586c7596910e714dac621c5a43d4",
+  "selftest_last_line": "selftest: 17 checks, 0 failed",
+  "fixtures_named": [
+   "R01",
+   "R02",
+   "R03",
+   "R04",
+   "R05",
+   "R06",
+   "R07",
+   "R08",
+   "R09"
+  ],
+  "mentions_declared_json": false,
+  "mentions_PYTHONPATH_or_os_environ": false,
+  "schema_version": "restart.v0"
+ }
+}
