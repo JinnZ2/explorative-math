@@ -117,6 +117,10 @@ toolkit/
                        the turns / mirrors that leave it unchanged, voids, angular gaps;
                        on the sphere, voids by a seeded hill climb
   hull4.py             facets of the convex hull of points on a sphere in R^4, brute force
+  pieces.py            split a long run into saved pieces: each call computes missing
+                       pieces for a time budget and writes each as it finishes (temp
+                       file + rename); stale versions moved to stale/; assemble when
+                       complete; imported pieces from earlier runs are labelled
   cells.py             facets of points on a sphere in R^4 anchored at near neighbours
                        (shells), 2-faces, closure certificate (each 2-face in exactly 2
                        facets), Euler number, regular_face / one_profile / uniform_reading
@@ -235,7 +239,9 @@ experiments/
                              degrees-of-freedom count against the result; --small
   rounding_bound.py       ay Q17: float drift per orbit, key-digit sweep 0..17, inventory of
                              every round( site; --small (~3 min, digits 0..14); full run
-                             ~45 min: H4 orbits run away past the drift bound
+                             ~45 min: H4 orbits run away past the drift bound;
+                             --pieces / --import / --status / --assemble run it in
+                             saved pieces (toolkit/pieces.py), --dmax to go further
   wythoff_rank5.py        az Q18: A5, B5, D5, prisms over rank-4 forms, alternations, C2
                              prisms; carried counts 104 set beside; --small
   exact_inflation.py      s  Fibonacci / pentagon / Penrose inflation in exact forms:

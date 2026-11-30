@@ -26,7 +26,21 @@ key_digits 9 four H4 orbits were over-counted; at 5-8 none were.
 
   python3 experiments/rounding_bound.py [seed]
   python3 experiments/rounding_bound.py --small [seed]   # drops H4, digits 0..14 (G2 untested)
+
+  in pieces (toolkit/pieces.py), for runs longer than one sitting:
+  python3 experiments/rounding_bound.py --pieces [--budget 120] [--dmax 17] [--small]
+      compute the next missing pieces (one orbit's drift, or one orbit at one
+      digit bound) for about --budget seconds; each is saved as it finishes
+      in runs/pieces/rounding_bound/. Call again to go on.
+  python3 experiments/rounding_bound.py --import runs/rounding_bound_small_seed0.json
+      take the pieces an earlier run already holds (marked imported)
+  python3 experiments/rounding_bound.py --status [--dmax N] [--small]
+  python3 experiments/rounding_bound.py --assemble [--dmax N] [--small]
+      when every piece of the plan is present, write
+      runs/rounding_bound_pieces[_small]_d<N>_seed0.json
+  Raising --dmax adds pieces and keeps every piece already done.
 """
+import json
 import math
 import re
 import sys
@@ -35,6 +49,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import emlib  # noqa: E402
+from toolkit import pieces  # noqa: E402
 import wythoff_residual as W  # noqa: E402
 
 NAME = "rounding_bound"
@@ -101,25 +116,59 @@ def inventory():
     return out
 
 
+RING_SETS = [s for r in range(1, 5) for s in __import__("itertools").combinations(range(4), r)]
+
+
+def code_of(g, rings):
+    return f"{g}{list(rings)}"
+
+
+def start(code):
+    g, rest = code[:2], code[2:]
+    rings = set(int(x) for x in rest.strip("[]").split(",") if x.strip())
+    roots = W.simple_roots(W.GROUPS[g])
+    return g, roots, W.solve(roots, [0.5 if i in rings else 0.0 for i in range(4)])
+
+
+def drift_piece(code):
+    _, roots, p = start(code)
+    pts, s, depth = orbit_with_drift(p, roots)
+    return {"vertices": len(pts), "drift": s, "depth": depth,
+            "radius": math.sqrt(W.dot(pts[0], pts[0]))}
+
+
+def count_piece(code, d):
+    _, roots, p = start(code)
+    return {"count": orbit_at(p, roots, d)}
+
+
+def row(code, dr, counts):
+    """counts: {d: count}. One row of the sweep, from its pieces."""
+    g = code[:2]
+    n, s = dr["vertices"], dr["drift"]
+    sweep = []
+    for d in sorted(counts):
+        c = counts[d]
+        sweep.append({"digits": d, "count": c,
+                      "right": c == n and W.ORDER[g] % n == 0 if c else False,
+                      "split_bound": 4 * n * s * 10 ** d})
+    return {"code": code, "vertices": n, "radius": dr["radius"], "drift": s,
+            "depth": dr["depth"], "sweep": sweep}
+
+
 def run(small=False):
     groups = W.SMALL_GROUPS if small else tuple(W.GROUPS)
-    ring_sets = [s for r in range(1, 5) for s in __import__("itertools").combinations(range(4), r)]
+    dmax = SMALL_DMAX if small else DMAX
     rows = []
     for g in groups:
-        roots = W.simple_roots(W.GROUPS[g])
-        for rings in ring_sets:
-            p = W.solve(roots, [0.5 if i in rings else 0.0 for i in range(4)])
-            pts, s, depth = orbit_with_drift(p, roots)
-            n = len(pts)
-            radius = math.sqrt(W.dot(pts[0], pts[0]))
-            sweep = []
-            for d in range(0, (SMALL_DMAX if small else DMAX) + 1):
-                c = orbit_at(p, roots, d)
-                sweep.append({"digits": d, "count": c,
-                              "right": c == n and W.ORDER[g] % n == 0 if c else False,
-                              "split_bound": 4 * n * s * 10 ** d})
-            rows.append({"code": f"{g}{list(rings)}", "vertices": n, "radius": radius,
-                         "drift": s, "depth": depth, "sweep": sweep})
+        for rings in RING_SETS:
+            c = code_of(g, rings)
+            rows.append(row(c, drift_piece(c), {d: count_piece(c, d)["count"]
+                                                for d in range(dmax + 1)}))
+    return analyse(rows, groups, dmax)
+
+
+def analyse(rows, groups, dmax):
     # the law
     up_ok, up_bad, low_ok = [], [], []
     for r in rows:
@@ -150,7 +199,8 @@ def run(small=False):
                         "radius": r["radius"], "right_at_digits": good})
     return {"rows": rows, "windows": windows, "expectations": checks,
             "next_starting_points": nexts, "inventory": inventory(),
-            "instrument": {"drift_read_at_digits": 6, "dmax": SMALL_DMAX if small else DMAX, "groups": list(groups)}}
+            "instrument": {"drift_read_at_digits": 6, "dmax": dmax, "groups": list(groups)}}
+
 
 
 AI_INTEREST = (
@@ -162,15 +212,62 @@ AI_INTEREST = (
     "size; 7 covers everything run here, rank-5 prisms included.")
 
 
-def main(argv):
-    small = "--small" in argv
-    args = [a for a in argv if a != "--small"]
-    seed = int(args[0]) if args else 0
-    out = run(small)
+def plan(groups, dmax):
+    """Piece keys in run order: every orbit's drift, then counts by digits,
+    so a stop at any point leaves the low digits done first."""
+    codes = [code_of(g, r) for g in groups for r in RING_SETS]
+    return [f"{c}|drift" for c in codes] + [f"{c}|d{d:02d}" for d in range(dmax + 1)
+                                           for c in codes]
+
+
+def compute(key):
+    code, part = key.split("|")
+    return drift_piece(code) if part == "drift" else count_piece(code, int(part[1:]))
+
+
+def piece_version():
+    return pieces.version(keyd, orbit_with_drift, orbit_at, start, drift_piece, count_piece,
+                          W.reflect, W.solve, W.simple_roots)
+
+
+def from_pieces(values, groups, dmax):
+    rows = []
+    for g in groups:
+        for r in RING_SETS:
+            c = code_of(g, r)
+            rows.append(row(c, values[f"{c}|drift"],
+                            {d: values[f"{c}|d{d:02d}"]["count"] for d in range(dmax + 1)}))
+    return analyse(rows, groups, dmax)
+
+
+def import_run(store, path):
+    """Pieces from an earlier run file, marked imported; a piece already held
+    is not replaced."""
+    raw = Path(path).read_bytes()
+    if path.endswith(".gz"):
+        raw = __import__("gzip").decompress(raw)
+    rec = json.loads(raw)
+    n = 0
+    for r in rec["outputs"]["rows"]:
+        items = [(f'{r["code"]}|drift', {k: r[k] for k in ("vertices", "drift", "depth", "radius")})]
+        items += [(f'{r["code"]}|d{x["digits"]:02d}', {"count": x["count"]}) for x in r["sweep"]]
+        for k, v in items:
+            if store.load(k) is None:
+                store.save(k, v, "imported", 0.0, imported_from=Path(path).name)
+                n += 1
+    return n
+
+
+def opt(argv, name, cast, default):
+    if name in argv:
+        return cast(argv[argv.index(name) + 1])
+    return default
+
+
+def write(out, name, seed, params):
     syms = ["".join("1" if x["right"] else "0" for x in r["sweep"]) for r in out["rows"]]
-    comp = emlib.compressibility(syms, "per orbit, digits 0..DMAX: 1 = right count, 0 = wrong")
-    path = emlib.write_run(NAME + ("_small" if small else ""), seed,
-                           {"small": small, "dmax": SMALL_DMAX if small else DMAX}, out, None, AI_INTEREST, comp, None)
+    comp = emlib.compressibility(syms, "per orbit, digits 0..dmax: 1 = right count, 0 = wrong")
+    path = emlib.write_run(name, seed, params, out, None, AI_INTEREST, comp, None)
     print(path)
     for k, c in out["expectations"].items():
         print(k, c["verdict"], c["observed_count"], c["observed"][:6])
@@ -178,6 +275,41 @@ def main(argv):
         print(w["code"], w["vertices"], f'{w["drift"]:.2e}', round(w["radius"], 2),
               w["right_at_digits"])
     print("round( sites:", len(out["inventory"]))
+
+
+def main(argv):
+    small = "--small" in argv
+    seed = 0
+    piece_mode = [m for m in ("--pieces", "--status", "--assemble", "--import") if m in argv]
+    if not piece_mode:
+        args = [a for a in argv if a != "--small"]
+        seed = int(args[0]) if args else 0
+        dmax = SMALL_DMAX if small else DMAX
+        write(run(small), NAME + ("_small" if small else ""), seed,
+              {"small": small, "dmax": dmax})
+        return
+    groups = W.SMALL_GROUPS if small else tuple(W.GROUPS)
+    dmax = opt(argv, "--dmax", int, SMALL_DMAX if small else DMAX)
+    store = pieces.Store(NAME, opt(argv, "--root", str, None))
+    ver = piece_version()
+    keys = plan(groups, dmax)
+    if "--import" in argv:
+        print("imported", import_run(store, opt(argv, "--import", str, None)), "pieces")
+    if "--pieces" in argv:
+        st = store.run(keys, compute, ver, opt(argv, "--budget", float, 120.0))
+        print("ran", st["ran"], "this call")
+    st = store.status(keys, ver)
+    left = st["missing"] + st["stale"]
+    print(f'pieces: {len(st["done"])} computed, {len(st["imported"])} imported, '
+          f'{len(left)} left of {len(keys)}' + (f'; next {left[0]}' if left else ""))
+    if "--assemble" in argv:
+        values, meta = store.assemble(keys, ver)
+        if values is None:
+            print("not assembled:", len(left), "pieces left")
+            return
+        out = from_pieces(values, groups, dmax)
+        write(out, f"{NAME}_pieces{'_small' if small else ''}_d{dmax}", seed,
+              {"small": small, "dmax": dmax, "assembled_from_pieces": meta})
 
 
 if __name__ == "__main__":

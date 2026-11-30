@@ -132,6 +132,33 @@ it. At digits 0..17 the small run took over 10 minutes, so small mode keeps
 scales with N s, G1's 0.01 threshold is about 3 digits conservative, and one
 fixed key bound is safe only up to an orbit size.
 
+## Running past 14 digits in pieces
+
+Added 2026-11-30 at the user's request: runs longer than one sitting, from a
+phone. `toolkit/pieces.py` splits the sweep into pieces (one orbit's drift,
+or one orbit at one digit bound), saves each when it finishes, and resumes
+from the first missing one on the next call. Pieces from an earlier run file
+are imported and labelled. The record is written only when every piece is
+present.
+
+```text
+python3 experiments/rounding_bound.py --import runs/rounding_bound_small_seed0.json
+python3 experiments/rounding_bound.py --pieces --budget 120     # repeat
+python3 experiments/rounding_bound.py --status
+python3 experiments/rounding_bound.py --assemble                # -> runs/rounding_bound_pieces_d17_seed0.json
+python3 experiments/rounding_bound.py --pieces --dmax 20        # go further; done pieces kept
+```
+
+OBSERVED, checks run before committing: the full run imported as pieces and
+assembled gives the same rows, windows and verdicts. Eight pieces computed
+fresh (among them H4 omnitruncated at 9, 12, 13 digits) equal the full run's
+values. The small plan run in six 30 s calls equals the one-sitting small
+run. A call killed after 12 s left 920 of 960 pieces and no half piece.
+A piece that hits the runaway cap (576000 points) costs 6-9 s here whatever
+the orbit's size; those pieces are most of the full run's time. Not run: a
+phone; beyond 17 digits (a double holds about 15-17 significant digits, so
+the count there reads rounding of the float, not of the geometry).
+
 ## Scope map
 
 Where each thing holds, where it breaks, why, and what still works past
