@@ -1,0 +1,48 @@
+--- as_received/bridge_gaps.py	2026-11-30 15:59:16.521957362 +0000
++++ corrected/bridge_gaps.py	2026-11-30 16:04:25.105957362 +0000
+@@ -176,7 +176,11 @@
+ # parsing: explorative-math surfaces
+ # ---------------------------------------------------------------------------
+ 
+-Q_HEAD = re.compile(r"^\*\*(Q\d+)\.\s*(.+?)\*\*\s*(.*)", re.M)
++# Corrected 2026-11-30 by Perplexity: the title may run over more than one
++# line (em Q12 does); the original pattern matched one line and dropped it
++# silently. Q_LINE counts headings so a miss now fails loudly.
++Q_HEAD = re.compile(r"^\*\*(Q\d+)\.\s*(.+?)\*\*[ \t]*([^\n]*)", re.M | re.S)
++Q_LINE = re.compile(r"^\*\*Q\d+\.", re.M)
+ 
+ 
+ def parse_open_questions(path):
+@@ -184,13 +188,16 @@
+     if not os.path.exists(path):
+         return rows
+     text = open(path, encoding="utf-8").read()
++    found = len(Q_HEAD.findall(text))
++    if found != len(Q_LINE.findall(text)):
++        raise ValueError(f"{path}: {len(Q_LINE.findall(text))} Q headings, {found} parsed")
+     for m, body in _sections(text, Q_HEAD):
+         def bullet(label):
+             b = re.search(r"^-\s*" + label + r":?\s*(.+?)(?=^-\s|\Z)", body, re.S | re.M)
+             return " ".join(b.group(1).split()) if b else VOID
+         rows.append({
+-            "native_id": m.group(1), "title": m.group(2),
+-            "statement": (m.group(2) + ". " + m.group(3)).strip(),
++            "native_id": m.group(1), "title": " ".join(m.group(2).split()),
++            "statement": (" ".join(m.group(2).split()) + ". " + m.group(3)).strip(),
+             "falsifier": bullet("Resolved when"),
+             "tools": bullet("Tools"),
+             "recorded": bullet("Recorded beside it"),
+@@ -531,6 +538,13 @@
+         "- Tools: `primitives.hypercube`.\n\n**Q2. 24-cell.** Same.\n- Resolved when: as Q1.\n")
+     qs = parse_open_questions(qf)
+     ck("open questions parsed", len(qs) == 2 and qs[0]["falsifier"].startswith("a logged run"))
++    open(qf, "w").write(
++        "**Q1. One line.** A.\n- Resolved when: r1.\n\n"
++        "**Q2. A title that runs over\ntwo lines?** Status: x.\n- Resolved when: r2.\n")
++    qs = parse_open_questions(qf)
++    ck("multi-line Q title parsed (corrected 2026-11-30)",
++       [q["native_id"] for q in qs] == ["Q1", "Q2"]
++       and qs[1]["title"] == "A title that runs over two lines?" and qs[1]["falsifier"] == "r2.")
+ 
+     ax = assess({"native_id": "Z-1", "falsifier": "x fails", "statement": "s"}, {})
+     ck("free runnable", ax["runnable_now"] and ax["cost_class"] == "FREE")

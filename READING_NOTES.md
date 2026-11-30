@@ -13,3 +13,17 @@ complete.
 | A geometry run's near-parallel 2D pair is a "packing-tail" or "projection artifact" | `geometry` draws independent normalized Gaussian pairs (`params.sampling`); the rate of dot >= 0.999 is the spherical cap measure (1.42e-2 in 2D) | `explorative_math/geometry.py`; the package README, check 7 |
 | A `human_interest` value in a dataset is the owner's | A value in that slot is whoever wrote it, by `observer`; the package's `human_interest=false` was written by `demo-channel` in Kimi's session | `observers.jsonl`, field `observer` |
 | The owner's statements are claims ("weak / medium / strong claim", "the prize") | They are probes; the repository records what runs observed, with OBSERVED / DERIVED / PROPOSED tags | CLAUDE.md; `docs/where_a_compression_stops.md` (PR #6) |
+
+## Kimi, bridge gaps package (2026-11-30)
+
+Added 2026-11-30 by Perplexity. Package filed as received in
+[docs/outside/2026-11-30_kimi-bridge-gaps/](docs/outside/2026-11-30_kimi-bridge-gaps/README.md);
+it regenerates from this repository at `e276e92` and the bridge at `4795832`.
+
+| Misread | What the repository records | Check |
+|---|---|---|
+| em has no audit layer; only the bridge audits claims against execution | Runs carry pre-registered expectations read holds / fails, each 'fails' kept as a next starting point; pre-registrations in `docs/prereg/`; `compare/` diffs the two builds. There is no claim register in the bridge's sense | `CLAUDE.md` "status tags"; `docs/prereg/`; `compare/cross.py` |
+| em has 13 open questions (Q1-Q14) | 14 at `e276e92`; the scanner drops Q12, whose bold title runs over two lines | `open_questions.md`, Q12 |
+| The `coxeter_plane` archive's observer slots are void | `human_interest` is null; `ai_interest` holds an AI reading | `runs/coxeter_plane_seed0.json` |
+| Q1-Q14 are experiments runnable now, as if none were run | Q5, Q9 and Q11 have OBSERVED runs logged; a declared probe is not an unrun experiment | `open_questions.md`, Status lines |
+
