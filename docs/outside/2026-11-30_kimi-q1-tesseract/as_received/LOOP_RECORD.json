@@ -1,0 +1,49 @@
+{
+ "schema": "bridge_gaps:v0.1",
+ "date": "2026-11-30",
+ "loop": "gap -> seed -> prereg -> run -> archive -> audit -> disposition",
+ "gap": {
+  "repo": "em",
+  "id": "Q1",
+  "probe": "a logged run gives the angles and the k, and no other logged run beats that k"
+ },
+ "prereg_sha256": "62df15b245ee9c571f124740aae2cb4bc6ebdcd759b259bc77beffc534dedd83",
+ "runs": [
+  {
+   "file": "q1_tesseract_angles_seed0.json",
+   "status": "DEFECTIVE specimen retained",
+   "defects": [
+    "stale variable wrote k=[2] over the true [2,4,8]",
+    "6-decimal angle rounding fails replay at rel_tol=1e-9"
+   ]
+  },
+  {
+   "file": "q1_tesseract_angles_seed1.json",
+   "status": "audit PASS",
+   "audit": "replay from archived angles alone reproduces [2,4,8] at rel_tol 1e-6 and 1e-9; cross-checks recorded Coxeter basis to 2.2e-16"
+  }
+ ],
+ "findings": {
+  "answer": {
+   "planes_angles": {
+    "(0,3)": 0.61548,
+    "(0,1)": -0.523599,
+    "(1,3)": -0.61548,
+    "(1,2)": -0.785398
+   },
+   "k": [
+    2,
+    4,
+    8
+   ]
+  },
+  "null_arm": "0/2000 random orientations exceeded k=2",
+  "isolation": "k=8 basin width matches probe rel_tol=1e-6; gone at 1e-4 perturbation",
+  "bonus_observation": "plane (2,3) is invisible to the projection at this construction: k=8 at all 13 sweep steps \u2014 a resolution-leak / degeneracy datum for Q12 and Q3"
+ },
+ "disposition": "EVIDENCE, NOT CLOSURE. Q1's probe is met by the seed1 archive (angles + k logged, unbeaten by any logged run). Q1 stays OPEN in the repo until its audit accepts the run; any future logged k>8 reopens it.",
+ "opened_next": [
+  "Q1b: is k=8 provably maximal for hypercube(4)? search was constructive + random, not exhaustive",
+  "Q12-adjacent: probe tolerance vs logged-angle precision is a resolution leak class"
+ ]
+}
