@@ -244,6 +244,9 @@ experiments/
                              saved pieces (toolkit/pieces.py), --dmax to go further
   wythoff_rank5.py        az Q18: A5, B5, D5, prisms over rank-4 forms, alternations, C2
                              prisms; carried counts 104 set beside; --small
+  loop_length.py          ba Q25/Q26 source: loop length against rank, ranks 2-5, two rule
+                             cuts, residual for every subset of kinds; pre-registered in
+                             docs/prereg/prereg_loop_length_2026-11-30.json; --small
   exact_inflation.py      s  Fibonacci / pentagon / Penrose inflation in exact forms:
                              two constructions per level must be EQUAL; --small
   field_response.py       t  hexagonal sheet under a gradient field + uniform control;

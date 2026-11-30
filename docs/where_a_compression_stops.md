@@ -167,6 +167,74 @@ as `runs/rounding_bound_pieces_d17_seed0.json`; rows, windows and verdicts
 equal the one-sitting full run, and `tests/test_pieces.py` checks that on
 every suite run.
 
+## Loop length against rank (ba), 2026-11-30
+
+Pre-registered before any code: `docs/prereg/prereg_loop_length_2026-11-30.json`
+(commit 326a77f, pushed before `experiments/loop_length.py` existed). Question,
+from the assistant's offer, which the human accepted ("Yes please"): does the
+loop end within a number of steps bounded by rank? Pointer, not a claim:
+Hilbert's syzygy theorem bounds a minimal free resolution over n variables by
+n.
+
+A step is one rule kind from a declared menu; a set of kinds reaches its
+closure under composition in any order. Cut A: R1 ringed irreducible diagram,
+R2 product, R3 alternation, R4 600-cell vertex removal. Cut B: B1 ringed
+diagram of any kind (products of Wythoff objects only), B3 alternation, B4
+removal, no product of an alternated or removed object. Targets are the
+convex uniform lists with polygon factors of at most 12 sides: 10, 36, 127,
+418 in ranks 2-5.
+
+OBSERVED (`runs/loop_length_seed0.json.gz`, 31 s; `_small`, ranks 2-4, 16 s):
+
+```text
+residual by kinds (cut A)   R1   +R2  +R3  +R4  +R2R3 +R2R4 +R3R4 all  steps
+rank 2 (10)                  0                                         1
+rank 3 (36)                 20    11   18   20     0    11    18    0   3
+rank 4 (127)                82    13   81   80     1    11    80    0   4
+rank 5 (418)               360   112  360  360     1   110   360    0   4
+cut B steps: rank 2 1, rank 3 2, rank 4 does not close (11 left), rank 5 does not close (112 left)
+```
+
+Every pre-registered residual, step count and the cut-B non-closure hold
+(31 expectations, every one holds). P1 (cut A count <= rank) holds. Cancellation check: rank 3
+and 5 reach exactly 36 and 418 distinct uniform-reading sets, rank 4 reaches
+127 plus one set read non-uniform (bi-24-diminished, cells read). No uniform
+set outside the bound was counted.
+
+DERIVED, with reasoning:
+
+- P1 has power only in ranks 2 and 3: a menu of four kinds cannot give a
+  count above 4. Written before the run; it is why ranks 4 and 5 passing says
+  nothing about rank.
+- Rank 3 meets the bound exactly (3 = 3) under cut A and sits below it (2)
+  under cut B. The same geometry gives 3, 2 or "does not close" depending on
+  how the rules are cut. The count measures the menu as much as the space.
+- Each kind enters where a family first needs it, not one per rank: rank 3
+  needs R2 and R3 at once (prisms; snubs and antiprisms), rank 4 adds R4 (the
+  grand antiprism only). Rank 5 adds no kind and no closing subset changes.
+- The snub 24-cell is reached by two kinds, R3 and R4 (kinds {R1,R3} and
+  {R1,R4}): two compressions overlap on one object. This is why rank 5's
+  +R2R4 leaves 110 and not 111.
+- Cut B fails to close because the objects left need a product taken after
+  an alternation; alternating the whole prism diagram never reaches equal
+  edges there (az K3, Q20). Order of composition is the content of R2 being a
+  separate kind.
+
+EXPLORE, not pre-registered: in rank 3 every alternation's
+degrees-of-freedom count holds (free = conditions), the alternated truncated
+octahedron included, and it gives the icosahedron. In ranks 4 and 5 every
+case where equal edges occur with conditions > free is a demicube output
+(the 16-cell, 8 points; the 5-demicube, 16 points) or the snub 24-cell. See
+the note on Q19.
+
+What this does not establish: a bound for any other menu or any unbounded
+family; the syzygy analogy; uniformity beyond the necessary tests (faces not
+read in R^3 or R^5). Where it is predicted to break, carried only and not
+run: the non-convex rank-3 list, where the great dirhombicosidodecahedron
+"cannot be made by the Wythoff construction from a spherical triangle"
+(Wikipedia, fetched 2026-11-30), so cut A extended to Schwarz triangles would
+need a fourth kind beyond R1-R3: count 4 > 3 (Q25).
+
 ## Scope map
 
 Where each thing holds, where it breaks, why, and what still works past
@@ -182,6 +250,7 @@ marked.
 | distance probe (av) | tells orbits apart | cannot see bi-24-diminished's cells | one profile is necessary, not sufficient, for uniform | cell reader (aw) |
 | cell reader (aw) | every set up to 720 points, closure certificate held | sets above 720 (13 controls); one set closed only at shells 3; R^4 only | facet search cost grows with point count; the shell count must cover the longest cell edge | widening retries; star-of-one-vertex reading (Q21); rank 5 needs 4-face reading (Q24) |
 | rounding dedup | 1 digit to an orbit-size-dependent top (8 for the largest H4) | d = 0 (merges); above the top (splits, runaway) | at d = 0, +-0.5 rounds alike; above the top, float drift straddles a grid edge with probability ~ N s 10^d | choose digits per orbit size; exact arithmetic (Q17 inventory) |
+| loop length (ba) | cut A, convex, ranks 2-5: count <= rank (1, 3, 4, 4) | not tested where it can fail above rank 3: the 4-kind menu caps the count; cut B does not close in ranks 4-5 | the count is fixed by the menu cut and by which families exist at each rank | the subset table locates which kind each family needs; non-convex rank 3 is the predicted break (Q25) |
 
 What none of this establishes: that 46 or 104 is complete (only that this
 run's compressions reach those counts); uniformity of any rank-5 set; that
