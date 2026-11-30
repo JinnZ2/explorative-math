@@ -305,6 +305,13 @@ output?
   failed count. In ranks 4-5 every count failure with equal edges is a
   demicube (16-cell, 5-demicube) or the snub 24-cell. The converse question
   stays open.
+- Resolved when: a logged run lists every alternation solved in ranks 3-5 (at
+  least ba's set), each with free ratios, generic conditions, whether equal
+  edges are reached, and the output's symmetry order beside the construction
+  kernel's order. The answer is no if some count failure with equal edges has
+  output symmetry equal to the kernel's; yes over that set if none does, with
+  the set named. (Added 2026-11-30 by Perplexity: the entry was written
+  without one; Kimi's bridge-gaps scan read it as having no falsifier.)
 
 **Q20. Alternation and prism do not commute.** (from az K3) The snub
 24-cell prism is prism(alternate(F4[0,1])); alternate(prism) stops at
@@ -317,6 +324,12 @@ fixed order?
   alternate, remove} under any order reaches 104 core + 314 product forms in
   rank 5 (418). Without a product taken after alternation (cut B) it does not
   close. Which fixed orders reach it was not enumerated.
+- Resolved when: a logged run enumerates fixed orders of ring, product,
+  alternate and remove (each a sequence, the sequences listed before the run)
+  and gives, for each order, the reached count and residual against the 104
+  and against ba's 418, marking which orders close. (Added 2026-11-30 by
+  Perplexity: the entry was written without one; Kimi's bridge-gaps scan read
+  it as having no falsifier.)
 
 **Q21. The cell reader's size bound.** (from aw) 600-cell 16 s, a 720-point
 set 40 s; 13 of 45 controls above VMAX = 720 are void, including F4
@@ -324,12 +337,23 @@ omnitruncated and most H4 forms. For a vertex-transitive set one vertex's
 star may be enough: does reading the star of vertex 0 and moving it by the
 group reproduce the full reading on every set read so far?
 - Status: PROPOSED (not run).
+- Resolved when: a logged run reads the star of vertex 0, moves it by the
+  group, and sets its vertex, edge, face and cell counts beside the full
+  reading on every set aw read in full; every count equal, or each difference
+  listed. (Added 2026-11-30 by Perplexity: the entry was written without one;
+  Kimi's bridge-gaps scan read it as having no falsifier.)
 
 **Q22. The widening rule.** (from aw) 600-cell minus 3 decagon pairs closed
 only at shells 3; every other set closed at 2. Is failure to close at
 shells 2 a sign of more than one edge length (it had three), and is there a
 shell count fixed by the edge-length ratios in advance?
 - Status: PROPOSED (not run).
+- Resolved when: a rule giving the shell count from the edge-length ratios is
+  written before a run, and a logged run reads every set aw and ba read at
+  shells 2, 3 and 4, with its number of edge lengths beside; the rule holds on
+  every set, or each set where it fails is listed. (Added 2026-11-30 by
+  Perplexity: the entry was written without one; Kimi's bridge-gaps scan read
+  it as having no falsifier.)
 
 **Q23. Is C2 a compression of a different class?** (from aw) Bi-24-diminished
 reads closed, equal edges, one profile, cells not uniform: the scaliform
@@ -337,11 +361,23 @@ condition (carried, not read). Which other vertex-removals of the 600-cell
 read the same, and does C2 restricted to them match a carried list of
 scaliform 4-polytopes?
 - Status: PROPOSED (not run). No list has been fetched.
+- Resolved when: a carried list of scaliform 4-polytopes is fetched (page and
+  date logged), and a logged run reads each C2 removal (named families, k
+  disjoint members) for closure, equal edges, one profile and cell uniformity;
+  each scaliform reading is matched to the list or listed as not on it. (Added
+  2026-11-30 by Perplexity: the entry was written without one; Kimi's bridge-
+  gaps scan read it as having no falsifier.)
 
 **Q24. Uniformity in rank 5.** (from az) The cell reader is R^4 only. Read
 4-faces of a rank-5 set (each facet a 4-polytope read by `toolkit/cells.py`
 after projecting to its hyperplane) and check the 104 against uniformity.
 - Status: PROPOSED (not run).
+- Resolved when: a logged run reads the 4-faces of each of the 104 rank-5 sets
+  (each facet projected to its hyperplane and read by `toolkit/cells.py`,
+  closure certificate kept) and gives uniform, not uniform, or void at the
+  size bound for each set. (Added 2026-11-30 by Perplexity: the entry was
+  written without one; Kimi's bridge-gaps scan read it as having no
+  falsifier.)
 
 **Q25. The loop length in non-convex rank 3.** (from ba, carried only) Under
 cut A extended to Schwarz triangles (star polygons in I2(p/q)), the 75
@@ -352,6 +388,12 @@ Wythoff construction from a spherical triangle" (Wikipedia, fetched
 break. Needs: Wythoff on Schwarz triangles, a reader for self-intersecting
 faces, and a declared fourth kind (the quadrilateral symbol | 3/2 5/3 3 5/2).
 - Status: PROPOSED (not run).
+- Resolved when: the fourth kind is declared before a run, and a logged run
+  with Wythoff's construction on Schwarz triangles reads the 75 nonprismatic
+  uniform polyhedra against a carried list (page and date logged), with the
+  residual for every subset of kinds and the step count set beside the rank,
+  3. (Added 2026-11-30 by Perplexity: the entry was written without one;
+  Kimi's bridge-gaps scan read it as having no falsifier.)
 
 **Q26. A count that does not depend on the cut.** (from ba) The same
 geometry gives 3, 2, or "does not close" under two menu cuts. Is there a cut
@@ -359,3 +401,8 @@ fixed in advance by something other than the targets (for example, one kind
 per operation on the diagram, its group, or its point set), and does the
 count under it still meet the rank in rank 3?
 - Status: PROPOSED (not run).
+- Resolved when: a cut is declared before a run by a rule that does not refer
+  to the targets, and a logged run under it gives the subset residuals and
+  step counts for ranks 2-5 as ba does. (Added 2026-11-30 by Perplexity: the
+  entry was written without one; Kimi's bridge-gaps scan read it as having no
+  falsifier.)
