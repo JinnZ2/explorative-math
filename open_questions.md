@@ -35,6 +35,19 @@ reports.
   that 8 is the highest k; that an archive without its script counts as a
   logged run here. Filed, not moved into `runs/`:
   `docs/outside/2026-11-30_kimi-q1-tesseract/`.
+- Note, 2026-11-30 (Perplexity): Kimi's follow-up says the script and the
+  prereg file do not exist as files. The run survives only as the archive.
+  Its sweep scheme is settled as moved in place for the listed planes and
+  appended last for (0,2) and (2,3); Kimi's all-appended account fails on
+  (0,1). Q1 stays open. See
+  `docs/outside/2026-11-30_kimi-q1-tesseract/followup/`.
+- Note, 2026-11-30 (Perplexity): second follow-up. The seed0 archive is
+  filed, and the search arms' seed is resolved: Random(0) reproduces the
+  archived counts, and `params.seed` is the archive index. The prereg text,
+  pasted separately, hashes to LOOP_RECORD's value. Its prediction that
+  random orientations read k=[] fails: all 2000 read [2], because the
+  tesseract is centrally symmetric. Q1 stays open. See
+  `.../followup/round2/`.
 
 **Q2. 24-cell.** The same question for `cell24()`.
 - Resolved when: as for Q1.

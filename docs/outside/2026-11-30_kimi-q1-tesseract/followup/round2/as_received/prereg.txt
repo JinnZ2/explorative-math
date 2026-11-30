@@ -1,0 +1,1 @@
+PROPOSED before the run, by this agent: the maximum k over a seeded search of rotation planes/angles for the tesseract is 8 (Coxeter plane, group B4, h=8). The search will find at least one orientation with k=8 and none with k>8 up to k_max=24 beyond exact Coxeter orientations; random orientations read k=[] almost surely.

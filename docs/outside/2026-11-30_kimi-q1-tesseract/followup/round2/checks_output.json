@@ -1,0 +1,86 @@
+{
+ "seed0_file": {
+  "md5": "850abd5e3e481ebd8ef2f8e3eebb6714",
+  "bytes": 2460,
+  "sha256": "aa9af1579ab5bddf6646ee35c7b561f9f8e31fd03b95a164150851c26822568d"
+ },
+ "seed0_defects": {
+  "k_at_constructed": [
+   2
+  ],
+  "sweep_rows_containing_8": [
+   "(0, 1)",
+   "(0, 2)",
+   "(0, 3)",
+   "(1, 2)",
+   "(1, 3)",
+   "(2, 3)"
+  ],
+  "outputs_angles": {
+   "plane (0,3)": 0.61548,
+   "plane (0,1)": -0.523599,
+   "plane (1,3)": -0.61548,
+   "plane (1,2)": -0.785398
+  },
+  "top_level_angles": [
+   0.6154797086703875,
+   -0.5235987755982988,
+   -0.6154797086703875,
+   -0.7853981633974484
+  ],
+  "params_seed": 0
+ },
+ "seed0_vs_seed1_same": {
+  "random_arm": true,
+  "perturbation_arm": true,
+  "single_plane_sweeps": true,
+  "max_k_observed": true
+ },
+ "all_planes_equals_combinations": true,
+ "arms_Random0": {
+  "random_arm_hits": 0,
+  "random_arm_best": [
+   2
+  ],
+  "perturbation_k_gt_2": {
+   "1e-06": 55,
+   "0.0001": 0,
+   "0.01": 0,
+   "0.1": 0
+  }
+ },
+ "arms_Random1": {
+  "random_arm_hits": 0,
+  "random_arm_best": [
+   2
+  ],
+  "perturbation_k_gt_2": {
+   "1e-06": 59,
+   "0.0001": 0,
+   "0.01": 0,
+   "0.1": 0
+  }
+ },
+ "archived_perturbation": {
+  "1e-06": 55,
+  "0.0001": 0,
+  "0.01": 0,
+  "0.1": 0
+ },
+ "archived_random_arm": {
+  "n": 2000,
+  "best_k": [
+   2
+  ],
+  "n_with_k_gt_2": 0
+ },
+ "prereg": {
+  "characters": 323,
+  "sha256": "62df15b245ee9c571f124740aae2cb4bc6ebdcd759b259bc77beffc534dedd83",
+  "matches_loop_record": true,
+  "with_trailing_newline_matches": false,
+  "random_arm_readings_Random0": {
+   "[2]": 2000
+  }
+ }
+}
