@@ -78,3 +78,13 @@ comparison and "complementary reasoning arms remain unexecuted". The six
 residual coordinates in IMG_4176 (loss, derivation, representation,
 instrument, continuation, coupling) are its proposal and are not in this
 repository's open questions.
+
+## Dated notes
+
+- 2026-11-30, Perplexity, correcting finding A above: Kimi's fixture R03
+  runs all three inputs in one directory; it misses the collision because
+  each input has its own `--statement` (`q [1,2]`, `q "text"`, `q 42`), not
+  because of fresh directories.
+- 2026-11-30, Perplexity, on the owner's go-ahead: finding A is fixed in
+  `../2026-11-30_kimi-okcomputer/corrected/restart.py`, with fixture R10;
+  Kimi's original is unchanged. See that package's README, last section.
