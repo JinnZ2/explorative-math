@@ -1,0 +1,83 @@
+--- as_received/restart/restart.py	2026-11-30 16:06:41.057957362 +0000
++++ corrected/restart.py	2026-11-30 16:17:28.825957362 +0000
+@@ -176,10 +176,22 @@
+     return params, VOID
+ 
+ 
+-def seed_key(parent, statement, experiment, params, fill_condition):
++def seed_key(parent, statement, experiment, params, fill_condition,
++             param_err=VOID, param_text=VOID):
+     """R01: the fill condition is part of the seed's identity — the same question
+-    investigated against a different fill condition is a different investigation."""
+-    canon = json.dumps(params, sort_keys=True) if params is not VOID else ""
++    investigated against a different fill condition is a different investigation.
++    R10 (corrected 2026-11-30 by Perplexity, on the owner's go-ahead): refused
++    params are part of identity too. Before, a refused --params and no --params
++    both keyed as "", so a refused seed blocked a later param-less one."""
++    if params is not VOID:
++        canon = json.dumps(params, sort_keys=True)
++    elif param_err:
++        try:
++            canon = "REFUSED:" + json.dumps(json.loads(param_text), sort_keys=True)
++        except json.JSONDecodeError:
++            canon = "REFUSED:" + param_text.strip()
++    else:
++        canon = ""
+     return f"{parent}|{statement}|{experiment or ''}|{canon}|{fill_condition or ''}"
+ 
+ 
+@@ -280,7 +292,8 @@
+     else:
+         a.known_families = VOID
+     # deterministic id -> idempotent re-seeding (AI need #2); R01/R02 fixed in seed_key
+-    key = seed_key(a.parent or "", a.statement.strip(), a.experiment, params, a.fill_condition)
++    key = seed_key(a.parent or "", a.statement.strip(), a.experiment, params, a.fill_condition,
++                   param_err, a.params)
+     seed_id = "G-" + hashlib.sha256(key.encode()).hexdigest()[:12]
+     if any(r["id"] == seed_id for r in native):
+         print(json.dumps({"id": seed_id, "status": "EXISTS",
+@@ -428,13 +441,13 @@
+     return 1 if bad else 0
+ 
+ 
+-# ---------------------------------------------------------------- fixtures R01-R09
++# ---------------------------------------------------------------- fixtures R01-R10
+ # One known-answer fixture per observed behavior in the external review
+ # (GPT experimental-continuation table, 2026-11-30). Each fixture mutates a
+ # copy of the base environment; originals stay intact.
+ 
+ def fixtures():
+-    """Run R01-R09 against a fresh temp environment; print observed behavior."""
++    """Run R01-R10 against a fresh temp environment; print observed behavior."""
+     import tempfile, io, contextlib
+     results = []
+     p = build_parser()
+@@ -584,6 +597,19 @@
+     results.append(("R09", "missing-input detection",
+                     "unknown parent exits, nothing written" if ok else "FAIL: orphan seeded", ok))
+ 
++    # R10 refused params keep their own identity (added 2026-11-30 by Perplexity)
++    d, reg, nat, sp, _ = fresh_env()
++    def seed10(extra):
++        return json.loads(run(["seed", "--parent", "G-parent", "--register", reg, "--native", nat,
++                               "--specs", sp, "--statement", "q", "--experiment", "geometry"] + extra))
++    o = [seed10(["--params", "[]"]), seed10([]), seed10(["--params", "42"]),
++         seed10(["--params", " 42 "])]
++    got = [(x["status"], x.get("spec_status")) for x in o]
++    want = [("SEEDED", "REFUSED"), ("SEEDED", "PROPOSED"), ("SEEDED", "REFUSED"), ("EXISTS", None)]
++    ok = got == want and len({x["id"] for x in o[:3]}) == 3
++    results.append(("R10", "refused params in seed key",
++                    "[] / none / 42 get 3 ids; ' 42 ' repeats 42" if ok else f"FAIL: {got}", ok))
++
+     bad = [r for r in results if not r[3]]
+     for fid, name, observed, ok in results:
+         print(f"  {fid}  {'PASS' if ok else 'FAIL':<4}  {name}: {observed}")
+@@ -617,7 +643,7 @@
+     ch.add_argument("--id", required=True); ch.add_argument("--register"); ch.add_argument("--native")
+     ch.add_argument("--fmt", choices=["table", "jsonl", "ids"], default="table")
+     s.add_parser("selftest")
+-    s.add_parser("fixtures", help="run the R01-R09 known-answer fixtures")
++    s.add_parser("fixtures", help="run the R01-R10 known-answer fixtures")
+     return p
+ 
+ 

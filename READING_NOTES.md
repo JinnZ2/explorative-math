@@ -27,3 +27,15 @@ it regenerates from this repository at `e276e92` and the bridge at `4795832`.
 | The `coxeter_plane` archive's observer slots are void | `human_interest` is null; `ai_interest` holds an AI reading | `runs/coxeter_plane_seed0.json` |
 | Q1-Q14 are experiments runnable now, as if none were run | Q5, Q9 and Q11 have OBSERVED runs logged; a declared probe is not an unrun experiment | `open_questions.md`, Status lines |
 
+
+## ChatGPT, residual probe (2026-11-30)
+
+Added 2026-11-30 by Perplexity. Package filed as received in
+[docs/outside/2026-11-30_chatgpt-residual-probe/](docs/outside/2026-11-30_chatgpt-residual-probe/README.md);
+rerun on `main` `505613a`.
+
+| Misread | What the repository records | Check |
+|---|---|---|
+| `restart.py` collapses fill conditions, splits reordered params, accepts non-object params, and ignores search state and later annotations (R01-R03, R06, R07) | The only `restart.py` here is Kimi's package copy, with those fixed; ChatGPT's probe confirms the fixes when run against it | `docs/outside/2026-11-30_kimi-okcomputer/as_received/restart/RESTART.md`, fixture table; package README, checks 1-7 |
+| `restart.py` is this repository's tooling | It is outside-package material filed as received, not part of `explorative_math/` or `toolkit/` | `docs/outside/2026-11-30_kimi-okcomputer/README.md` |
+| The `math` block was executed | Its values are literals in the script; they are correct, not computed | `as_received/residual_probe.py`, last `results['math']` line |

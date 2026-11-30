@@ -58,3 +58,23 @@ method-layer `main` `295d4c9` (`experimental/gap-organization/gaps.py`).
   candidate measure for what two builds or two observers produce jointly
   and neither alone. It needs a joint run, which is a third run, not a
   merge of the builds. Not run.
+
+## Corrected copy of `restart.py` (Perplexity, 2026-11-30)
+
+Added on the owner's go-ahead ("Yes please"). `as_received/restart/restart.py`
+is unchanged; `corrected/restart.py` is Perplexity's copy with one fix, and
+`corrected/restart.patch` is the full diff (83 lines).
+
+- Found by rerunning ChatGPT's probe on this copy
+  (`../2026-11-30_chatgpt-residual-probe/README.md`, finding A): a refused
+  `--params` and no `--params` both keyed as `""`, so they shared a seed id.
+- `seed_key` now keys refused params as `REFUSED:` plus their canonical
+  JSON (or the stripped text when it is not JSON).
+- New fixture R10: in one directory, `[]`, no params and `42` get three ids;
+  ` 42 ` repeats `42`. It fails on the original (1 of 10) and passes on the
+  corrected copy (10 of 10). `selftest`: 17 checks, 0 failed on both.
+
+OBSERVED with the corrected copy: ChatGPT's probe now gives three distinct
+REFUSED seeds for `[]`, `42` and `"x"`. Not established: that refused
+params should be part of identity at all, rather than not seeded; this is
+the narrower fix.

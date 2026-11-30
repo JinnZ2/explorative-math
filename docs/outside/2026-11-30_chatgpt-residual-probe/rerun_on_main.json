@@ -1,0 +1,119 @@
+{
+  "R01": [
+    {
+      "id": "G-35a3396afbf4",
+      "status": "SEEDED",
+      "row": "/tmp/tmp11w8vve1/an",
+      "spec": "S-35a3396afbf4",
+      "spec_status": "PROPOSED"
+    },
+    {
+      "id": "G-685b1b5dffdf",
+      "status": "SEEDED",
+      "row": "/tmp/tmp11w8vve1/an",
+      "spec": "S-685b1b5dffdf",
+      "spec_status": "PROPOSED"
+    }
+  ],
+  "R02": [
+    {
+      "id": "G-fce1ddaa9e0a",
+      "status": "SEEDED",
+      "row": "/tmp/tmp11w8vve1/bn",
+      "spec": "S-fce1ddaa9e0a",
+      "spec_status": "PROPOSED"
+    },
+    {
+      "id": "G-fce1ddaa9e0a",
+      "status": "EXISTS",
+      "note": "idempotent: identical seed already present, nothing appended"
+    }
+  ],
+  "R03": [
+    {
+      "id": "G-6ca9bc80449b",
+      "status": "SEEDED",
+      "row": "/tmp/tmp11w8vve1/cn",
+      "spec": "S-6ca9bc80449b",
+      "spec_status": "REFUSED"
+    },
+    {
+      "id": "G-6ca9bc80449b",
+      "status": "EXISTS",
+      "note": "idempotent: identical seed already present, nothing appended"
+    },
+    {
+      "id": "G-6ca9bc80449b",
+      "status": "EXISTS",
+      "note": "idempotent: identical seed already present, nothing appended"
+    }
+  ],
+  "R04": {
+    "id": "G-6a5f0600edf5",
+    "status": "SEEDED",
+    "row": "/tmp/tmp11w8vve1/dn",
+    "spec": "S-6a5f0600edf5",
+    "spec_status": "PROPOSED"
+  },
+  "R05": {
+    "retry": {
+      "id": "G-6ca9bc80449b",
+      "status": "EXISTS",
+      "note": "idempotent: identical seed already present, nothing appended"
+    },
+    "spec_exists": false
+  },
+  "R06": [],
+  "R07": [],
+  "R08": "parent event1 not found in register/native; VOID, not guessed",
+  "R09": [
+    [],
+    []
+  ],
+  "math": {
+    "fibers": {
+      "0": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "1": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "kernel": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "derived_from_a": {
+      "0": [
+        "a XOR 1 = 1"
+      ],
+      "1": [
+        "a XOR 1 = 0"
+      ]
+    },
+    "reseeds": {
+      "zero_map_kernel_size": 2,
+      "identity_map_kernel_size": 1
+    }
+  }
+}
