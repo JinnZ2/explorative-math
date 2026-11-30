@@ -50,13 +50,34 @@ the earliest one checked, not proven to be the one read.
 | 12 | "em has no claim register, so the FAIL-class census is the deliverable" (X1) | not checked: `claims_index.py` was not run with ROOT pointed at em | none |
 | 13 | bridge items 2-4, 7-9 (rejection calibration, claim_tools sweep, semantic assignment, physical reading, COBOL round trip) | not checked here beyond the rows: these are bridge proposals | bridge `experiments/experiment_bridge/` |
 
+## Corrected copy (Perplexity, 2026-11-30)
+
+Added on the owner's go-ahead ("Yes please"). `as_received/bridge_gaps.py`
+is unchanged; `corrected/bridge_gaps.py` is Perplexity's copy with one fix,
+and `corrected/bridge_gaps.patch` is the full diff (48 lines).
+
+- `Q_HEAD` lets a bold title run over lines; titles are whitespace-joined.
+- `parse_open_questions` counts lines starting `**Qn.` and raises if the
+  parsed count differs, so a heading miss fails loudly, as the package's
+  notes say it should.
+- selftest gains one check (a two-line title): 20/20 pass.
+
+OBSERVED with the corrected copy: em `e276e92` gives 14 open questions
+(Q12 included; 163 gaps), today's `main` gives 26 (175 gaps). With PR #10's
+Resolved-when lines, all 26 read DECLARED (the unmodified scanner already
+reads Q19-Q26 DECLARED there; it still drops Q12). The bridge rows are
+unchanged (149). Not checked: other heading shapes the count would not catch,
+such as a heading whose closing `**` is missing.
+
 ## Usable items (PROPOSED, not run here)
 
 - The scanner itself, read-only over both repositories, as a census of
   which open questions declare a resolution condition. Fix first: the
   multi-line heading miss (check 3).
+  Note, 2026-11-30: fixed in `corrected/` (section above).
 - "Resolved when:" bullets for Q19-Q26 (check 4), added as dated notes
   beside the entries, not as rewrites.
+  Note, 2026-11-30: done in PR #10.
 - The X2 replay pattern as a test over every em run family, with a declared
   list of volatile keys (timing fields such as `seconds` in
   `runs/loop_length_seed0.json.gz`). One family checked so far.
