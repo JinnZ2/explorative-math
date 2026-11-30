@@ -86,3 +86,34 @@ nonuniform (cells: tridiminished icosahedra). The probes used here read
 distances only. C2 overgenerates and the instrument does not see it.
 
 The follow-ups are Q15-Q18 in open_questions.md.
+
+## Follow-ups run, 2026-11-30 (aw, ax, ay, az)
+
+Each follow-up starts from one mismatch above. Its expectations were
+written before its run; post-hoc ones are labelled. Runs:
+`runs/cell_reading_seed0.json` (and `_small`, and `_nearest`, the first
+edge method, kept), `runs/alternation_seed0.json`,
+`runs/rounding_bound_seed0.json`, `runs/wythoff_rank5_seed0.json`.
+
+OBSERVED:
+
+```text
+aw  F1-F6 hold. The reader reproduces the carried counts: grand antiprism
+    320 cells (300 tetrahedra, 20 pentagonal antiprisms), 720 faces, 500
+    edges; snub 24-cell 144 cells (120 + 24 icosahedra), 480, 432; bi-24-
+    diminished 48 cells of 9 vertices, 192, 216, not uniform.
+    Bi-24-diminished: closed, equal edges, one profile, cells not uniform.
+    600-cell minus 4 disjoint 24-cells (24 points) reads as the 24-cell.
+    600-cell minus 3 (48 points): 72 cells [3,3,3,3,4,4], two edge lengths.
+    Minus 2 decagon pairs (80): 120 tetrahedra + 40 non-uniform 8-vertex cells.
+    Minus 3 decagon pairs (60): closes only at shells = 3; 60 + 60 cells, three
+    edge lengths. Controls above VMAX = 720 vertices are void (13 of 45).
+ax  H1 fails (conditions counted at equal ring values). H1b, post-hoc, generic
+    count: fails on B4[1,2,3] (free 2, conditions 3) and D4[0,1,2,3] (free 3,
+    conditions 5); both reach equal edges and give the snub 24-cell. F4[0,1],
+    F4[2,3] give it with free = conditions = 1. The four omnisnubs (A4, B4,
+    F4, H4) stop at residual 0.08-0.10. H2 holds; H3 holds: 45 + snub = 46.
+az  K1 holds: A5 19, B5 31, D5 8 new. K2 holds: 44 new prisms. K4 holds:
+    104 distinct with the two C2 prisms. K3 fails: no rank-5 alternation is
+    new; the snub 24-cell prism is reached only as prism(alternate(F4...)),
+    and alternating the prism diagram (A1 ringed) stops at residual ~0.04.

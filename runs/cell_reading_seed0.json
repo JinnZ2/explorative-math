@@ -1,0 +1,2864 @@
+{
+ "params": {
+  "small": false,
+  "edges": "faces",
+  "widen_to": 4,
+  "vmax": 720,
+  "kdec": 3,
+  "seed": 0
+ },
+ "outputs": {
+  "instrument": {
+   "module": "toolkit/cells.py",
+   "shells": 2,
+   "edges": "faces",
+   "widen_to": 4,
+   "vmax": 720,
+   "kdec": 3,
+   "digits": 6,
+   "transitivity": "one_profile (necessary, not sufficient)"
+  },
+  "controls": [
+   {
+    "code": "A4[0]",
+    "vertices": 5,
+    "reading": {
+     "vertices": 5,
+     "edges": 10,
+     "faces": 10,
+     "cells": 5,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 4,
+       "faces": 4,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": true,
+       "count": 5
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 0.009
+   },
+   {
+    "code": "A4[1]",
+    "vertices": 10,
+    "reading": {
+     "vertices": 10,
+     "edges": 30,
+     "faces": 30,
+     "cells": 10,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 4,
+       "faces": 4,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": true,
+       "count": 5
+      },
+      {
+       "vertices": 6,
+       "faces": 8,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": true,
+       "count": 5
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 0.018
+   },
+   {
+    "code": "A4[0, 1]",
+    "vertices": 20,
+    "reading": {
+     "vertices": 20,
+     "edges": 40,
+     "faces": 30,
+     "cells": 10,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 4,
+       "faces": 4,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": true,
+       "count": 5
+      },
+      {
+       "vertices": 12,
+       "faces": 8,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        6,
+        6,
+        6,
+        6
+       ],
+       "uniform_cell": true,
+       "count": 5
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 0.042
+   },
+   {
+    "code": "A4[0, 2]",
+    "vertices": 30,
+    "reading": {
+     "vertices": 30,
+     "edges": 90,
+     "faces": 80,
+     "cells": 20,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 6,
+       "faces": 5,
+       "face_sides": [
+        3,
+        3,
+        4,
+        4,
+        4
+       ],
+       "uniform_cell": true,
+       "count": 10
+      },
+      {
+       "vertices": 6,
+       "faces": 8,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": true,
+       "count": 5
+      },
+      {
+       "vertices": 12,
+       "faces": 14,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+       ],
+       "uniform_cell": true,
+       "count": 5
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 0.132
+   },
+   {
+    "code": "A4[0, 3]",
+    "vertices": 20,
+    "reading": {
+     "vertices": 20,
+     "edges": 60,
+     "faces": 70,
+     "cells": 30,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 4,
+       "faces": 4,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": true,
+       "count": 10
+      },
+      {
+       "vertices": 6,
+       "faces": 5,
+       "face_sides": [
+        3,
+        3,
+        4,
+        4,
+        4
+       ],
+       "uniform_cell": true,
+       "count": 20
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 0.104
+   },
+   {
+    "code": "A4[1, 2]",
+    "vertices": 30,
+    "reading": {
+     "vertices": 30,
+     "edges": 60,
+     "faces": 40,
+     "cells": 10,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 12,
+       "faces": 8,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        6,
+        6,
+        6,
+        6
+       ],
+       "uniform_cell": true,
+       "count": 10
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 0.132
+   },
+   {
+    "code": "A4[0, 1, 2]",
+    "vertices": 60,
+    "reading": {
+     "vertices": 60,
+     "edges": 120,
+     "faces": 80,
+     "cells": 20,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 6,
+       "faces": 5,
+       "face_sides": [
+        3,
+        3,
+        4,
+        4,
+        4
+       ],
+       "uniform_cell": true,
+       "count": 10
+      },
+      {
+       "vertices": 12,
+       "faces": 8,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        6,
+        6,
+        6,
+        6
+       ],
+       "uniform_cell": true,
+       "count": 5
+      },
+      {
+       "vertices": 24,
+       "faces": 14,
+       "face_sides": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+       ],
+       "uniform_cell": true,
+       "count": 5
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 0.408
+   },
+   {
+    "code": "A4[0, 1, 3]",
+    "vertices": 60,
+    "reading": {
+     "vertices": 60,
+     "edges": 150,
+     "faces": 120,
+     "cells": 30,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 6,
+       "faces": 5,
+       "face_sides": [
+        3,
+        3,
+        4,
+        4,
+        4
+       ],
+       "uniform_cell": true,
+       "count": 10
+      },
+      {
+       "vertices": 12,
+       "faces": 8,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        6,
+        6,
+        6,
+        6
+       ],
+       "uniform_cell": true,
+       "count": 5
+      },
+      {
+       "vertices": 12,
+       "faces": 8,
+       "face_sides": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        6,
+        6
+       ],
+       "uniform_cell": true,
+       "count": 10
+      },
+      {
+       "vertices": 12,
+       "faces": 14,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+       ],
+       "uniform_cell": true,
+       "count": 5
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 0.194
+   },
+   {
+    "code": "A4[0, 1, 2, 3]",
+    "vertices": 120,
+    "reading": {
+     "vertices": 120,
+     "edges": 240,
+     "faces": 150,
+     "cells": 30,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 12,
+       "faces": 8,
+       "face_sides": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        6,
+        6
+       ],
+       "uniform_cell": true,
+       "count": 20
+      },
+      {
+       "vertices": 24,
+       "faces": 14,
+       "face_sides": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+       ],
+       "uniform_cell": true,
+       "count": 10
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 0.876
+   },
+   {
+    "code": "B4[0]",
+    "vertices": 16,
+    "reading": {
+     "vertices": 16,
+     "edges": 32,
+     "faces": 24,
+     "cells": 8,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 8,
+       "faces": 6,
+       "face_sides": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+       ],
+       "uniform_cell": true,
+       "count": 8
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 0.027
+   },
+   {
+    "code": "B4[1]",
+    "vertices": 32,
+    "reading": {
+     "vertices": 32,
+     "edges": 96,
+     "faces": 88,
+     "cells": 24,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 4,
+       "faces": 4,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": true,
+       "count": 16
+      },
+      {
+       "vertices": 12,
+       "faces": 14,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+       ],
+       "uniform_cell": true,
+       "count": 8
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 0.081
+   },
+   {
+    "code": "B4[2]",
+    "vertices": 24,
+    "reading": {
+     "vertices": 24,
+     "edges": 96,
+     "faces": 96,
+     "cells": 24,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 6,
+       "faces": 8,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": true,
+       "count": 24
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 0.219
+   },
+   {
+    "code": "B4[3]",
+    "vertices": 8,
+    "reading": {
+     "vertices": 8,
+     "edges": 24,
+     "faces": 32,
+     "cells": 16,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 4,
+       "faces": 4,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": true,
+       "count": 16
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 0.013
+   },
+   {
+    "code": "B4[0, 1]",
+    "vertices": 64,
+    "reading": {
+     "vertices": 64,
+     "edges": 128,
+     "faces": 88,
+     "cells": 24,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 4,
+       "faces": 4,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": true,
+       "count": 16
+      },
+      {
+       "vertices": 24,
+       "faces": 14,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+       ],
+       "uniform_cell": true,
+       "count": 8
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 0.638
+   },
+   {
+    "code": "B4[0, 2]",
+    "vertices": 96,
+    "reading": {
+     "vertices": 96,
+     "edges": 288,
+     "faces": 248,
+     "cells": 56,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 6,
+       "faces": 5,
+       "face_sides": [
+        3,
+        3,
+        4,
+        4,
+        4
+       ],
+       "uniform_cell": true,
+       "count": 32
+      },
+      {
+       "vertices": 6,
+       "faces": 8,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": true,
+       "count": 16
+      },
+      {
+       "vertices": 24,
+       "faces": 26,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+       ],
+       "uniform_cell": true,
+       "count": 8
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 1.22
+   },
+   {
+    "code": "B4[0, 3]",
+    "vertices": 64,
+    "reading": {
+     "vertices": 64,
+     "edges": 192,
+     "faces": 208,
+     "cells": 80,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 4,
+       "faces": 4,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": true,
+       "count": 16
+      },
+      {
+       "vertices": 6,
+       "faces": 5,
+       "face_sides": [
+        3,
+        3,
+        4,
+        4,
+        4
+       ],
+       "uniform_cell": true,
+       "count": 32
+      },
+      {
+       "vertices": 8,
+       "faces": 6,
+       "face_sides": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+       ],
+       "uniform_cell": true,
+       "count": 32
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 0.968
+   },
+   {
+    "code": "B4[1, 2]",
+    "vertices": 96,
+    "reading": {
+     "vertices": 96,
+     "edges": 192,
+     "faces": 120,
+     "cells": 24,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 12,
+       "faces": 8,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        6,
+        6,
+        6,
+        6
+       ],
+       "uniform_cell": true,
+       "count": 16
+      },
+      {
+       "vertices": 24,
+       "faces": 14,
+       "face_sides": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+       ],
+       "uniform_cell": true,
+       "count": 8
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 0.632
+   },
+   {
+    "code": "B4[1, 3]",
+    "vertices": 96,
+    "reading": {
+     "vertices": 96,
+     "edges": 288,
+     "faces": 240,
+     "cells": 48,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 8,
+       "faces": 6,
+       "face_sides": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+       ],
+       "uniform_cell": true,
+       "count": 24
+      },
+      {
+       "vertices": 12,
+       "faces": 14,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+       ],
+       "uniform_cell": true,
+       "count": 24
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 0.735
+   },
+   {
+    "code": "B4[2, 3]",
+    "vertices": 48,
+    "reading": {
+     "vertices": 48,
+     "edges": 120,
+     "faces": 96,
+     "cells": 24,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 6,
+       "faces": 8,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": true,
+       "count": 8
+      },
+      {
+       "vertices": 12,
+       "faces": 8,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        6,
+        6,
+        6,
+        6
+       ],
+       "uniform_cell": true,
+       "count": 16
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 0.108
+   },
+   {
+    "code": "B4[0, 1, 2]",
+    "vertices": 192,
+    "reading": {
+     "vertices": 192,
+     "edges": 384,
+     "faces": 248,
+     "cells": 56,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 6,
+       "faces": 5,
+       "face_sides": [
+        3,
+        3,
+        4,
+        4,
+        4
+       ],
+       "uniform_cell": true,
+       "count": 32
+      },
+      {
+       "vertices": 12,
+       "faces": 8,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        6,
+        6,
+        6,
+        6
+       ],
+       "uniform_cell": true,
+       "count": 16
+      },
+      {
+       "vertices": 48,
+       "faces": 26,
+       "face_sides": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+       ],
+       "uniform_cell": true,
+       "count": 8
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 7.221
+   },
+   {
+    "code": "B4[0, 1, 3]",
+    "vertices": 192,
+    "reading": {
+     "vertices": 192,
+     "edges": 480,
+     "faces": 368,
+     "cells": 80,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 6,
+       "faces": 5,
+       "face_sides": [
+        3,
+        3,
+        4,
+        4,
+        4
+       ],
+       "uniform_cell": true,
+       "count": 32
+      },
+      {
+       "vertices": 12,
+       "faces": 14,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+       ],
+       "uniform_cell": true,
+       "count": 16
+      },
+      {
+       "vertices": 16,
+       "faces": 10,
+       "face_sides": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        8,
+        8
+       ],
+       "uniform_cell": true,
+       "count": 24
+      },
+      {
+       "vertices": 24,
+       "faces": 14,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+       ],
+       "uniform_cell": true,
+       "count": 8
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 1.698
+   },
+   {
+    "code": "B4[0, 2, 3]",
+    "vertices": 192,
+    "reading": {
+     "vertices": 192,
+     "edges": 480,
+     "faces": 368,
+     "cells": 80,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 8,
+       "faces": 6,
+       "face_sides": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+       ],
+       "uniform_cell": true,
+       "count": 24
+      },
+      {
+       "vertices": 12,
+       "faces": 8,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        6,
+        6,
+        6,
+        6
+       ],
+       "uniform_cell": true,
+       "count": 16
+      },
+      {
+       "vertices": 12,
+       "faces": 8,
+       "face_sides": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        6,
+        6
+       ],
+       "uniform_cell": true,
+       "count": 32
+      },
+      {
+       "vertices": 24,
+       "faces": 26,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+       ],
+       "uniform_cell": true,
+       "count": 8
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 1.403
+   },
+   {
+    "code": "B4[1, 2, 3]",
+    "vertices": 192,
+    "reading": {
+     "vertices": 192,
+     "edges": 384,
+     "faces": 240,
+     "cells": 48,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 8,
+       "faces": 6,
+       "face_sides": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+       ],
+       "uniform_cell": true,
+       "count": 24
+      },
+      {
+       "vertices": 24,
+       "faces": 14,
+       "face_sides": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+       ],
+       "uniform_cell": true,
+       "count": 24
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 1.26
+   },
+   {
+    "code": "B4[0, 1, 2, 3]",
+    "vertices": 384,
+    "reading": {
+     "vertices": 384,
+     "edges": 768,
+     "faces": 464,
+     "cells": 80,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 12,
+       "faces": 8,
+       "face_sides": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        6,
+        6
+       ],
+       "uniform_cell": true,
+       "count": 32
+      },
+      {
+       "vertices": 16,
+       "faces": 10,
+       "face_sides": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        8,
+        8
+       ],
+       "uniform_cell": true,
+       "count": 24
+      },
+      {
+       "vertices": 24,
+       "faces": 14,
+       "face_sides": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+       ],
+       "uniform_cell": true,
+       "count": 16
+      },
+      {
+       "vertices": 48,
+       "faces": 26,
+       "face_sides": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+       ],
+       "uniform_cell": true,
+       "count": 8
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 8.419
+   },
+   {
+    "code": "F4[0, 2]",
+    "vertices": 288,
+    "reading": {
+     "vertices": 288,
+     "edges": 864,
+     "faces": 720,
+     "cells": 144,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 6,
+       "faces": 5,
+       "face_sides": [
+        3,
+        3,
+        4,
+        4,
+        4
+       ],
+       "uniform_cell": true,
+       "count": 96
+      },
+      {
+       "vertices": 12,
+       "faces": 14,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+       ],
+       "uniform_cell": true,
+       "count": 24
+      },
+      {
+       "vertices": 24,
+       "faces": 26,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+       ],
+       "uniform_cell": true,
+       "count": 24
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 5.424
+   },
+   {
+    "code": "F4[0, 3]",
+    "vertices": 144,
+    "reading": {
+     "vertices": 144,
+     "edges": 576,
+     "faces": 672,
+     "cells": 240,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 6,
+       "faces": 5,
+       "face_sides": [
+        3,
+        3,
+        4,
+        4,
+        4
+       ],
+       "uniform_cell": true,
+       "count": 192
+      },
+      {
+       "vertices": 6,
+       "faces": 8,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": true,
+       "count": 48
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 3.634
+   },
+   {
+    "code": "F4[1, 2]",
+    "vertices": 288,
+    "reading": {
+     "vertices": 288,
+     "edges": 576,
+     "faces": 336,
+     "cells": 48,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 24,
+       "faces": 14,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+       ],
+       "uniform_cell": true,
+       "count": 48
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 3.437
+   },
+   {
+    "code": "F4[0, 1, 2]",
+    "vertices": 576,
+    "reading": {
+     "vertices": 576,
+     "edges": 1152,
+     "faces": 720,
+     "cells": 144,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 6,
+       "faces": 5,
+       "face_sides": [
+        3,
+        3,
+        4,
+        4,
+        4
+       ],
+       "uniform_cell": true,
+       "count": 96
+      },
+      {
+       "vertices": 24,
+       "faces": 14,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+       ],
+       "uniform_cell": true,
+       "count": 24
+      },
+      {
+       "vertices": 48,
+       "faces": 26,
+       "face_sides": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+       ],
+       "uniform_cell": true,
+       "count": 24
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 25.183
+   },
+   {
+    "code": "F4[0, 1, 3]",
+    "vertices": 576,
+    "reading": {
+     "vertices": 576,
+     "edges": 1440,
+     "faces": 1104,
+     "cells": 240,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 6,
+       "faces": 5,
+       "face_sides": [
+        3,
+        3,
+        4,
+        4,
+        4
+       ],
+       "uniform_cell": true,
+       "count": 96
+      },
+      {
+       "vertices": 12,
+       "faces": 8,
+       "face_sides": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        6,
+        6
+       ],
+       "uniform_cell": true,
+       "count": 96
+      },
+      {
+       "vertices": 24,
+       "faces": 14,
+       "face_sides": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+       ],
+       "uniform_cell": true,
+       "count": 24
+      },
+      {
+       "vertices": 24,
+       "faces": 26,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+       ],
+       "uniform_cell": true,
+       "count": 24
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 11.018
+   },
+   {
+    "code": "F4[0, 1, 2, 3]",
+    "vertices": 1152,
+    "reading": null,
+    "bound": "vertices > vmax = 720"
+   },
+   {
+    "code": "H4[0]",
+    "vertices": 600,
+    "reading": {
+     "vertices": 600,
+     "edges": 1200,
+     "faces": 720,
+     "cells": 120,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 20,
+       "faces": 12,
+       "face_sides": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+       ],
+       "uniform_cell": true,
+       "count": 120
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 33.314
+   },
+   {
+    "code": "H4[1]",
+    "vertices": 1200,
+    "reading": null,
+    "bound": "vertices > vmax = 720"
+   },
+   {
+    "code": "H4[2]",
+    "vertices": 720,
+    "reading": {
+     "vertices": 720,
+     "edges": 3600,
+     "faces": 3600,
+     "cells": 720,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 6,
+       "faces": 8,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": true,
+       "count": 600
+      },
+      {
+       "vertices": 12,
+       "faces": 20,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": true,
+       "count": 120
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 74.031
+   },
+   {
+    "code": "H4[3]",
+    "vertices": 120,
+    "reading": {
+     "vertices": 120,
+     "edges": 720,
+     "faces": 1200,
+     "cells": 600,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 4,
+       "faces": 4,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": true,
+       "count": 600
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 21.596
+   },
+   {
+    "code": "H4[0, 1]",
+    "vertices": 2400,
+    "reading": null,
+    "bound": "vertices > vmax = 720"
+   },
+   {
+    "code": "H4[0, 2]",
+    "vertices": 3600,
+    "reading": null,
+    "bound": "vertices > vmax = 720"
+   },
+   {
+    "code": "H4[0, 3]",
+    "vertices": 2400,
+    "reading": null,
+    "bound": "vertices > vmax = 720"
+   },
+   {
+    "code": "H4[1, 2]",
+    "vertices": 3600,
+    "reading": null,
+    "bound": "vertices > vmax = 720"
+   },
+   {
+    "code": "H4[1, 3]",
+    "vertices": 3600,
+    "reading": null,
+    "bound": "vertices > vmax = 720"
+   },
+   {
+    "code": "H4[2, 3]",
+    "vertices": 1440,
+    "reading": null,
+    "bound": "vertices > vmax = 720"
+   },
+   {
+    "code": "H4[0, 1, 2]",
+    "vertices": 7212,
+    "reading": null,
+    "bound": "vertices > vmax = 720"
+   },
+   {
+    "code": "H4[0, 1, 3]",
+    "vertices": 7212,
+    "reading": null,
+    "bound": "vertices > vmax = 720"
+   },
+   {
+    "code": "H4[0, 2, 3]",
+    "vertices": 7200,
+    "reading": null,
+    "bound": "vertices > vmax = 720"
+   },
+   {
+    "code": "H4[1, 2, 3]",
+    "vertices": 7218,
+    "reading": null,
+    "bound": "vertices > vmax = 720"
+   },
+   {
+    "code": "H4[0, 1, 2, 3]",
+    "vertices": 14532,
+    "reading": null,
+    "bound": "vertices > vmax = 720"
+   }
+  ],
+  "c2_outputs": [
+   {
+    "family": "24-cell",
+    "k": 1,
+    "choices_total": 25,
+    "choices_in_class": 25,
+    "vertices": 96,
+    "matches_c1": false,
+    "reading": {
+     "vertices": 96,
+     "edges": 432,
+     "faces": 480,
+     "cells": 144,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      0.618034
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 4,
+       "faces": 4,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": true,
+       "count": 120
+      },
+      {
+       "vertices": 12,
+       "faces": 20,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": true,
+       "count": 24
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 9.86
+   },
+   {
+    "family": "24-cell",
+    "k": 2,
+    "choices_total": 100,
+    "choices_in_class": 100,
+    "vertices": 72,
+    "matches_c1": false,
+    "reading": {
+     "vertices": 72,
+     "edges": 216,
+     "faces": 192,
+     "cells": 48,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      0.618034
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 9,
+       "faces": 8,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        5,
+        5,
+        5
+       ],
+       "uniform_cell": false,
+       "count": 48
+      }
+     ],
+     "uniform_reading": false,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "equal edges, one profile",
+    "seconds": 2.759
+   },
+   {
+    "family": "24-cell",
+    "k": 3,
+    "choices_total": 100,
+    "choices_in_class": 100,
+    "vertices": 48,
+    "matches_c1": false,
+    "reading": {
+     "vertices": 48,
+     "edges": 192,
+     "faces": 216,
+     "cells": 72,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      0.618034,
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 6,
+       "faces": 6,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        4,
+        4
+       ],
+       "uniform_cell": false,
+       "count": 72
+      }
+     ],
+     "uniform_reading": false,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "neither",
+    "seconds": 0.523
+   },
+   {
+    "family": "24-cell",
+    "k": 4,
+    "choices_total": 50,
+    "choices_in_class": 50,
+    "vertices": 24,
+    "matches_c1": true,
+    "reading": {
+     "vertices": 24,
+     "edges": 96,
+     "faces": 96,
+     "cells": 24,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 6,
+       "faces": 8,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": true,
+       "count": 24
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 0.155
+   },
+   {
+    "family": "decagon pair",
+    "k": 1,
+    "choices_total": 36,
+    "choices_in_class": 36,
+    "vertices": 100,
+    "matches_c1": false,
+    "reading": {
+     "vertices": 100,
+     "edges": 500,
+     "faces": 720,
+     "cells": 320,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      0.618034
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 4,
+       "faces": 4,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": true,
+       "count": 300
+      },
+      {
+       "vertices": 10,
+       "faces": 12,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        5,
+        5
+       ],
+       "uniform_cell": true,
+       "count": 20
+      }
+     ],
+     "uniform_reading": true,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "uniform",
+    "seconds": 8.555
+   },
+   {
+    "family": "decagon pair",
+    "k": 2,
+    "choices_total": 180,
+    "choices_in_class": 180,
+    "vertices": 80,
+    "matches_c1": false,
+    "reading": {
+     "vertices": 80,
+     "edges": 360,
+     "faces": 440,
+     "cells": 160,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 2,
+     "edge_lengths": [
+      0.618034,
+      1.0
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 4,
+       "faces": 4,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": true,
+       "count": 120
+      },
+      {
+       "vertices": 8,
+       "faces": 10,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4
+       ],
+       "uniform_cell": false,
+       "count": 40
+      }
+     ],
+     "uniform_reading": false,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "neither",
+    "seconds": 2.488
+   },
+   {
+    "family": "decagon pair",
+    "k": 3,
+    "choices_total": 240,
+    "choices_in_class": 240,
+    "vertices": 60,
+    "matches_c1": false,
+    "reading": {
+     "vertices": 60,
+     "edges": 300,
+     "faces": 360,
+     "cells": 120,
+     "euler": 0,
+     "closed": true,
+     "shells_searched": 3,
+     "edge_lengths": [
+      0.618034,
+      1.0,
+      1.175571
+     ],
+     "one_profile": true,
+     "cell_kinds": [
+      {
+       "vertices": 4,
+       "faces": 4,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": false,
+       "count": 60
+      },
+      {
+       "vertices": 6,
+       "faces": 8,
+       "face_sides": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "uniform_cell": false,
+       "count": 60
+      }
+     ],
+     "uniform_reading": false,
+     "attempts": [
+      {
+       "shells": 2,
+       "closed": false,
+       "euler": 0
+      },
+      {
+       "shells": 3,
+       "closed": true,
+       "euler": 0
+      }
+     ]
+    },
+    "class": "neither",
+    "seconds": 1.359
+   }
+  ],
+  "c1_read": 32,
+  "c1_void": 13,
+  "expectations": {
+   "F1": {
+    "expectation": "every C1 control read closes (closure certificate) with Euler number 0",
+    "expected": true,
+    "observed": true,
+    "source": "derived: the boundary of a convex 4-polytope is a 3-sphere",
+    "verdict": "holds"
+   },
+   "F2": {
+    "expectation": "every C1 control reads uniform",
+    "expected": true,
+    "observed": true,
+    "source": "derived: Wythoff forms are uniform",
+    "verdict": "holds"
+   },
+   "F3": {
+    "expectation": "grand antiprism: 320 cells (300 tetrahedra, 20 pentagonal antiprisms), 720 faces, 500 edges, uniform",
+    "expected": [
+     320,
+     720,
+     500,
+     true
+    ],
+    "observed": [
+     320,
+     720,
+     500,
+     true
+    ],
+    "source": "carried: Wikipedia, 'Grand antiprism' (REFERENCES R6)",
+    "verdict": "holds"
+   },
+   "F4": {
+    "expectation": "snub 24-cell: 144 cells (120 tetrahedra, 24 icosahedra), 480 faces, 432 edges, uniform",
+    "expected": [
+     144,
+     480,
+     432,
+     true
+    ],
+    "observed": [
+     144,
+     480,
+     432,
+     true
+    ],
+    "source": "carried: Wikipedia, 'Uniform 4-polytope' (R6)",
+    "verdict": "holds"
+   },
+   "F5": {
+    "expectation": "bi-24-diminished 600-cell: 48 cells, 192 faces, 216 edges, not uniform",
+    "expected": [
+     48,
+     192,
+     216,
+     false
+    ],
+    "observed": [
+     48,
+     192,
+     216,
+     false
+    ],
+    "source": "carried: Wikipedia, 'Uniform 4-polytope' (R6)",
+    "verdict": "holds"
+   },
+   "F6": {
+    "expectation": "among C2 outputs, only the snub 24-cell and the grand antiprism read uniform",
+    "expected": true,
+    "observed": true,
+    "source": "proposed",
+    "verdict": "holds"
+   }
+  },
+  "next_starting_points": []
+ },
+ "angles": null,
+ "human_interest": null,
+ "ai_interest": "AI reading (Perplexity): the cell reader separates what the distance reader could not. The bi-24-diminished 600-cell closes, has equal edges and one profile, and its 48 cells are all 9-vertex solids with non-regular vertex sets: outside the uniform scope, C2 still produces polytopes with equal edges and one profile, which is the scaliform condition. The overreach of C2 reads as a compression of a different class.",
+ "compressibility": {
+  "definition": "one symbol per C2 class in run order: U uniform, S equal edges + one profile, N neither, 0 not read",
+  "n": 7,
+  "phrases": 5,
+  "zlib_ratio": 2.142857142857143
+ },
+ "nature_match": null,
+ "divergence_note": null
+}

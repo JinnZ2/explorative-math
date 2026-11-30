@@ -240,6 +240,10 @@ of those are new, and is the grand antiprism then the whole residual?
   defined, its signature, and the residual under the enlarged C1, with the
   code length of the enlarged C1 beside the old one.
 - Tools: `wythoff_residual.wythoff`, `signature`, `profile_count`.
+- Note, 2026-11-30: run as ax (`experiments/alternation.py`). Alternation adds
+  exactly the snub 24-cell (from B4[1,2,3], D4 all-ringed, F4[0,1], F4[2,3]);
+  45 + 1 = 46, and the grand antiprism is then the whole residual among the
+  uniform forms. The code length of the enlarged C1 was not computed: open.
 
 **Q16. An instrument that sees cells.** (from E9)
 Distance profiles cannot tell the bi-24-diminished 600-cell from a uniform
@@ -251,6 +255,11 @@ and is the nonuniform part the residual of C2?
   bound the hull was read at), with each cell type and whether it is
   uniform.
 - Tools: `toolkit/hull4.py` (brute force; cost on 100 points not measured).
+- Note, 2026-11-30: run as aw (`toolkit/cells.py`, `experiments/cell_reading.py`).
+  Yes: of C2's outputs only the snub 24-cell and the grand antiprism read
+  uniform. The bi-24-diminished reads closed, equal edges, one profile, cells
+  not uniform (see Q23). Read at shells 2 (3 where logged); 13 of 45 controls
+  above 720 vertices not read (Q21).
 
 **Q17. Where does rounding start to merge or split points?** (from E11)
 At key_digits 9 four H4 orbits are over-counted; at 5-8 none are. Sweep the
@@ -273,4 +282,52 @@ read the same as either source?
 - Resolved when: a logged run with every ring set, its signature, the
   residual, and each source's count set beside it as holds / fails / not
   interpretable atm.
+- Note, 2026-11-30: run as az (`experiments/wythoff_rank5.py`). A5 19, B5 31,
+  D5 8, prisms 44 new, plus the two C2 prisms: 104 distinct point sets, the
+  carried count. No rank-5 alternation is new, and alternating a prism
+  diagram misses equal edges: the snub 24-cell prism comes only from prism
+  after alternation (Q20). Uniformity is not read in rank 5 (Q24); 104 is a
+  count of point sets with one profile, not a check of either source's list.
+
+**Q19. Does the degrees-of-freedom count fail only on hidden symmetry?**
+(from ax H1b) Free ring ratios against generic edge-class conditions predicts
+equal edges in rank 4 except on B4[1,2,3] and D4 all-ringed, and both give
+the snub 24-cell, whose symmetry (576) exceeds the construction's kernel
+(192, 96). In rank 5 the count never fails. Test in rank 3: the alternated
+truncated octahedron (expected: the icosahedron, symmetry beyond B3's
+rotation group). Is every failure of the count a larger symmetry of the
+output?
+- Status: PROPOSED (not run).
+
+**Q20. Alternation and prism do not commute.** (from az K3) The snub
+24-cell prism is prism(alternate(F4[0,1])); alternate(prism) stops at
+residual ~0.04. Which ordered compositions of ring, alternate, prism and
+remove-vertices (C2) reach which point sets, and is 104 the closure under a
+fixed order?
+- Status: PROPOSED (not run).
+
+**Q21. The cell reader's size bound.** (from aw) 600-cell 16 s, a 720-point
+set 40 s; 13 of 45 controls above VMAX = 720 are void, including F4
+omnitruncated and most H4 forms. For a vertex-transitive set one vertex's
+star may be enough: does reading the star of vertex 0 and moving it by the
+group reproduce the full reading on every set read so far?
+- Status: PROPOSED (not run).
+
+**Q22. The widening rule.** (from aw) 600-cell minus 3 decagon pairs closed
+only at shells 3; every other set closed at 2. Is failure to close at
+shells 2 a sign of more than one edge length (it had three), and is there a
+shell count fixed by the edge-length ratios in advance?
+- Status: PROPOSED (not run).
+
+**Q23. Is C2 a compression of a different class?** (from aw) Bi-24-diminished
+reads closed, equal edges, one profile, cells not uniform: the scaliform
+condition (carried, not read). Which other vertex-removals of the 600-cell
+read the same, and does C2 restricted to them match a carried list of
+scaliform 4-polytopes?
+- Status: PROPOSED (not run). No list has been fetched.
+
+**Q24. Uniformity in rank 5.** (from az) The cell reader is R^4 only. Read
+4-faces of a rank-5 set (each facet a 4-polytope read by `toolkit/cells.py`
+after projecting to its hyperplane) and check the 104 against uniformity.
+- Status: PROPOSED (not run).
 
