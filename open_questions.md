@@ -298,6 +298,13 @@ truncated octahedron (expected: the icosahedron, symmetry beyond B3's
 rotation group). Is every failure of the count a larger symmetry of the
 output?
 - Status: PROPOSED (not run).
+- Note, 2026-11-30: ba ran the rank-3 case as a side reading (EXPLORE). The
+  alternated truncated octahedron (s B3[1,2]) gives the icosahedron with
+  free 1 = conditions 1: the count does NOT fail there, though the output has
+  symmetry beyond the construction's. So larger symmetry does not imply a
+  failed count. In ranks 4-5 every count failure with equal edges is a
+  demicube (16-cell, 5-demicube) or the snub 24-cell. The converse question
+  stays open.
 
 **Q20. Alternation and prism do not commute.** (from az K3) The snub
 24-cell prism is prism(alternate(F4[0,1])); alternate(prism) stops at
@@ -305,6 +312,11 @@ residual ~0.04. Which ordered compositions of ring, alternate, prism and
 remove-vertices (C2) reach which point sets, and is 104 the closure under a
 fixed order?
 - Status: PROPOSED (not run).
+- Note, 2026-11-30: ba (`experiments/loop_length.py`) answers the closure part
+  for convex targets bounded at 12-gon factors: closure of {ring, product,
+  alternate, remove} under any order reaches 104 core + 314 product forms in
+  rank 5 (418). Without a product taken after alternation (cut B) it does not
+  close. Which fixed orders reach it was not enumerated.
 
 **Q21. The cell reader's size bound.** (from aw) 600-cell 16 s, a 720-point
 set 40 s; 13 of 45 controls above VMAX = 720 are void, including F4
@@ -331,3 +343,19 @@ scaliform 4-polytopes?
 after projecting to its hyperplane) and check the 104 against uniformity.
 - Status: PROPOSED (not run).
 
+**Q25. The loop length in non-convex rank 3.** (from ba, carried only) Under
+cut A extended to Schwarz triangles (star polygons in I2(p/q)), the 75
+nonprismatic uniform polyhedra need ring, product, alternation, and one more
+kind for the great dirhombicosidodecahedron, which "cannot be made by the
+Wythoff construction from a spherical triangle" (Wikipedia, fetched
+2026-11-30). Predicted count 4 > 3: the first place the rank bound would
+break. Needs: Wythoff on Schwarz triangles, a reader for self-intersecting
+faces, and a declared fourth kind (the quadrilateral symbol | 3/2 5/3 3 5/2).
+- Status: PROPOSED (not run).
+
+**Q26. A count that does not depend on the cut.** (from ba) The same
+geometry gives 3, 2, or "does not close" under two menu cuts. Is there a cut
+fixed in advance by something other than the targets (for example, one kind
+per operation on the diagram, its group, or its point set), and does the
+count under it still meet the rank in rank 3?
+- Status: PROPOSED (not run).
