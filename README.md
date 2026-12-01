@@ -126,3 +126,10 @@ python -m unittest discover -s tests -v
 An optional GitHub Actions template is in [`tools/ci-template.yml`](tools/ci-template.yml). To enable CI, copy it to `.github/workflows/test.yml` using an account with workflow-write permission. The initial repository does not enable that workflow automatically.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [AUTHORS.md](AUTHORS.md), and the full [CC0 license](LICENSE). The public-domain dedication covers the original code, documentation, tests, and committed seed data.
+
+
+<!-- independent-audit-project-v0.1 -->
+## Independent audit project
+
+Note 2026-12-01: This repository is linked to the [Independent Code Audit, Anchor Resilience and Historical Precedence Protocol v0.1](https://github.com/JinnZ2/JinnZ2/blob/main/AUDIT_PROTOCOL.md) — **PROPOSED**. See the [oldest-first progress list](https://github.com/JinnZ2/JinnZ2/blob/main/audit/REPOSITORY_STATUS.md) and [this repository’s current state](audit/PROJECT_STATUS.json). Publication is not audit completion or independent verification; original artifacts and registered baseline history remain intact.
+<!-- /independent-audit-project-v0.1 -->
