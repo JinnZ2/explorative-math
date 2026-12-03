@@ -33,6 +33,22 @@ co-author, parts OCR-garbled; not fetched here):
                   turns, or their complements, all exponents?
   6  vertex set   Gram matrix of each unmatched chain's N vertices: number
                   of distinct inner products, antipodal pairs yes / no.
+  7  SPAN GATE    added 2026-12-03 (WO-P-EM1): beside the tag gate, each
+                  logged chain gets span_gate (SPAN_IN when the chain's
+                  points span exactly n dimensions, the premise eq 5.1
+                  carries) and eq_5_1_admitted_by (which gate admitted it);
+                  eq 5.1 is evaluated when either gate admits, and nothing
+                  the tag gate already evaluated is dropped. Reason: N=24
+                  (1, 7, 12) is tagged SETTING_OUTSIDE by the tag rule yet
+                  spans 5 = n, so eq 5.1 was never evaluated there before
+                  (Indus, WO-I2; docs/outside/2026-12-03_indus-eq51/). The
+                  span gate alone admits the three m = 4 chains logged in
+                  R^6 whose points span 5 = n (N=6, N=10, N=24) — the same
+                  three the R^5 slack search finds, same w; it holds on
+                  every plane for all three, and for N=24 one plus sec d
+                  is 3 + 2 sqrt 2 with w non-integer. The run is written
+                  as helix_setting_span_gate_seed0; the earlier run file is
+                  kept as is.
 
 Nothing is interpreted. Observer slots null.
 
@@ -48,6 +64,7 @@ import emlib  # noqa: E402
 import spherical_helix as SH  # noqa: E402
 
 NAME = "helix_setting"
+NAME_SPAN = "helix_setting_span_gate"   # the two-gate run (WO-P-EM1, 2026-12-03)
 TOL = 1e-9
 N_MAX = 40
 RANKS = (7, 30)
@@ -270,22 +287,28 @@ def run(seed=0, n_max=N_MAX):
                "edge_over_radius": src["edge_over_radius"],
                "points_span_dimension": span, "sphere_dimension_from_span": span - 1,
                "n_equals_span": m + 1 == span}
-        if (c["dimension"], m) in ((4, 3), (6, 5)):
-            row["tag"] = "SETTING_IN"
-            row["eq_5_1"] = eq51(n_close, turns, m + 1, src["edge_over_radius"])
-        elif (c["dimension"], m) == (6, 4):
-            row["tag"] = "SETTING_OUTSIDE"
-            row["eq_5_1"] = None
-        else:
-            row["tag"] = None          # 6-simplices in R^6: not assigned by the order
-            row["eq_5_1"] = None
-        row["tag_agrees_with_span"] = (None if row["tag"] is None else
-                                       (row["tag"] == "SETTING_IN") == row["n_equals_span"])
+        # two gates beside each other (added 2026-12-03, WO-P-EM1): the
+        # tag gate keeps its (dimension, simplex_m) rule; the span gate
+        # admits a chain when its points span exactly n dimensions, the
+        # premise eq 5.1 carries. eq 5.1 is evaluated when either gate
+        # admits; nothing already evaluated is dropped.
+        tag_in = (c["dimension"], m) in ((4, 3), (6, 5))
+        span_in = row["n_equals_span"]
+        row["tag_gate"] = ("SETTING_IN" if tag_in else
+                           "SETTING_OUTSIDE" if (c["dimension"], m) == (6, 4) else
+                           None)          # 6-simplices in R^6: not assigned by the order
+        row["span_gate"] = "SPAN_IN" if span_in else "SPAN_OUTSIDE"
+        row["eq_5_1_admitted_by"] = ([g for g, ok in (("tag_gate", tag_in), ("span_gate", span_in))
+                                      if ok] if (tag_in or span_in) else None)
+        row["eq_5_1"] = (eq51(n_close, turns, m + 1, src["edge_over_radius"])
+                         if row["eq_5_1_admitted_by"] else None)
+        row["tag_agrees_with_span"] = (None if row["tag_gate"] is None else
+                                       (row["tag_gate"] == "SETTING_IN") == span_in)
         rows.append(row)
     slack = {str(d): search(*a, n_max=n_max) for d, a in
              ((5, (2, True)), (6, (3, False)), (7, (3, True)))}
     for c in slack["5"]["listed"]:
-        c["tag"] = "SETTING_IN"
+        c["tag_gate"] = "SETTING_IN"
         c["eq_5_1"] = eq51(c["n"], c["turns"], 5, c["edge_over_radius"])
     logged_m4 = {(r["n_to_close"], tuple(r["turns"])) for r in rows
                  if r["dimension_logged"] == 6 and r["simplex_m"] == 4}
@@ -341,7 +364,7 @@ def run(seed=0, n_max=N_MAX):
         vsets.append({"n": r["n_to_close"], "turns": r["turns"],
                       **vertex_set(r["n_to_close"], r["turns"], src["radius_squared_shares"])})
     d13 = next(g for g in groups if g["group"] == "D13")
-    s_in = [r for r in rows if r["tag"] == "SETTING_IN"]
+    s_in = [r for r in rows if r["tag_gate"] == "SETTING_IN"]
     return {"equation": "tan(n theta) = (1 + sec(2 pi / w)) tan(theta)   (R5 eq 5.1, carried)",
             "bound": {"seed": seed, "tol": TOL, "theta": "half of each plane's turn",
                       "w": "360 / the chain's own dihedral angle in degrees; not rounded",
@@ -363,8 +386,27 @@ def run(seed=0, n_max=N_MAX):
             "summary": {"setting_in": len(s_in),
                         "setting_in_holding_on_every_plane":
                             sum(1 for r in s_in if r["eq_5_1"]["holds_on_every_plane"]),
-                        "setting_outside": sum(1 for r in rows if r["tag"] == "SETTING_OUTSIDE"),
-                        "tag_void": sum(1 for r in rows if r["tag"] is None),
+                        "setting_outside": sum(1 for r in rows if r["tag_gate"] == "SETTING_OUTSIDE"),
+                        "tag_void": sum(1 for r in rows if r["tag_gate"] is None),
+                        "span_in": sum(1 for r in rows if r["span_gate"] == "SPAN_IN"),
+                        "span_outside": sum(1 for r in rows if r["span_gate"] == "SPAN_OUTSIDE"),
+                        "eq_5_1_evaluated": sum(1 for r in rows if r["eq_5_1"] is not None),
+                        "eq_5_1_holding_on_every_plane":
+                            sum(1 for r in rows if r["eq_5_1"]
+                                and r["eq_5_1"]["holds_on_every_plane"]),
+                        "evaluated_by_span_gate_alone":
+                            [[r["dimension_logged"], r["simplex_m"], r["n_to_close"],
+                              r["turns"], r["eq_5_1"]["holds_on_every_plane"]]
+                             for r in rows if r["eq_5_1_admitted_by"] == ["span_gate"]],
+                        "evaluated_by_tag_gate_alone":
+                            [[r["dimension_logged"], r["simplex_m"], r["n_to_close"],
+                              r["turns"], r["eq_5_1"]["holds_on_every_plane"]]
+                             for r in rows if r["eq_5_1_admitted_by"] == ["tag_gate"]],
+                        "gates_disagreeing":
+                            [[r["dimension_logged"], r["simplex_m"], r["n_to_close"],
+                              r["turns"], r["tag_gate"], r["span_gate"], r["eq_5_1_admitted_by"]]
+                             for r in rows if r["tag_gate"] is not None
+                             and (r["tag_gate"] == "SETTING_IN") != (r["span_gate"] == "SPAN_IN")],
                         "tags_not_agreeing_with_span":
                             [[r["dimension_logged"], r["simplex_m"], r["n_to_close"], r["turns"]]
                              for r in rows if r["tag_agrees_with_span"] is False],
@@ -382,20 +424,24 @@ def main(argv):
     seed = int(argv[0]) if argv else 0  # deterministic; seed kept for the schema
     out = run(seed)
     comp = emlib.compressibility(
-        ["v" if r["tag"] is None else ("i" if r["tag"] == "SETTING_IN" else "o")
+        ["v" if r["tag_gate"] is None else ("i" if r["tag_gate"] == "SETTING_IN" else "o")
          for r in out["chains"]],
         "one letter per logged chain: i SETTING_IN, o SETTING_OUTSIDE, v tag void")
     angles = {f"{r['n_to_close']}:{r['turns']}": r["eq_5_1"]["dihedral_deg"]
               for r in out["chains"] if r["eq_5_1"]}
     # observer slots null: ai_interest is void
-    p = emlib.write_run(NAME, seed, {"n_max": N_MAX, "ranks": list(RANKS), "tol": TOL,
-                                     "status_before_run": "PROPOSED"},
+    p = emlib.write_run(NAME_SPAN, seed, {"n_max": N_MAX, "ranks": list(RANKS), "tol": TOL,
+                                          "status_before_run": "PROPOSED",
+                                          "gates": "tag_gate (dimension, simplex_m) and "
+                                                   "span_gate (points span n); eq 5.1 "
+                                                   "evaluated when either admits"},
                         out, angles, None, comp, None)
     print(p)
     for r in out["chains"]:
         e = r["eq_5_1"]
         print(f"{r['dimension_logged']}D m={r['simplex_m']} N={r['n_to_close']:2d} {str(r['turns']):12s} "
-              f"span {r['points_span_dimension']} tag {r['tag']} agrees {r['tag_agrees_with_span']}"
+              f"span {r['points_span_dimension']} tag {r['tag_gate']} span_gate {r['span_gate']} "
+              f"admitted_by {r['eq_5_1_admitted_by']} agrees {r['tag_agrees_with_span']}"
               + (f" | dihedral {e['dihedral_deg']:.6f} w {e['w']:.6f} resid "
                  f"{e['largest_abs_residual']:.1e} holds {e['holds_on_every_plane']}" if e else ""))
     for d in ("5", "6", "7"):
