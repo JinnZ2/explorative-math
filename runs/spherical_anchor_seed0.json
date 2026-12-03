@@ -1,0 +1,324 @@
+{
+ "params": {
+  "sources": [
+   "runs/corkscrew6_seed0.json",
+   "runs/coxeter_exponents_seed0.json",
+   "runs/helix_setting_seed0.json.gz"
+  ],
+  "status_before_run": "PROPOSED",
+  "seed": 0
+ },
+ "outputs": {
+  "bound": {
+   "seed": 0,
+   "tol": 1e-09,
+   "n": 5,
+   "preregistration": "docs/prereg/prereg_m1_m3_2026-12-03.json",
+   "carried": "eq 5.1 from REFERENCES R5, body read by extraction, not fetched"
+  },
+  "survivors": [
+   {
+    "chain": "6D 5-cells N=18 (1, 5, 8)",
+    "n_to_close": 18,
+    "turns": [
+     1,
+     5,
+     8
+    ],
+    "radius_squared_shares": [
+     0.5685790213016287,
+     0.2577728010314408,
+     0.17364817766693047
+    ],
+    "points_span": 6,
+    "n": 5,
+    "in_setting": false,
+    "D_every_window_regular": true,
+    "D_largest_relative_edge_spread": 1.5303777573631871e-15,
+    "D_step_is_one_isometry": true,
+    "edge_over_radius": 1.1607309573427689,
+    "dihedral_deg": 80.50841101690585,
+    "w": 4.471582477567519,
+    "E_planes": [
+     {
+      "turn": 1,
+      "turn_deg": 20.0,
+      "residual": -0.005621409210775877,
+      "holds": false
+     },
+     {
+      "turn": 5,
+      "turn_deg": 100.0,
+      "residual": 0.20560254498154956,
+      "holds": false
+     },
+     {
+      "turn": 8,
+      "turn_deg": 160.0,
+      "residual": -0.8604039945736628,
+      "holds": false
+     }
+    ],
+    "E_largest_abs_residual": 0.8604039945736628,
+    "E_holds_on_every_plane": false,
+    "verdict": "UNDECIDED",
+    "reason": "D holds; E fails on a plane; chain outside the setting (span 6, n 5)"
+   },
+   {
+    "chain": "6D 5-cells N=24 (1, 7, 12)",
+    "n_to_close": 24,
+    "turns": [
+     1,
+     7,
+     12
+    ],
+    "radius_squared_shares": [
+     0.7146687612194447,
+     0.19149491742450106,
+     0.09383632135605427
+    ],
+    "points_span": 5,
+    "n": 5,
+    "in_setting": true,
+    "D_every_window_regular": true,
+    "D_largest_relative_edge_spread": 2.099323704489636e-15,
+    "D_step_is_one_isometry": true,
+    "edge_over_radius": 0.9519262989559356,
+    "dihedral_deg": 78.04714410929805,
+    "w": 4.6125967081620844,
+    "E_planes": [
+     {
+      "turn": 1,
+      "turn_deg": 15.0,
+      "residual": -1.3877787807814457e-17,
+      "holds": true
+     },
+     {
+      "turn": 7,
+      "turn_deg": 105.0,
+      "residual": 0.0,
+      "holds": true
+     },
+     {
+      "turn": 12,
+      "turn_deg": 180.0,
+      "residual": -3.5688823111920163e-16,
+      "holds": true
+     }
+    ],
+    "E_largest_abs_residual": 3.5688823111920163e-16,
+    "E_holds_on_every_plane": true,
+    "verdict": "MATCH",
+    "reason": "D holds; E holds on every plane"
+   },
+   {
+    "chain": "6D 5-cells N=28 (1, 8, 13)",
+    "n_to_close": 28,
+    "turns": [
+     1,
+     8,
+     13
+    ],
+    "radius_squared_shares": [
+     0.760340892168185,
+     0.153989264184952,
+     0.08566984364686298
+    ],
+    "points_span": 6,
+    "n": 5,
+    "in_setting": false,
+    "D_every_window_regular": true,
+    "D_largest_relative_edge_spread": 4.733785598266096e-15,
+    "D_step_is_one_isometry": true,
+    "edge_over_radius": 0.8677674782351167,
+    "dihedral_deg": 77.45488380933142,
+    "w": 4.647867020060377,
+    "E_planes": [
+     {
+      "turn": 1,
+      "turn_deg": 12.857142857142858,
+      "residual": -0.0005598786630152119,
+      "holds": false
+     },
+     {
+      "turn": 8,
+      "turn_deg": 102.85714285714286,
+      "residual": 0.07973071896766351,
+      "holds": false
+     },
+     {
+      "turn": 13,
+      "turn_deg": 167.14285714285714,
+      "residual": -0.6229299231957186,
+      "holds": false
+     }
+    ],
+    "E_largest_abs_residual": 0.6229299231957186,
+    "E_holds_on_every_plane": false,
+    "verdict": "UNDECIDED",
+    "reason": "D holds; E fails on a plane; chain outside the setting (span 6, n 5)"
+   },
+   {
+    "chain": "6D 5-cells N=28 (5, 9, 12)",
+    "n_to_close": 28,
+    "turns": [
+     5,
+     9,
+     12
+    ],
+    "radius_squared_shares": [
+     0.4166496237913913,
+     0.2617983101547134,
+     0.32155206605389536
+    ],
+    "points_span": 6,
+    "n": 5,
+    "in_setting": false,
+    "D_every_window_regular": true,
+    "D_largest_relative_edge_spread": 3.2660656597980873e-15,
+    "D_step_is_one_isometry": true,
+    "edge_over_radius": 1.5636629649360596,
+    "dihedral_deg": 132.01786736098458,
+    "w": 2.726903616884144,
+    "E_planes": [
+     {
+      "turn": 5,
+      "turn_deg": 64.28571428571429,
+      "residual": -0.02115232617960744,
+      "holds": false
+     },
+     {
+      "turn": 9,
+      "turn_deg": 115.71428571428571,
+      "residual": 0.2436732601359222,
+      "holds": false
+     },
+     {
+      "turn": 12,
+      "turn_deg": 154.28571428571428,
+      "residual": -0.3550511629331469,
+      "holds": false
+     }
+    ],
+    "E_largest_abs_residual": 0.3550511629331469,
+    "E_holds_on_every_plane": false,
+    "verdict": "UNDECIDED",
+    "reason": "D holds; E fails on a plane; chain outside the setting (span 6, n 5)"
+   }
+  ],
+  "control_positive": {
+   "chain": "control +: 5D 5-cells N=24 (1, 7, 12)",
+   "n_to_close": 24,
+   "turns": [
+    1,
+    7,
+    12
+   ],
+   "radius_squared_shares": [
+    0.7146687612194448,
+    0.19149491742450106,
+    0.09383632135605413
+   ],
+   "points_span": 5,
+   "n": 5,
+   "in_setting": true,
+   "D_every_window_regular": true,
+   "D_largest_relative_edge_spread": 2.2159527991835052e-15,
+   "D_step_is_one_isometry": true,
+   "edge_over_radius": 0.9519262989559354,
+   "dihedral_deg": 78.04714410929805,
+   "w": 4.6125967081620844,
+   "E_planes": [
+    {
+     "turn": 1,
+     "turn_deg": 15.0,
+     "residual": 0.0,
+     "holds": true
+    },
+    {
+     "turn": 7,
+     "turn_deg": 105.0,
+     "residual": 0.0,
+     "holds": true
+    },
+    {
+     "turn": 12,
+     "turn_deg": 180.0,
+     "residual": -3.5688823111920163e-16,
+     "holds": true
+    }
+   ],
+   "E_largest_abs_residual": 3.5688823111920163e-16,
+   "E_holds_on_every_plane": true,
+   "verdict": "MATCH",
+   "reason": "D holds; E holds on every plane"
+  },
+  "control_negative": {
+   "chain": "control -: N=24 (2, 7, 12), shares kept",
+   "n_to_close": 24,
+   "turns": [
+    2,
+    7,
+    12
+   ],
+   "radius_squared_shares": [
+    0.7146687612194448,
+    0.19149491742450106,
+    0.09383632135605413
+   ],
+   "points_span": 5,
+   "n": 5,
+   "in_setting": true,
+   "D_every_window_regular": false,
+   "D_largest_relative_edge_spread": 0.49214695793601015,
+   "D_step_is_one_isometry": true,
+   "edge_over_radius": 1.0241850912004677,
+   "dihedral_deg": 78.6988939743489,
+   "w": 4.574397196958553,
+   "E_planes": [
+    {
+     "turn": 2,
+     "turn_deg": 30.0,
+     "residual": 0.10272343404424916,
+     "holds": false
+    },
+    {
+     "turn": 7,
+     "turn_deg": 105.0,
+     "residual": 0.005570853700930842,
+     "holds": false
+    },
+    {
+     "turn": 12,
+     "turn_deg": 180.0,
+     "residual": -3.5415929985785643e-16,
+     "holds": true
+    }
+   ],
+   "E_largest_abs_residual": 0.10272343404424916,
+   "E_holds_on_every_plane": false,
+   "verdict": "NO_MATCH",
+   "reason": "D fails"
+  },
+  "controls_ok": true,
+  "prediction": "UNDECIDED for all four",
+  "prediction_held": false,
+  "summary": {
+   "6D 5-cells N=18 (1, 5, 8)": "UNDECIDED",
+   "6D 5-cells N=24 (1, 7, 12)": "MATCH",
+   "6D 5-cells N=28 (1, 8, 13)": "UNDECIDED",
+   "6D 5-cells N=28 (5, 9, 12)": "UNDECIDED"
+  }
+ },
+ "angles": null,
+ "human_interest": null,
+ "ai_interest": null,
+ "compressibility": {
+  "definition": "per survivor: first letter of the verdict",
+  "n": 4,
+  "phrases": 3,
+  "zlib_ratio": 3.0
+ },
+ "nature_match": null,
+ "divergence_note": null
+}

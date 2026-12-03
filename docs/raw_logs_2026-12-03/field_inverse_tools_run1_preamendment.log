@@ -1,0 +1,8 @@
+/home/user/explorative-math/runs/field_inverse_tools_seed0.json
+gate status {'a': 'GATED', 'b': 'NOT_GATED', 'c': 'NOT_GATED'}
+a planted [(0.005, 0.5, 0.0), (0.005, 1.0, 0.0), (0.01, 0.5, 0.0), (0.01, 1.0, 0.0), (0.02, 0.5, 0.0), (0.02, 1.0, 0.0002)] noise NO_RULE 40 / 40
+b {'max_abs_displacement': 0.0, 'max_abs_size_response_interior': 1.1102230246251565e-16, 'max_abs_shape_response_interior': 2.8665835232995054e-16, 'pass': False} {'value': 3.0, 'alpha': 0.01, 'max_abs_size_response_minus_alpha_v': 3.524958103184872e-15, 'max_shape_response': 9.42055475210265e-16, 'pass': True}
+c saturating {'verdict': 'NONLINEAR', 'alpha': 0.008063532712413946, 's': 2.4703262632336465, 'alpha_relative_error': 0.5968233643793027, 's_relative_error': 1.4703262632336465, 'rms_ratio': 0.15381784970976448, 'pass': False} linear selected nonlinear 0 noise NO_RULE 40
+linear 0.5 | a {'verdict': 'RULE', 'alpha': 0.009999894795430222, 'r': 0.9999993664084118}
+saturating 0.5 | a {'verdict': 'RULE', 'alpha': 0.0069511725388553425, 'r': 0.9925847876495665}
+saturating 2.0 | a {'verdict': 'RULE', 'alpha': 0.00234407127850415, 'r': 0.9558059178460506}

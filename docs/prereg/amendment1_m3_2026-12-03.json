@@ -1,0 +1,8 @@
+{
+  "amends": "docs/prereg/prereg_m1_m3_2026-12-03.json",
+  "written_before_rerun": true,
+  "observed_in_run_1": "gate b zero-field: max abs displacement 0.0, max abs interior size_response 1.11e-16, max abs interior shape_response 2.87e-16; the prereg said 'exactly 0.0', so gate b read NOT_GATED. The nonzero values are float rounding of mean/stdev of six equal distances.",
+  "change": "gate b zero-field threshold: exactly 0.0 -> below 1e-12 (float rounding). Nothing else changes.",
+  "not_changed": "gate c (planted saturating rule recovered alpha 0.00806 vs 0.02, s 2.47 vs 1.0: fails the declared 10% / 25%) is NOT amended and stays NOT_GATED; its application stays VOID. alpha*s of that fit is logged beside it as an observation, not as a gate.",
+  "original_run_kept": "docs/raw_logs_2026-12-03/field_inverse_tools_run1_preamendment.{log,json}"
+}
