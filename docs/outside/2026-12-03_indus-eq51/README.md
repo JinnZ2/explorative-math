@@ -68,8 +68,14 @@ repository's own `eq51` on every span-admitted chain.
 
 Gate branch `perplexity/helix-span-gate-20261203` (draft PR, not merged):
 `helix_setting.py` gains a span-based gate beside the existing tag gate;
-per chain it records `tag_gate`, `span_gate`, `eq_5_1`. On that run N=24 is
-evaluated and holds, with this repository's own code.
+per chain it records `tag_gate`, `span_gate`, `eq_5_1_admitted_by`,
+`eq_5_1`. On that run N=24 (1, 7, 12) is evaluated and holds, with this
+repository's own code: dihedral 78.047144 degrees, w = 4.612597
+(non-integer, so still no Coxeter group), largest residual 3.6e-16,
+1 + sec d = 3 + 2 sqrt(2). The span gate (points span exactly n) also
+admits N=6 (1, 2, 3) and N=10 (1, 3, 5) — the same three chains the
+R^5 slack search finds, same w, all holding; the tag gate alone admits
+N=4 (1, 2) and N=6 m=5 (1, 2, 3). The gates disagree in both directions.
 
 ## Not established
 
