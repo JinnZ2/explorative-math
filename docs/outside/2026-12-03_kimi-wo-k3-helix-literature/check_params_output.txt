@@ -1,0 +1,12 @@
+c = (1+2*sqrt2)/7 = 0.5469181607
+n=5: cos d = 0.2071067812 (closed form 0.2071067812)  1+sec d = 5.8284271247 (closed form 5.8284271247)  w = 2*pi/d = 4.612596708
+n=6: cos d = 0.1715728753 (closed form 0.1715728753)  1+sec d = 6.8284271247 (closed form 6.8284271247)  w = 2*pi/d = 4.493219841
+shares r = 0.71466876, 0.19149492, 0.09383632
+gap 1: cosine = 0.5469181607  = c
+gap 2: cosine = 0.5469181607  = c
+gap 3: cosine = 0.5469181607  = c
+gap 4: cosine = 0.5469181607  = c
+gap 5: cosine = -0.0938363214  not c
+gap 6: cosine = 0.0938363214  not c
+distinct points in one period of 24: 24
+turn 12 of 24 is a half turn: sin(pi*k) = 0, so that component moves on one line; span = 2 + 2 + 1 = 5
