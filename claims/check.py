@@ -1,0 +1,260 @@
+#!/usr/bin/env python3
+"""claims/check.py -- check a claims record against the run files. CC0. Co-authored.
+
+Status: PROPOSED. Passes its own tests within tested scope. Not established:
+that the vocabulary below is complete for exploratory geometry, or that the
+ceiling rules catch every overclaim.
+
+What it does
+------------
+Reads claims/claims.json (or --file), and for every claim:
+
+  vocabulary   status, support, tier, kind, independence routes, error types,
+               decision states are closed sets (study-aperture's, reused;
+               no new words except the field tag, which names a number field)
+  binding      each binding names a run file, its sha256 and a JSON key path;
+               the file must exist, hash the same, the path must resolve and
+               the value must equal `expect` (floats: within the binding's tol)
+  ceiling      the arithmetic tier caps what a claim may say:
+                 IDENTITY  needs tier EXACT                      else FLAGGED
+                 NONE_FOUND, on ANY tier, needs `sampling` {method, n, measure_zero};
+                   support no higher than PARTIALLY_SUPPORTED   else FLAGGED,
+                   unless tier EXACT and sampling.method == "exhaustive"
+                   (a finite set searched in full, in exact arithmetic)
+                 tier FLOAT needs field R_float and, if SUPPORTED, a tolerance
+                 tier EXACT may not use field R_float
+  independence SUPPORTED with no route from SECOND_BUILD / INDEPENDENT_CODE /
+               CROSS_FAMILY_RERUN = FLAGGED; an UNDECLARED route counts as not
+               independent and is listed as incompleteness
+  status       PROPOSED (not yet run) may only carry support UNTESTED or UNDECLARED
+  field move   from_field differs from field and no transfer_note = violation
+  dropouts     each entry names N (or chain) and is kept (kept: true)
+  decisions    RESOLVED needs answer AND by; DEFERRED needs reason
+
+Missing values stay values: UNDECLARED is accepted in any slot and listed as
+incompleteness, never treated as zero, absence or completion.
+
+Report: incompleteness first, then FLAGGED, then each claim.
+Exit: 0 VALID (may be incomplete) · 1 violations · 3 FLAGGED under --strict.
+
+stdlib only. No network.
+"""
+import argparse
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+import emlib  # noqa: E402
+
+SCHEMA = "explorative-math/claims/1"
+U = "UNDECLARED"
+
+STATUS = {"OBSERVED", "DERIVED", "PROPOSED", U}
+SUPPORT = {"SUPPORTED", "PARTIALLY_SUPPORTED", "UNSUPPORTED", "CONTRADICTED",
+           "UNTESTED", "UNDETERMINED", U}
+SUPPORT_RANK = {"SUPPORTED": 3, "PARTIALLY_SUPPORTED": 2}
+TIER = {"EXACT", "FLOAT", "SAMPLED", U}
+KIND = {"IDENTITY", "VALUE", "PATTERN", "NONE_FOUND", U}
+ROUTE = {"SAME_BUILD", "SECOND_BUILD", "INDEPENDENT_CODE", "CROSS_FAMILY_RERUN",
+         "SAME_FAMILY_RERUN", U}
+INDEPENDENT = {"SECOND_BUILD", "INDEPENDENT_CODE", "CROSS_FAMILY_RERUN"}
+ERROR_TYPES = {"E1_DROPPED_VARIABLE", "E2_STALE_CONDITIONS",
+               "E3_DEFAULTED_SLOT", "E4_UNCHECKED_OBSERVER"}
+DECISION = {"DETECTED", "UNRESOLVED", "RESOLVED", "DEFERRED", "NOT_APPLICABLE"}
+OPEN_DECISION = {"DETECTED", "UNRESOLVED", "DEFERRED"}
+
+# number fields: Q, Q(phi), Q(sqrt2,sqrt3), Q(zeta_24), Q(cos 2pi/9), R_float
+FIELD_RE = re.compile(r"^(Q|Q\([^()]+\)|R_float)$")
+# slots kept void until the narrative route is built (PROPOSED, see CARD.md)
+VOID_SLOTS = ("narrative_source", "lojban_form", "cobol_record")
+
+
+def _sha256(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def _resolve(obj, path):
+    for key in path:
+        if isinstance(obj, list):
+            if not isinstance(key, int) or not -len(obj) <= key < len(obj):
+                raise KeyError(key)
+        elif not isinstance(obj, dict) or key not in obj:
+            raise KeyError(key)
+        obj = obj[key]
+    return obj
+
+
+def _equal(got, expect, tol):
+    if isinstance(expect, bool) or not isinstance(expect, (int, float)):
+        return got == expect
+    if not isinstance(got, (int, float)) or isinstance(got, bool):
+        return False
+    return abs(got - expect) <= (tol or 0.0)
+
+
+def check(record, root=ROOT):
+    """Return (violations, flagged, incomplete): lists of strings."""
+    v, flagged, inc = [], [], []
+    if record.get("schema") != SCHEMA:
+        v.append(f"schema {record.get('schema')!r} is not {SCHEMA!r}")
+    seen = set()
+    for c in record.get("claims", []):
+        cid = c.get("id", "?")
+        if cid in seen:
+            v.append(f"claim {cid}: duplicate id")
+        seen.add(cid)
+        for key, vocab in (("status", STATUS), ("support", SUPPORT),
+                           ("tier", TIER), ("kind", KIND)):
+            val = c.get(key, U)
+            if val not in vocab:
+                v.append(f"claim {cid}: {key} {val!r} not in vocabulary")
+            if val == U:
+                inc.append(f"claim {cid}: {key} UNDECLARED")
+        field = c.get("field", U)
+        if field == U:
+            inc.append(f"claim {cid}: field UNDECLARED")
+        elif not FIELD_RE.match(field):
+            v.append(f"claim {cid}: field {field!r} is not Q, Q(...) or R_float")
+        tier, kind, sup = c.get("tier", U), c.get("kind", U), c.get("support", U)
+
+        # ceiling: the arithmetic tier caps the claim
+        if tier == "EXACT" and field == "R_float":
+            v.append(f"claim {cid}: tier EXACT with field R_float")
+        if tier == "FLOAT" and field not in ("R_float", U):
+            v.append(f"claim {cid}: tier FLOAT but field {field} (an exact field)")
+        if tier == "FLOAT" and sup == "SUPPORTED" and c.get("tolerance") in (None, U):
+            v.append(f"claim {cid}: FLOAT and SUPPORTED without a tolerance")
+        if kind == "IDENTITY" and tier != "EXACT":
+            flagged.append(f"claim {cid}: IDENTITY on tier {tier} (ceiling: EXACT)")
+        if kind == "NONE_FOUND":
+            # the rule follows the claim kind, not the tier word (Indus WO-GR4, hole 1)
+            s = c.get("sampling")
+            ok = isinstance(s, dict) and all(k in s for k in
+                                             ("method", "n", "measure_zero"))
+            if not ok:
+                v.append(f"claim {cid}: NONE_FOUND on tier {tier} needs sampling "
+                         f"{{method, n, measure_zero}}")
+            exhaustive = ok and tier == "EXACT" and s.get("method") == "exhaustive"
+            if (not exhaustive and
+                    SUPPORT_RANK.get(sup, 0) > SUPPORT_RANK["PARTIALLY_SUPPORTED"]):
+                flagged.append(f"claim {cid}: NONE_FOUND on tier {tier} graded {sup} "
+                               f"(ceiling: PARTIALLY_SUPPORTED unless EXACT + exhaustive)")
+        if c.get("status") == "PROPOSED" and sup not in ("UNTESTED", U):
+            # Indus WO-GR4, hole 3
+            v.append(f"claim {cid}: status PROPOSED (not yet run) graded {sup}")
+
+        # field move
+        frm = c.get("from_field")
+        if frm not in (None, U, field) and not c.get("transfer_note"):
+            v.append(f"claim {cid}: moves {frm} -> {field} with no transfer_note")
+
+        # independence
+        routes = c.get("independence", [])
+        names = []
+        for r in routes:
+            rt = r.get("route", U)
+            if rt not in ROUTE:
+                v.append(f"claim {cid}: route {rt!r} not in vocabulary")
+            names.append(rt)
+        # UNDECLARED is not independent (Indus WO-GR4 hole 2; Kimi WO-GR4 3c)
+        if not routes:
+            inc.append(f"claim {cid}: independence UNDECLARED")
+        for n in names:
+            if n == U:
+                inc.append(f"claim {cid}: an independence route is UNDECLARED")
+        # an empty list is the same state as only non-independent routes (Grok WO-GR4)
+        if sup == "SUPPORTED" and not any(n in INDEPENDENT for n in names):
+            flagged.append(f"claim {cid}: SUPPORTED on {sorted(set(names))} only "
+                           f"(no independent route)")
+
+        for e in c.get("error_types", []):
+            if e not in ERROR_TYPES:
+                v.append(f"claim {cid}: error type {e!r} not in vocabulary")
+
+        for d in c.get("dropouts", []):
+            if "N" not in d and "chain" not in d:
+                v.append(f"claim {cid}: dropout without N or chain")
+            if d.get("kept") is not True:
+                v.append(f"claim {cid}: dropout not kept (dropouts are data)")
+
+        # bindings to run files
+        bindings = c.get("bindings", [])
+        if not bindings and c.get("status") != "PROPOSED":
+            inc.append(f"claim {cid}: no binding to a run file")
+        for i, b in enumerate(bindings):
+            tag = f"claim {cid} binding {i}"
+            p = root / b.get("run", "")
+            if not b.get("run") or not p.is_file():
+                v.append(f"{tag}: run file {b.get('run')!r} not found")
+                continue
+            if b.get("sha256") != _sha256(p):
+                v.append(f"{tag}: {b['run']} changed since the claim was bound "
+                         f"(sha256 differs)")
+            try:
+                got = _resolve(emlib.load_run(p), b.get("path", []))
+            except (KeyError, TypeError):
+                v.append(f"{tag}: path {b.get('path')} does not resolve")
+                continue
+            if "expect" in b and not _equal(got, b["expect"], b.get("tol")):
+                v.append(f"{tag}: {got!r} != expect {b['expect']!r}")
+
+        for slot in VOID_SLOTS:
+            if c.get(slot) is not None:
+                inc.append(f"claim {cid}: {slot} filled while the route is PROPOSED")
+        if sup in ("UNTESTED", "UNDETERMINED"):
+            inc.append(f"claim {cid}: {sup}")
+
+    for d in record.get("decisions", []):
+        did, st = d.get("id", "?"), d.get("state")
+        if st not in DECISION:
+            v.append(f"decision {did}: state {st!r} not in vocabulary")
+        if st == "RESOLVED" and (not d.get("answer") or not d.get("by")
+                                 or U in (d.get("answer"), d.get("by"))):
+            v.append(f"decision {did}: RESOLVED needs answer AND by")
+        if st == "DEFERRED" and not d.get("reason"):
+            v.append(f"decision {did}: DEFERRED without a reason")
+        if st in OPEN_DECISION:
+            inc.append(f"decision {did}: {st}")
+    return v, flagged, inc
+
+
+def report(record, violations, flagged, incomplete):
+    out = ["# claims report", ""]
+    out.append(f"verdict: {'INVALID' if violations else 'VALID'}"
+               f"{' · FLAGGED' if flagged else ''}"
+               f"{' · INCOMPLETE' if incomplete else ''}")
+    for title, items in (("incompleteness", incomplete), ("flagged", flagged),
+                         ("violations", violations)):
+        out += ["", f"## {title}"] + ([f"- {x}" for x in items] or ["- none"])
+    out += ["", "## claims"]
+    for c in record.get("claims", []):
+        out.append(f"- **{c.get('id')}** [{c.get('status', U)} · "
+                   f"{c.get('support', U)} · {c.get('kind', U)} · "
+                   f"tier {c.get('tier', U)} · field {c.get('field', U)}] "
+                   f"{c.get('text', '')}")
+    return "\n".join(out) + "\n"
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--file", default=str(ROOT / "claims" / "claims.json"))
+    ap.add_argument("--strict", action="store_true",
+                    help="exit 3 when FLAGGED (valid, not clean)")
+    a = ap.parse_args(argv)
+    record = json.loads(Path(a.file).read_text())
+    v, f, inc = check(record)
+    sys.stdout.write(report(record, v, f, inc))
+    if v:
+        return 1
+    if f and a.strict:
+        return 3
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

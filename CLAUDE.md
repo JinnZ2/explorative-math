@@ -254,6 +254,9 @@ experiments/
   field_adaptation.py     v  inverse readout of the field from offsets; ideal reference
                              sheet vs adapted sheet under one field; linear and
                              saturating rules; --small
+claims/                claims bound to run files by sha256 + key path; check.py applies
+                       study-aperture's checks (support, ceiling by arithmetic tier, number
+                       field, independence, decisions, dropouts); CARD.md (PROPOSED)
 runs/*.json            one file per run, schema below
 runs/*.json.gz         the same, gzipped, for a run above emlib.GZ_THRESHOLD bytes;
                        full content; read either form with emlib.load_run
@@ -299,5 +302,6 @@ python3 experiments/layered_pursuit.py --small # phone bound -> runs/<name>_smal
 python3 -m toolkit.generator 0 1 2             # writes runs/generated_seed<k>.json
 python3 -m toolkit.generator --pipeline cut_weighted 0 1 2   # runs/generated_cut_weighted_seed<k>.json
 python3 -m compare                             # cross-build comparison -> compare/runs/*.jsonl
+python3 claims/check.py [--strict]             # claims report; exit 0 / 1 violations / 3 flagged
 python3 -m explorative_math --help             # the Manus build's CLI
 ```
