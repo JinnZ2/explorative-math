@@ -67,6 +67,15 @@ and `exact/zphi.py` are where those fields are computed here.
   MATCH; suite run on a partial tree (411 tests, 5 failures, 28 errors from missing files),
   so the suite result is not a check. Grok noted SUPPORTED with an empty independence list
   was listed as incompleteness but not FLAGGED: same state as hole 2, fixed with a test.
+  Attribution, corrected: Indus's return had already shown hole 2 as a pair (empty list ->
+  incompleteness only; one explicit UNDECLARED route -> nothing), which covers fixes 2 and 4.
+  Grok reached the empty-list half independently. Two runs, one finding.
+- 2026-12-05, Indus at 7d4df81: suite 598 OK; all four fixes re-run with Indus's own claims:
+  fixed. Merged as #21. The only suite evidence at 61f84f0 is Indus's 591 OK.
+- Residual (Indus): tier EXACT + sampling.method "exhaustive" lifts the NONE_FOUND ceiling on a
+  declared word; the checker does not verify the search. Consistent with declare-and-bind, so
+  kept, but now listed as incompleteness on every such claim. A SUPPORTED grade still needs an
+  independent route, so the word alone does not carry it.
 
 ## Commands
 
