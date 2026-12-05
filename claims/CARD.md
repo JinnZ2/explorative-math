@@ -94,7 +94,10 @@ python3 -m unittest discover -s tests -p "test_claims_check.py"
 
 ## Seeded claims (2026-12-05)
 
-- **C1** eq 5.1 holds on every plane of the N=24 (1, 7, 12) chain, tol 1e-9.
+- **C1** spherical eq 5.1 holds in bounded cross-multiplied form on every plane of the
+  N=24 (1, 7, 12) chain, tol 1e-9 (on the 90-degree plane the tangents are undefined; only
+  the bounded form is asserted there). Corrected 2026-12-05: the first text named the flat
+  equation tan(n theta) = n tan(theta), which is Coxeter's eq 6.1, not 5.1.
   FLOAT, R_float, SUPPORTED; three routes (same build, Indus's own code, Grok
   rerun). Bound to `runs/spherical_anchor_seed0.json`.
 - **C2** the three other 6D 5-cell chains stay UNDETERMINED; their dropouts
