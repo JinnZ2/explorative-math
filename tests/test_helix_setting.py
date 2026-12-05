@@ -49,21 +49,66 @@ class TestHelixSetting(unittest.TestCase):
         self.assertLess(abs(H.residual(th, 4, 1.0 / 3.0)), 1e-12)
         self.assertGreater(abs(H.residual(th + 1.0, 4, 1.0 / 3.0)), 1e-3)
 
-    def test_tags(self):
-        tags = [r["tag"] for r in OUT["chains"]]
+    def test_gates(self):
+        tags = [r["tag_gate"] for r in OUT["chains"]]
         self.assertEqual(tags.count("SETTING_IN"), 8)
         self.assertEqual(tags.count("SETTING_OUTSIDE"), 8)
         self.assertEqual(tags.count(None), 1)
         for r in OUT["chains"]:
-            if r["tag"] == "SETTING_OUTSIDE":
-                self.assertIsNone(r["eq_5_1"])
+            if r["eq_5_1"] is None:      # neither gate admits
+                self.assertIsNone(r["eq_5_1_admitted_by"])
+                self.assertNotEqual(r["tag_gate"], "SETTING_IN")
+                self.assertNotEqual(r["span_gate"], "SPAN_IN")
+            else:                         # at least one gate admits
+                self.assertTrue(r["eq_5_1_admitted_by"])
+                for g in r["eq_5_1_admitted_by"]:
+                    self.assertIn(g, ("tag_gate", "span_gate"))
             if r["survivor_unmatched"]:
-                self.assertEqual(r["tag"], "SETTING_OUTSIDE")
+                self.assertEqual(r["tag_gate"], "SETTING_OUTSIDE")
+
+    def test_span_gate_admits_n24(self):
+        # Indus (WO-I2, 2026-12-03): N=24 (1, 7, 12) is tagged SETTING_OUTSIDE
+        # by the tag rule yet spans 5 = n, so eq 5.1 applies; it holds exactly,
+        # 1 + sec d = 3 + 2 sqrt 2, w non-integer (so still no Coxeter group).
+        r = next(r for r in OUT["chains"]
+                 if r["n_to_close"] == 24 and r["turns"] == [1, 7, 12])
+        self.assertEqual(r["tag_gate"], "SETTING_OUTSIDE")
+        self.assertEqual(r["span_gate"], "SPAN_IN")
+        self.assertEqual(r["eq_5_1_admitted_by"], ["span_gate"])
+        self.assertTrue(r["eq_5_1"]["holds_on_every_plane"])
+        self.assertAlmostEqual(r["eq_5_1"]["one_plus_sec"], 3.0 + 2.0 * math.sqrt(2.0),
+                               places=12)
+        self.assertFalse(r["eq_5_1"]["w_is_an_integer_within_1e-9"])
+
+    def test_gates_disagree_both_ways(self):
+        # N=4 (1, 2): the tag gate admits (4, 3) but the points span 3 < n = 4.
+        # In the other direction, the span gate alone admits the three m = 4
+        # chains logged in R^6 whose points span 5 = n (N=6, N=10, N=24) —
+        # the same three the independent R^5 slack search finds, with the
+        # same w. The tag gate alone admits N=4 (1, 2) and N=6 m=5 (1, 2, 3).
+        r = next(r for r in OUT["chains"]
+                 if r["n_to_close"] == 4 and r["turns"] == [1, 2])
+        self.assertEqual(r["tag_gate"], "SETTING_IN")
+        self.assertEqual(r["span_gate"], "SPAN_OUTSIDE")
+        self.assertEqual(r["eq_5_1_admitted_by"], ["tag_gate"])
+        self.assertEqual(OUT["summary"]["evaluated_by_span_gate_alone"],
+                         [[6, 4, 6, [1, 2, 3], True],
+                          [6, 4, 10, [1, 3, 5], True],
+                          [6, 4, 24, [1, 7, 12], True]])
+        self.assertEqual(OUT["summary"]["evaluated_by_tag_gate_alone"],
+                         [[4, 3, 4, [1, 2], True], [6, 5, 6, [1, 2, 3], True]])
+        slack5 = {(c["n"], tuple(c["turns"])): c["eq_5_1"]["w"]
+                  for c in OUT["slack"]["5"]["listed"]}
+        for r in OUT["chains"]:
+            if r["eq_5_1_admitted_by"] == ["span_gate"]:
+                self.assertAlmostEqual(r["eq_5_1"]["w"],
+                                       slack5[(r["n_to_close"], tuple(r["turns"]))],
+                                       places=9)
 
     def test_eq_5_1_in_setting(self):
         w = {}
         for r in OUT["chains"]:
-            if r["tag"] == "SETTING_IN":
+            if r["tag_gate"] == "SETTING_IN":
                 self.assertTrue(r["eq_5_1"]["holds_on_every_plane"])
                 w[(r["n_to_close"], tuple(r["turns"]))] = r["eq_5_1"]["w"]
         self.assertAlmostEqual(w[(30, (1, 11))], 5.0, places=6)
