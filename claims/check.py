@@ -140,6 +140,11 @@ def check(record, root=ROOT):
                 v.append(f"claim {cid}: NONE_FOUND on tier {tier} needs sampling "
                          f"{{method, n, measure_zero}}")
             exhaustive = ok and tier == "EXACT" and s.get("method") == "exhaustive"
+            if exhaustive:
+                # the one place a declared word lifts a ceiling: keep it visible
+                # (Indus, 2026-12-05). This tool does not check the search was exhaustive.
+                inc.append(f"claim {cid}: exhaustive search declared (n={s.get('n')}), "
+                           f"not checked by this tool")
             if (not exhaustive and
                     SUPPORT_RANK.get(sup, 0) > SUPPORT_RANK["PARTIALLY_SUPPORTED"]):
                 flagged.append(f"claim {cid}: NONE_FOUND on tier {tier} graded {sup} "

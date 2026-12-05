@@ -140,6 +140,15 @@ class HolesFoundInWOGR4(unittest.TestCase):
         _, f, _ = run(m)
         self.assertFalse(any("NONE_FOUND" in x for x in f))
 
+    def test_exhaustive_exemption_is_listed_as_unchecked(self):
+        def m(r):
+            r["claims"][0].update(kind="NONE_FOUND", tier="EXACT", field="Q",
+                                  sampling={"method": "exhaustive", "n": 1,
+                                            "measure_zero": True})
+        _, _, inc = run(m)
+        self.assertTrue(any("exhaustive search declared (n=1), not checked" in x
+                            for x in inc))
+
     def test_none_found_exact_but_not_exhaustive_is_capped(self):
         def m(r):
             r["claims"][0].update(kind="NONE_FOUND", tier="EXACT", field="Q",

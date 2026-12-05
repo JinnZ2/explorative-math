@@ -67,6 +67,22 @@ and `exact/zphi.py` are where those fields are computed here.
   MATCH; suite run on a partial tree (411 tests, 5 failures, 28 errors from missing files),
   so the suite result is not a check. Grok noted SUPPORTED with an empty independence list
   was listed as incompleteness but not FLAGGED: same state as hole 2, fixed with a test.
+  Attribution (corrected 2026-12-05 after Kimi WO-K5): Indus's WO-GR4 return showed both
+  cases side by side (empty list -> incompleteness line, no flag; one explicit UNDECLARED
+  route -> nothing) and named the UNDECLARED case as the hole; it used the empty-list case as
+  the baseline and did not name its missing flag. Grok named the empty-list case as a gap.
+  So: fix 2 from Indus + Kimi; fix 4 from Grok, on a case already visible in Indus's output.
+  Indus's full return is held in the session record, not filed in this repo; the PR #21
+  comment summarises it.
+- 2026-12-05, Indus at 7d4df81: suite 598 OK; all four fixes re-run with Indus's own claims:
+  fixed. Merged as #21. Suite evidence at 61f84f0: Indus 591 OK and Kimi 591 OK (full
+  head 61f84f0e47ac); Grok's 411-test run was on a clone missing files and is not counted.
+- 2026-12-05, Kimi K3.1 and Grok (xAI) at 7d4df81: Kimi suite 598 OK, all four fixes with its own
+  probes; Grok claims tests 28 OK, fixes 1 and 4 with its own probes, full suite not rerun.
+- Residual (Indus): tier EXACT + sampling.method "exhaustive" lifts the NONE_FOUND ceiling on a
+  declared word; the checker does not verify the search. Consistent with declare-and-bind, so
+  kept, but now listed as incompleteness on every such claim. A SUPPORTED grade still needs an
+  independent route, so the word alone does not carry it.
 
 ## Commands
 
