@@ -17,11 +17,16 @@ Reads claims/claims.json (or --file), and for every claim:
                the value must equal `expect` (floats: within the binding's tol)
   ceiling      the arithmetic tier caps what a claim may say:
                  IDENTITY  needs tier EXACT                      else FLAGGED
-                 NONE_FOUND with tier SAMPLED needs `sampling`
-                   and support no higher than PARTIALLY_SUPPORTED else FLAGGED
+                 NONE_FOUND, on ANY tier, needs `sampling` {method, n, measure_zero};
+                   support no higher than PARTIALLY_SUPPORTED   else FLAGGED,
+                   unless tier EXACT and sampling.method == "exhaustive"
+                   (a finite set searched in full, in exact arithmetic)
                  tier FLOAT needs field R_float and, if SUPPORTED, a tolerance
                  tier EXACT may not use field R_float
-  independence SUPPORTED resting only on SAME_BUILD / SAME_FAMILY_RERUN = FLAGGED
+  independence SUPPORTED with no route from SECOND_BUILD / INDEPENDENT_CODE /
+               CROSS_FAMILY_RERUN = FLAGGED; an UNDECLARED route counts as not
+               independent and is listed as incompleteness
+  status       PROPOSED (not yet run) may only carry support UNTESTED or UNDECLARED
   field move   from_field differs from field and no transfer_note = violation
   dropouts     each entry names N (or chain) and is kept (kept: true)
   decisions    RESOLVED needs answer AND by; DEFERRED needs reason
@@ -57,7 +62,7 @@ TIER = {"EXACT", "FLOAT", "SAMPLED", U}
 KIND = {"IDENTITY", "VALUE", "PATTERN", "NONE_FOUND", U}
 ROUTE = {"SAME_BUILD", "SECOND_BUILD", "INDEPENDENT_CODE", "CROSS_FAMILY_RERUN",
          "SAME_FAMILY_RERUN", U}
-NOT_INDEPENDENT = {"SAME_BUILD", "SAME_FAMILY_RERUN"}
+INDEPENDENT = {"SECOND_BUILD", "INDEPENDENT_CODE", "CROSS_FAMILY_RERUN"}
 ERROR_TYPES = {"E1_DROPPED_VARIABLE", "E2_STALE_CONDITIONS",
                "E3_DEFAULTED_SLOT", "E4_UNCHECKED_OBSERVER"}
 DECISION = {"DETECTED", "UNRESOLVED", "RESOLVED", "DEFERRED", "NOT_APPLICABLE"}
@@ -126,15 +131,22 @@ def check(record, root=ROOT):
             v.append(f"claim {cid}: FLOAT and SUPPORTED without a tolerance")
         if kind == "IDENTITY" and tier != "EXACT":
             flagged.append(f"claim {cid}: IDENTITY on tier {tier} (ceiling: EXACT)")
-        if kind == "NONE_FOUND" and tier == "SAMPLED":
+        if kind == "NONE_FOUND":
+            # the rule follows the claim kind, not the tier word (Indus WO-GR4, hole 1)
             s = c.get("sampling")
-            if not isinstance(s, dict) or any(k not in s for k in
-                                               ("method", "n", "measure_zero")):
-                v.append(f"claim {cid}: NONE_FOUND on SAMPLED needs sampling "
+            ok = isinstance(s, dict) and all(k in s for k in
+                                             ("method", "n", "measure_zero"))
+            if not ok:
+                v.append(f"claim {cid}: NONE_FOUND on tier {tier} needs sampling "
                          f"{{method, n, measure_zero}}")
-            if SUPPORT_RANK.get(sup, 0) > SUPPORT_RANK["PARTIALLY_SUPPORTED"]:
-                flagged.append(f"claim {cid}: NONE_FOUND on SAMPLED graded {sup} "
-                               f"(ceiling: PARTIALLY_SUPPORTED)")
+            exhaustive = ok and tier == "EXACT" and s.get("method") == "exhaustive"
+            if (not exhaustive and
+                    SUPPORT_RANK.get(sup, 0) > SUPPORT_RANK["PARTIALLY_SUPPORTED"]):
+                flagged.append(f"claim {cid}: NONE_FOUND on tier {tier} graded {sup} "
+                               f"(ceiling: PARTIALLY_SUPPORTED unless EXACT + exhaustive)")
+        if c.get("status") == "PROPOSED" and sup not in ("UNTESTED", U):
+            # Indus WO-GR4, hole 3
+            v.append(f"claim {cid}: status PROPOSED (not yet run) graded {sup}")
 
         # field move
         frm = c.get("from_field")
@@ -149,9 +161,14 @@ def check(record, root=ROOT):
             if rt not in ROUTE:
                 v.append(f"claim {cid}: route {rt!r} not in vocabulary")
             names.append(rt)
+        # UNDECLARED is not independent (Indus WO-GR4 hole 2; Kimi WO-GR4 3c)
         if not routes:
             inc.append(f"claim {cid}: independence UNDECLARED")
-        elif sup == "SUPPORTED" and all(n in NOT_INDEPENDENT for n in names):
+        for n in names:
+            if n == U:
+                inc.append(f"claim {cid}: an independence route is UNDECLARED")
+        if (routes and sup == "SUPPORTED"
+                and not any(n in INDEPENDENT for n in names)):
             flagged.append(f"claim {cid}: SUPPORTED on {sorted(set(names))} only "
                            f"(no independent route)")
 

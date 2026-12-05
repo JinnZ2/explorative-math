@@ -24,15 +24,18 @@ status OBSERVED/DERIVED/PROP.   same words, same meaning                       s
 claim support (closed set)      same set, reused, no new words                 support
 read-depth ceiling (Card 07)    arithmetic tier caps the claim:                tier + kind
                                   IDENTITY needs EXACT          else FLAGGED
-                                  NONE_FOUND on SAMPLED needs sampling,
-                                    grade <= PARTIALLY_SUPPORTED else FLAGGED
+                                  NONE_FOUND on any tier needs sampling,
+                                    grade <= PARTIALLY_SUPPORTED else FLAGGED,
+                                    unless EXACT + exhaustive search
+                                  PROPOSED (not run) carries no grade
                                   FLOAT + SUPPORTED needs a tolerance
 lab evidence hash-bound         every claim binds to a run file by sha256       bindings
   (labref)                        + JSON key path + expected value; a changed
                                   run file is a violation, not a silent update
 Card 03 independence            SAME_BUILD · SECOND_BUILD · INDEPENDENT_CODE ·  independence
                                   CROSS_FAMILY_RERUN · SAME_FAMILY_RERUN;
-                                  SUPPORTED on same-build/same-family only = FLAGGED
+                                  SUPPORTED with no independent route = FLAGGED;
+                                  an UNDECLARED route counts as not independent
 error types E1-E4               same four, reused                              error_types
 decisions D1...                 same states; RESOLVED needs answer AND by      decisions
 incompleteness printed first    same; UNDECLARED kept as a value, never filled report order
@@ -51,6 +54,15 @@ constructible, whether a value can be written with square roots only, and
 which leftovers a computation has to carry all follow from that field. A
 claim that names its field says which of those rules applies. `exact/cyclo.py`
 and `exact/zphi.py` are where those fields are computed here.
+
+## Checks of this checker
+
+- 2026-12-05, PR #21 head 61f84f0: Indus (Sarvam AI) and Kimi K3.1 each reran the suite and
+  the planted breaks (hash change, IDENTITY on FLOAT): MATCH. Indus found three holes and
+  Kimi found one of the same: the NONE_FOUND ceiling applied only to tier SAMPLED; an
+  UNDECLARED independence route hid the gap and suppressed the flag; status PROPOSED could
+  carry SUPPORTED. All three fixed in the next commit, each with a test. The work order
+  named Grok; Grok's return had not arrived, so the routes are recorded as Indus and Kimi.
 
 ## Commands
 

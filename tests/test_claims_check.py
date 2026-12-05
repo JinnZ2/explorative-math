@@ -121,5 +121,58 @@ class Rules(unittest.TestCase):
         self.assertTrue(any("not in vocabulary" in x for x in v))
 
 
+class HolesFoundInWOGR4(unittest.TestCase):
+    """Breaks found by Indus and Kimi on PR #21 head 61f84f0 (2026-12-05)."""
+
+    def test_none_found_ceiling_does_not_depend_on_tier_word(self):
+        for tier in ("FLOAT", "SAMPLED", "UNDECLARED"):
+            def m(r, tier=tier):
+                r["claims"][0].update(kind="NONE_FOUND", tier=tier, sampling=None)
+            v, f, _ = run(m)
+            self.assertTrue(any("needs sampling" in x for x in v), tier)
+            self.assertTrue(any("ceiling: PARTIALLY_SUPPORTED" in x for x in f), tier)
+
+    def test_none_found_exact_exhaustive_may_be_supported(self):
+        def m(r):
+            r["claims"][0].update(kind="NONE_FOUND", tier="EXACT", field="Q",
+                                  sampling={"method": "exhaustive", "n": 120,
+                                            "measure_zero": False})
+        _, f, _ = run(m)
+        self.assertFalse(any("NONE_FOUND" in x for x in f))
+
+    def test_none_found_exact_but_not_exhaustive_is_capped(self):
+        def m(r):
+            r["claims"][0].update(kind="NONE_FOUND", tier="EXACT", field="Q",
+                                  sampling={"method": "random", "n": 120,
+                                            "measure_zero": False})
+        _, f, _ = run(m)
+        self.assertTrue(any("ceiling: PARTIALLY_SUPPORTED" in x for x in f))
+
+    def test_undeclared_route_is_not_independent_and_is_listed(self):
+        def m(r):
+            r["claims"][0]["independence"] = [{"route": "UNDECLARED"}]
+        _, f, inc = run(m)
+        self.assertTrue(any("no independent route" in x for x in f))
+        self.assertIn("claim C1: an independence route is UNDECLARED", inc)
+
+    def test_kimi_probe_same_build_same_family_undeclared(self):
+        def m(r):
+            r["claims"][0]["independence"] = [{"route": "SAME_BUILD"},
+                                              {"route": "SAME_FAMILY_RERUN"},
+                                              {"route": "UNDECLARED"}]
+        _, f, _ = run(m)
+        self.assertTrue(any("no independent route" in x for x in f))
+
+    def test_proposed_cannot_carry_a_grade(self):
+        for sup in ("SUPPORTED", "PARTIALLY_SUPPORTED", "UNSUPPORTED",
+                    "CONTRADICTED", "UNDETERMINED"):
+            v, _, _ = run(lambda r, sup=sup: r["claims"][0].update(
+                status="PROPOSED", support=sup))
+            self.assertTrue(any("status PROPOSED" in x for x in v), sup)
+        v, _, _ = run(lambda r: r["claims"][0].update(status="PROPOSED",
+                                                      support="UNTESTED"))
+        self.assertFalse(any("status PROPOSED" in x for x in v))
+
+
 if __name__ == "__main__":
     unittest.main()
