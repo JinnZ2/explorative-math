@@ -84,6 +84,18 @@ and `exact/zphi.py` are where those fields are computed here.
   kept, but now listed as incompleteness on every such claim. A SUPPORTED grade still needs an
   independent route, so the word alone does not carry it.
 
+## Open gaps in this checker (recorded, not built)
+
+- Independence routes carry no family field, so the rule "at least one independent route"
+  cannot see one family counted twice or a route whose family is only asserted (Indus,
+  2026-12-05: its WO-I13 check had been filed as a CROSS_FAMILY_RERUN beside its own
+  INDEPENDENT_CODE probe; moved to `reviews`).
+- The route vocabulary has no slot for an independent source-and-code check that does not
+  rerun anything. Such checks go in `reviews` (not counted as independence) until a word
+  that already exists is found for it; none is coined here.
+- tests/test_claims_check.py mutates the live record (`decisions[0]` etc.); an isolated
+  fixture record would decouple the tests from the live claims (Indus, minor).
+
 ## Commands
 
 ```sh
