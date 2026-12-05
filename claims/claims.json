@@ -39,7 +39,7 @@
       "narrative_source": null,
       "lojban_form": null,
       "cobol_record": null,
-      "provenance": "outputs.summary and survivors[1] of the M1 run; checks recorded on PRs #17-#19. Text corrected 2026-12-05: the earlier parenthetical named the flat equation tan(n theta) = n tan(theta) (Coxeter eq 6.1), not the spherical eq 5.1 that spherical_anchor.py computes; found by an outside research return (OKComputer package, explorative-math-open-items-research.md, model not stated in the file). Bindings and the run file are unchanged."
+      "provenance": "outputs.summary and survivors[1] of the M1 run; checks recorded on PRs #17-#19. Text corrected 2026-12-05: the earlier parenthetical named the flat equation tan(n theta) = n tan(theta) (Coxeter eq 6.1), not the spherical eq 5.1 that spherical_anchor.py computes; found by Kimi (OK Computer agent; research return explorative-math-open-items-research.md, model confirmed by the owner 2026-12-05). Bindings and the run file are unchanged."
     },
     {
       "id": "C2",
