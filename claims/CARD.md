@@ -63,6 +63,10 @@ and `exact/zphi.py` are where those fields are computed here.
   UNDECLARED independence route hid the gap and suppressed the flag; status PROPOSED could
   carry SUPPORTED. All three fixed in the next commit, each with a test. The work order
   named Grok; Grok's return had not arrived, so the routes are recorded as Indus and Kimi.
+- 2026-12-05, Grok (xAI), head not stated in the return: check.py output and planted breaks
+  MATCH; suite run on a partial tree (411 tests, 5 failures, 28 errors from missing files),
+  so the suite result is not a check. Grok noted SUPPORTED with an empty independence list
+  was listed as incompleteness but not FLAGGED: same state as hole 2, fixed with a test.
 
 ## Commands
 

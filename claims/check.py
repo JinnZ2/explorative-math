@@ -167,8 +167,8 @@ def check(record, root=ROOT):
         for n in names:
             if n == U:
                 inc.append(f"claim {cid}: an independence route is UNDECLARED")
-        if (routes and sup == "SUPPORTED"
-                and not any(n in INDEPENDENT for n in names)):
+        # an empty list is the same state as only non-independent routes (Grok WO-GR4)
+        if sup == "SUPPORTED" and not any(n in INDEPENDENT for n in names):
             flagged.append(f"claim {cid}: SUPPORTED on {sorted(set(names))} only "
                            f"(no independent route)")
 

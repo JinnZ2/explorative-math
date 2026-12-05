@@ -163,6 +163,13 @@ class HolesFoundInWOGR4(unittest.TestCase):
         _, f, _ = run(m)
         self.assertTrue(any("no independent route" in x for x in f))
 
+    def test_supported_with_empty_independence_is_flagged(self):
+        def m(r):
+            r["claims"][0]["independence"] = []
+        _, f, inc = run(m)
+        self.assertTrue(any("no independent route" in x for x in f))
+        self.assertIn("claim C1: independence UNDECLARED", inc)
+
     def test_proposed_cannot_carry_a_grade(self):
         for sup in ("SUPPORTED", "PARTIALLY_SUPPORTED", "UNSUPPORTED",
                     "CONTRADICTED", "UNDETERMINED"):
