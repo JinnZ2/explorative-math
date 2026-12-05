@@ -43,8 +43,11 @@
       "independence": [
         {"route": "SAME_BUILD", "by": "experiments/spherical_anchor.py (Claude Code build)", "ref": "PR #17, commit 49c8d32"},
         {"route": "INDEPENDENT_CODE", "by": "Indus (Sarvam AI), own probe eq51_probe.py", "ref": "docs/outside/2026-12-03_indus-eq51/ (PR #18)"},
-        {"route": "CROSS_FAMILY_RERUN", "by": "Grok (model not stated)", "ref": "WO-GR3, 2026-12-05, comment on PR #17"},
-        {"route": "CROSS_FAMILY_RERUN", "by": "Indus (Sarvam AI), WO-I13", "ref": "2026-12-05: suite 599 OK; residual formula and Coxeter pp. 388/390/391 (full text, extracted) MATCH; span wording from Indus"}
+        {"route": "CROSS_FAMILY_RERUN", "by": "Grok (xAI family per the owner's routing; model version not stated in the return)", "ref": "WO-GR3, 2026-12-05, comment on PR #17"}
+      ],
+      "reviews": [
+        {"kind": "source and code check (not a rerun; the vocabulary has no route for it)", "by": "Indus (Sarvam AI), WO-I13", "ref": "2026-12-05 at f343e94 and 5974645: suite 599 OK; helix_setting.residual equals eq 5.1 bounded form; Coxeter pp. 388/390/391 read in extracted full text pp. 385-392; span wording supplied. Moved out of independence 2026-12-05 at Indus's request: it was mislabelled CROSS_FAMILY_RERUN and counted Indus twice."},
+        {"kind": "rerun of tests and binding check (not a new geometry computation)", "by": "GPT-6.2 (self-reported), WO-GR5", "ref": "2026-12-05 at 5974645: suite 599 OK; check.py VALID · INCOMPLETE; all 4 C1 bindings and sha256 checked"}
       ],
       "error_types": [],
       "dropouts": [],
@@ -87,7 +90,7 @@
       ],
       "independence": [
         {"route": "SAME_BUILD", "by": "experiments/spherical_anchor.py (Claude Code build)", "ref": "PR #17"},
-        {"route": "CROSS_FAMILY_RERUN", "by": "Grok (model not stated)", "ref": "WO-GR3, 2026-12-05"}
+        {"route": "CROSS_FAMILY_RERUN", "by": "Grok (xAI family per the owner's routing; model version not stated in the return)", "ref": "WO-GR3, 2026-12-05"}
       ],
       "error_types": [],
       "dropouts": [
