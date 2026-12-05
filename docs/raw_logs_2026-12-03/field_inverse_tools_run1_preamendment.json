@@ -1,0 +1,274 @@
+{
+ "params": {
+  "status_before_run": "PROPOSED",
+  "constructed": true,
+  "seed": 0
+ },
+ "outputs": {
+  "constructed": true,
+  "bound": {
+   "seed": 0,
+   "radius": 6,
+   "sweeps": 2000,
+   "rate": 0.15,
+   "r_no_rule": 0.3,
+   "s_grid": [
+    0.1,
+    20.0,
+    80
+   ],
+   "nonlinear_ratio": 0.8,
+   "estimator": "interior cells, mean distance to the six neighbours minus 1, against the cell's field value",
+   "preregistration": "docs/prereg/prereg_m1_m3_2026-12-03.json"
+  },
+  "gates": {
+   "a": {
+    "planted": [
+     {
+      "alpha": 0.005,
+      "slope": 0.5,
+      "readout": {
+       "verdict": "RULE",
+       "r": 0.9999998416160278,
+       "alpha": 0.0049999868515228805,
+       "intercept": -2.2542884808412374e-06,
+       "n": 91
+      },
+      "relative_error": 2.629695423916889e-06,
+      "pass": true
+     },
+     {
+      "alpha": 0.005,
+      "slope": 1.0,
+      "readout": {
+       "verdict": "RULE",
+       "r": 0.9999993664084118,
+       "alpha": 0.004999947397715111,
+       "intercept": -9.016717553153922e-06,
+       "n": 91
+      },
+      "relative_error": 1.0520456977802795e-05,
+      "pass": true
+     },
+     {
+      "alpha": 0.01,
+      "slope": 0.5,
+      "readout": {
+       "verdict": "RULE",
+       "r": 0.9999993664084118,
+       "alpha": 0.009999894795430222,
+       "intercept": -9.016717553153922e-06,
+       "n": 91
+      },
+      "relative_error": 1.0520456977802795e-05,
+      "pass": true
+     },
+     {
+      "alpha": 0.01,
+      "slope": 1.0,
+      "readout": {
+       "verdict": "RULE",
+       "r": 0.9999974647423514,
+       "alpha": 0.009999578901149019,
+       "intercept": -3.6059873106782e-05,
+       "n": 91
+      },
+      "relative_error": 4.210988509816688e-05,
+      "pass": true
+     },
+     {
+      "alpha": 0.02,
+      "slope": 0.5,
+      "readout": {
+       "verdict": "RULE",
+       "r": 0.9999974647423514,
+       "alpha": 0.019999157802298037,
+       "intercept": -3.6059873106782e-05,
+       "n": 91
+      },
+      "relative_error": 4.210988509816688e-05,
+      "pass": true
+     },
+     {
+      "alpha": 0.02,
+      "slope": 1.0,
+      "readout": {
+       "verdict": "RULE",
+       "r": 0.999989844702406,
+       "alpha": 0.019996622195828734,
+       "intercept": -0.0001441265647748974,
+       "n": 91
+      },
+      "relative_error": 0.0001688902085633312,
+      "pass": true
+     }
+    ],
+    "planted_pass": true,
+    "noise_no_rule": 40,
+    "noise_trials": 40,
+    "noise_pass": true,
+    "pass": true
+   },
+   "b": {
+    "zero_field": {
+     "max_abs_displacement": 0.0,
+     "max_abs_size_response_interior": 1.1102230246251565e-16,
+     "max_abs_shape_response_interior": 2.8665835232995054e-16,
+     "pass": false
+    },
+    "uniform_field": {
+     "value": 3.0,
+     "alpha": 0.01,
+     "max_abs_size_response_minus_alpha_v": 3.524958103184872e-15,
+     "max_shape_response": 9.42055475210265e-16,
+     "pass": true
+    },
+    "pass": false
+   },
+   "c": {
+    "planted_saturating": {
+     "verdict": "NONLINEAR",
+     "alpha": 0.008063532712413946,
+     "s": 2.4703262632336465,
+     "alpha_relative_error": 0.5968233643793027,
+     "s_relative_error": 1.4703262632336465,
+     "rms_ratio": 0.15381784970976448,
+     "pass": false
+    },
+    "planted_linear": [
+     {
+      "alpha": 0.005,
+      "slope": 0.5,
+      "verdict": "LINEAR",
+      "rms_ratio": 2.3011442107958184
+     },
+     {
+      "alpha": 0.01,
+      "slope": 0.5,
+      "verdict": "LINEAR",
+      "rms_ratio": 1.4402687103921188
+     },
+     {
+      "alpha": 0.01,
+      "slope": 1.0,
+      "verdict": "LINEAR",
+      "rms_ratio": 2.2792029497511614
+     },
+     {
+      "alpha": 0.02,
+      "slope": 0.5,
+      "verdict": "LINEAR",
+      "rms_ratio": 1.1265650938167417
+     },
+     {
+      "alpha": 0.02,
+      "slope": 1.0,
+      "verdict": "LINEAR",
+      "rms_ratio": 1.4318975843615032
+     }
+    ],
+    "planted_linear_nonlinear_selected": 0,
+    "noise_no_rule": 40,
+    "noise_trials": 40,
+    "pass": false
+   }
+  },
+  "gate_status": {
+   "a": "GATED",
+   "b": "NOT_GATED",
+   "c": "NOT_GATED"
+  },
+  "field_unknown_too": "VOID: alpha * value identifiable only as a product (DERIVED)",
+  "applications": [
+   {
+    "rule": "linear",
+    "saturation": null,
+    "slope": 0.5,
+    "alpha": 0.01,
+    "relaxation_bound": {
+     "sweeps": 2000,
+     "rate": 0.15,
+     "n_cells": 127,
+     "n_edges": 342,
+     "rule": "linear",
+     "saturation": null,
+     "max_net_pull_left": 1.393143819611242e-12,
+     "max_move_in_last_sweep": 2.1073789125067581e-13,
+     "arithmetic": "binary float (64-bit)"
+    },
+    "a": {
+     "verdict": "RULE",
+     "r": 0.9999993664084118,
+     "alpha": 0.009999894795430222,
+     "intercept": -9.016717553153922e-06,
+     "n": 91
+    },
+    "b": "VOID: not gated",
+    "c": "VOID: not gated"
+   },
+   {
+    "rule": "saturating",
+    "saturation": 1.5,
+    "slope": 0.5,
+    "alpha": 0.01,
+    "relaxation_bound": {
+     "sweeps": 2000,
+     "rate": 0.15,
+     "n_cells": 127,
+     "n_edges": 342,
+     "rule": "saturating",
+     "saturation": 1.5,
+     "max_net_pull_left": 6.720647664753478e-13,
+     "max_move_in_last_sweep": 1.0187926137372741e-13,
+     "arithmetic": "binary float (64-bit)"
+    },
+    "a": {
+     "verdict": "RULE",
+     "r": 0.9925847876495665,
+     "alpha": 0.0069511725388553425,
+     "intercept": -4.158237161302334e-06,
+     "n": 91
+    },
+    "b": "VOID: not gated",
+    "c": "VOID: not gated"
+   },
+   {
+    "rule": "saturating",
+    "saturation": 1.5,
+    "slope": 2.0,
+    "alpha": 0.01,
+    "relaxation_bound": {
+     "sweeps": 2000,
+     "rate": 0.15,
+     "n_cells": 127,
+     "n_edges": 342,
+     "rule": "saturating",
+     "saturation": 1.5,
+     "max_net_pull_left": 8.788171519109374e-13,
+     "max_move_in_last_sweep": 1.3316635380144703e-13,
+     "arithmetic": "binary float (64-bit)"
+    },
+    "a": {
+     "verdict": "RULE",
+     "r": 0.9558059178460506,
+     "alpha": 0.00234407127850415,
+     "intercept": -8.294789596067672e-06,
+     "n": 91
+    },
+    "b": "VOID: not gated",
+    "c": "VOID: not gated"
+   }
+  ]
+ },
+ "angles": null,
+ "human_interest": null,
+ "ai_interest": null,
+ "compressibility": {
+  "definition": "per tool: letter, g gated / n not gated",
+  "n": 6,
+  "phrases": 6,
+  "zlib_ratio": 2.3333333333333335
+ },
+ "nature_match": null,
+ "divergence_note": null
+}

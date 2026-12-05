@@ -1,0 +1,37 @@
+{
+  "prereg_version": "1",
+  "written_before_running": true,
+  "repo_commit": "5d5ceb8e87d6b75307853dd3e8dbf91a33b5c2a5",
+  "co_authored": true,
+  "source": "WO-M1/M3 2026-12-03, relayed by the user; AGENT_ROUTINE.md not present in this repo (read via the pull-request template of JinnZ2/method-layer only)",
+  "M1": {
+    "object": "the four survivors of REFERENCES-logged coxeter_exponents 'no match' among the 6D 5-cell chains: N=18 (1,5,8), N=24 (1,7,12), N=28 (1,8,13), N=28 (5,9,12); radius shares from runs/corkscrew6_seed0.json",
+    "anchor": "spherical simplicial helix, REFERENCES R5 (carried, body read by extraction, not fetched): D = every 5 consecutive vertices a regular 4-simplex and one isometry per step; E = eq 5.1 tan(n theta) = (1 + sec(2 pi / w)) tan(theta), n = 5, theta = half a plane's turn, 2 pi / w = the chain's own dihedral angle (cos d = c / (1 + (n-2) c), c the pairwise cosine at step gap 1)",
+    "falsifier": "E fails on any plane (|cos d sin(n th) cos th - (1 + cos d) sin th cos(n th)| >= 1e-9) while D holds",
+    "verdict_rule": {
+      "MATCH": "D holds and E holds on all three planes",
+      "NO_MATCH": "D fails; or E fails on a plane and the chain is in the setting (points span = n)",
+      "UNDECIDED": "D holds, E fails on at least one plane, and the chain is outside the setting (points span 6, n = 5): the carried equation is not stated there, so its failure is recorded, not read as NO_MATCH"
+    },
+    "controls": {
+      "positive": "the logged 5D 5-cell chain N=24 (1,7,12) (runs/helix_setting_seed0.json.gz): in the setting, must read MATCH",
+      "negative": "the same chain with the first plane's turn moved from 1 to 2 and shares kept: D is not required to hold; E must fail or the control is void"
+    },
+    "predict": "UNDECIDED for all four survivors (D holds by construction of their selection; E expected to fail because the setting is not met). Not an interpretation: a prediction the run can contradict.",
+    "bound": "tol 1e-9; vertices rebuilt from logged turns and shares; float64"
+  },
+  "M3": {
+    "object": "field/hexsheet.py CONSTRUCTED toy; nothing is a finding about a material",
+    "interpretation_declared": "(a) 'recover the rule from the cell shapes': input is the relaxed positions and the per-cell field value; output is the rule's parameters (alpha for the linear rule). With the field unknown too, alpha * value is identifiable only as a product (DERIVED: scaling value by k and alpha by 1/k gives the same sheet), so the rule is not recoverable; logged, not attempted.",
+    "estimator": "per interior cell, mean distance to its six neighbours minus 1, against the cell's field value",
+    "gates": {
+      "a_planted": "linear rule, alpha in {0.005, 0.01, 0.02}, gradient slope 0.5 and 1.0, radius 6, 2000 sweeps, rate 0.15: recovered alpha within 5% of planted, on every case",
+      "a_noise": "positions = ideal + independent gaussian jitter (sd 0.02), field untouched, 40 seeds: the tool must return NO_RULE (|r| < 0.3 between value and mean spacing) in at least 38 of 40; n interior cells 91, so 0.3 is about 2.9 sd",
+      "b_planted": "zero field: every entry of the difference table is exactly 0.0 (max abs 0); uniform field value v: interior size_response equals alpha*v within 1e-6 and shape_response below 1e-6",
+      "c_planted": "saturating rule alpha 0.02, s 1.0, slope 2.0 (field range reaches saturation): recovered (alpha, s) within 10% and 25% of planted; nonlinear fit rms residual at most 0.5 of the linear baseline's; planted linear rule: nonlinear selected in 0 of 5 cases (selected only if rms_nl < 0.8 * rms_lin); noise: NO_RULE as in a_noise"
+    },
+    "gate_failure": "a tool that fails its gate is marked NOT_GATED and its application run reads VOID; the numbers are still logged",
+    "applications": "after the gates: tools (a), (b), (c) on the field_adaptation main sheets (radius 6, slope 0.5, alpha 0.01, saturation 1.5, linear and saturating) ; (c) also on slope 2.0",
+    "not_run": "anything not listed here is VOID"
+  }
+}
