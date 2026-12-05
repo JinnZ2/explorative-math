@@ -109,7 +109,13 @@ class Rules(unittest.TestCase):
         self.assertTrue(any("lojban_form filled" in x for x in inc))
 
     def test_resolved_decision_needs_answer_and_by(self):
-        v, _, _ = run(lambda r: r["decisions"][0].update(state="RESOLVED"))
+        def m(r):
+            r["decisions"][0].update(state="RESOLVED")
+            r["decisions"][0].pop("answer", None)
+            r["decisions"][0].pop("by", None)
+        v, _, _ = run(m)
+        self.assertTrue(any("RESOLVED needs answer AND by" in x for x in v))
+        v, _, _ = run(lambda r: r["decisions"][0].update(state="RESOLVED", by="UNDECLARED"))
         self.assertTrue(any("RESOLVED needs answer AND by" in x for x in v))
 
     def test_deferred_needs_reason(self):

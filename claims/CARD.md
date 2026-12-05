@@ -102,7 +102,9 @@ python3 -m unittest discover -s tests -p "test_claims_check.py"
   rerun). Bound to `runs/spherical_anchor_seed0.json`.
 - **C2** the three other 6D 5-cell chains stay UNDETERMINED; their dropouts
   are logged with N.
-- **D1** "4-simplex" vs "5-simplex" wording (PR #20): UNRESOLVED.
+- **D1** "4-simplex" vs "5-simplex" wording (PR #20): RESOLVED 2026-12-05 by evidence from two
+  families (Coxeter p.388, read by Kimi and by Indus): "4-simplex" / "5-cell" in derived text;
+  received files stay verbatim.
 - **D2** lift C1 to EXACT in Q(sqrt2,sqrt3) via `helix_isoclinic.py`: DETECTED.
 
 ## In progress (additions, not built)

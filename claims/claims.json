@@ -4,7 +4,7 @@
   "claims": [
     {
       "id": "C1",
-      "text": "Coxeter's spherical eq 5.1, tan(n theta) = (1 + sec(2 pi / w)) tan(theta) with w from the chain's own dihedral angle (carried from REFERENCES R5), holds in bounded cross-multiplied form, cos(d) sin(n t) cos(t) - (1 + cos(d)) sin(t) cos(n t) = 0, on every rotation plane of the 6D 5-cell (4-simplex) chain N=24 (1, 7, 12), n=5, within tol 1e-9. On the 90-degree plane (turn 12) both tangents are undefined; only the bounded form is asserted there.",
+      "text": "Coxeter's spherical eq 5.1, tan(n theta) = (1 + sec(2 pi / w)) tan(theta) with w from the chain's own dihedral angle (carried from REFERENCES R5), holds in bounded cross-multiplied form, cos(d) sin(n t) cos(t) - (1 + cos(d)) sin(t) cos(n t) = 0, on every rotation plane of the N=24 (1, 7, 12) 5-cell (4-simplex) chain (labelled 6D 5-cells in the run; points span 5 = n, in Coxeter's setting), n=5, within tol 1e-9. On the 90-degree plane (turn 12) both tangents are undefined; only the bounded form is asserted there.",
       "status": "OBSERVED",
       "support": "SUPPORTED",
       "kind": "PATTERN",
@@ -26,12 +26,25 @@
           "path": ["outputs", "survivors", 1, "E_largest_abs_residual"],
           "expect": 0.0,
           "tol": 1e-9
+        },
+        {
+          "run": "runs/spherical_anchor_seed0.json",
+          "sha256": "ffcf6551276272971ffaa929ed184637cdcc4ca60ce6e08397fb605bb3d6f1c2",
+          "path": ["outputs", "survivors", 1, "points_span"],
+          "expect": 5
+        },
+        {
+          "run": "runs/spherical_anchor_seed0.json",
+          "sha256": "ffcf6551276272971ffaa929ed184637cdcc4ca60ce6e08397fb605bb3d6f1c2",
+          "path": ["outputs", "survivors", 1, "in_setting"],
+          "expect": true
         }
       ],
       "independence": [
         {"route": "SAME_BUILD", "by": "experiments/spherical_anchor.py (Claude Code build)", "ref": "PR #17, commit 49c8d32"},
         {"route": "INDEPENDENT_CODE", "by": "Indus (Sarvam AI), own probe eq51_probe.py", "ref": "docs/outside/2026-12-03_indus-eq51/ (PR #18)"},
-        {"route": "CROSS_FAMILY_RERUN", "by": "Grok (model not stated)", "ref": "WO-GR3, 2026-12-05, comment on PR #17"}
+        {"route": "CROSS_FAMILY_RERUN", "by": "Grok (model not stated)", "ref": "WO-GR3, 2026-12-05, comment on PR #17"},
+        {"route": "CROSS_FAMILY_RERUN", "by": "Indus (Sarvam AI), WO-I13", "ref": "2026-12-05: suite 599 OK; residual formula and Coxeter pp. 388/390/391 (full text, extracted) MATCH; span wording from Indus"}
       ],
       "error_types": [],
       "dropouts": [],
@@ -39,7 +52,7 @@
       "narrative_source": null,
       "lojban_form": null,
       "cobol_record": null,
-      "provenance": "outputs.summary and survivors[1] of the M1 run; checks recorded on PRs #17-#19. Text corrected 2026-12-05: the earlier parenthetical named the flat equation tan(n theta) = n tan(theta) (Coxeter eq 6.1), not the spherical eq 5.1 that spherical_anchor.py computes; found by Kimi (OK Computer agent; research return explorative-math-open-items-research.md, model confirmed by the owner 2026-12-05). Bindings and the run file are unchanged."
+      "provenance": "outputs.summary and survivors[1] of the M1 run; checks recorded on PRs #17-#19. Text corrected 2026-12-05: the earlier parenthetical named the flat equation tan(n theta) = n tan(theta) (Coxeter eq 6.1), not the spherical eq 5.1 that spherical_anchor.py computes; found by Kimi (OK Computer agent; research return explorative-math-open-items-research.md, model confirmed by the owner 2026-12-05). Bindings and the run file are unchanged. Span wording (2026-12-05) suggested by Indus WO-I13: the run labels the family 6D, but this chain spans 5 = n, which is why eq 5.1 applies; now bound to points_span and in_setting."
     },
     {
       "id": "C2",
@@ -93,7 +106,10 @@
     {
       "id": "D1",
       "text": "Adopt '4-simplex' for the work order's '5-simplex' (Kimi WO-K3 reading of Coxeter's setting)",
-      "state": "UNRESOLVED",
+      "state": "RESOLVED",
+      "answer": "Use '4-simplex' (also '5-cell') for the five-vertex cells in derived text; as_received files in PR #20 stay verbatim.",
+      "by": "Evidence, two families: Coxeter 1985 p.388 section 4 'The case n = 5' says '4-simplexes', read at full text by Kimi (OK Computer research return) and by Indus (WO-I13, extracted text pp. 385-392); experiments/helix_isoclinic.py already says '4-simplices'. Owner's standing rule: decided by evidence.",
+      "resolved": "2026-12-05",
       "ref": "PR #20 (open)"
     },
     {
