@@ -1,0 +1,106 @@
+{
+  "schema": "explorative-math/claims/1",
+  "note": "Claims bound to run files. Co-authored, CC0. Seeded 2026-12-05 from the merged M1 run (PR #17) and its checks. Every slot not stated in a record is UNDECLARED or null, never filled to look complete.",
+  "claims": [
+    {
+      "id": "C1",
+      "text": "eq 5.1 (tan(n theta) = n tan(theta), carried from REFERENCES R5) holds on every rotation plane of the 6D 5-cell chain N=24 (1, 7, 12), n=5, within tol 1e-9.",
+      "status": "OBSERVED",
+      "support": "SUPPORTED",
+      "kind": "PATTERN",
+      "tier": "FLOAT",
+      "field": "R_float",
+      "tolerance": 1e-9,
+      "from_field": null,
+      "transfer_note": null,
+      "bindings": [
+        {
+          "run": "runs/spherical_anchor_seed0.json",
+          "sha256": "ffcf6551276272971ffaa929ed184637cdcc4ca60ce6e08397fb605bb3d6f1c2",
+          "path": ["outputs", "summary", "6D 5-cells N=24 (1, 7, 12)"],
+          "expect": "MATCH"
+        },
+        {
+          "run": "runs/spherical_anchor_seed0.json",
+          "sha256": "ffcf6551276272971ffaa929ed184637cdcc4ca60ce6e08397fb605bb3d6f1c2",
+          "path": ["outputs", "survivors", 1, "E_largest_abs_residual"],
+          "expect": 0.0,
+          "tol": 1e-9
+        }
+      ],
+      "independence": [
+        {"route": "SAME_BUILD", "by": "experiments/spherical_anchor.py (Claude Code build)", "ref": "PR #17, commit 49c8d32"},
+        {"route": "INDEPENDENT_CODE", "by": "Indus (Sarvam AI), own probe eq51_probe.py", "ref": "docs/outside/2026-12-03_indus-eq51/ (PR #18)"},
+        {"route": "CROSS_FAMILY_RERUN", "by": "Grok (model not stated)", "ref": "WO-GR3, 2026-12-05, comment on PR #17"}
+      ],
+      "error_types": [],
+      "dropouts": [],
+      "sampling": null,
+      "narrative_source": null,
+      "lojban_form": null,
+      "cobol_record": null,
+      "provenance": "outputs.summary and survivors[1] of the M1 run; checks recorded on PRs #17-#19"
+    },
+    {
+      "id": "C2",
+      "text": "eq 5.1 does not settle the three other 6D 5-cell chains N=18 (1,5,8), N=28 (1,8,13), N=28 (5,9,12): D holds, E fails on every plane, and each chain spans 6 with n 5, outside Coxeter's setting.",
+      "status": "OBSERVED",
+      "support": "UNDETERMINED",
+      "kind": "PATTERN",
+      "tier": "FLOAT",
+      "field": "R_float",
+      "tolerance": 1e-9,
+      "from_field": null,
+      "transfer_note": null,
+      "bindings": [
+        {
+          "run": "runs/spherical_anchor_seed0.json",
+          "sha256": "ffcf6551276272971ffaa929ed184637cdcc4ca60ce6e08397fb605bb3d6f1c2",
+          "path": ["outputs", "summary", "6D 5-cells N=18 (1, 5, 8)"],
+          "expect": "UNDECIDED"
+        },
+        {
+          "run": "runs/spherical_anchor_seed0.json",
+          "sha256": "ffcf6551276272971ffaa929ed184637cdcc4ca60ce6e08397fb605bb3d6f1c2",
+          "path": ["outputs", "summary", "6D 5-cells N=28 (1, 8, 13)"],
+          "expect": "UNDECIDED"
+        },
+        {
+          "run": "runs/spherical_anchor_seed0.json",
+          "sha256": "ffcf6551276272971ffaa929ed184637cdcc4ca60ce6e08397fb605bb3d6f1c2",
+          "path": ["outputs", "summary", "6D 5-cells N=28 (5, 9, 12)"],
+          "expect": "UNDECIDED"
+        }
+      ],
+      "independence": [
+        {"route": "SAME_BUILD", "by": "experiments/spherical_anchor.py (Claude Code build)", "ref": "PR #17"},
+        {"route": "CROSS_FAMILY_RERUN", "by": "Grok (model not stated)", "ref": "WO-GR3, 2026-12-05"}
+      ],
+      "error_types": [],
+      "dropouts": [
+        {"chain": "N=18 (1, 5, 8)", "N": 18, "what": "E fails on planes 1, 5, 8; largest |residual| 0.8604", "kept": true},
+        {"chain": "N=28 (1, 8, 13)", "N": 28, "what": "E fails on planes 1, 8, 13; largest |residual| 0.6229", "kept": true},
+        {"chain": "N=28 (5, 9, 12)", "N": 28, "what": "E fails on planes 5, 9, 12; largest |residual| 0.3551", "kept": true}
+      ],
+      "sampling": null,
+      "narrative_source": null,
+      "lojban_form": null,
+      "cobol_record": null,
+      "provenance": "outputs.summary and survivors[0,2,3] of the M1 run"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "Adopt '4-simplex' for the work order's '5-simplex' (Kimi WO-K3 reading of Coxeter's setting)",
+      "state": "UNRESOLVED",
+      "ref": "PR #20 (open)"
+    },
+    {
+      "id": "D2",
+      "text": "Lift C1 from tier FLOAT to tier EXACT using the exact N=24 chain in a + b sqrt2 + c sqrt3 + d sqrt6 (experiments/helix_isoclinic.py); field would be Q(sqrt2,sqrt3), with a transfer_note",
+      "state": "DETECTED",
+      "ref": "helix_isoclinic run; not yet bound"
+    }
+  ]
+}
