@@ -94,12 +94,17 @@ python3 -m unittest discover -s tests -p "test_claims_check.py"
 
 ## Seeded claims (2026-12-05)
 
-- **C1** eq 5.1 holds on every plane of the N=24 (1, 7, 12) chain, tol 1e-9.
+- **C1** spherical eq 5.1 holds in bounded cross-multiplied form on every plane of the
+  N=24 (1, 7, 12) chain, tol 1e-9 (on the 90-degree plane the tangents are undefined; only
+  the bounded form is asserted there). Corrected 2026-12-05: the first text named the flat
+  equation tan(n theta) = n tan(theta), which is Coxeter's eq 6.1, not 5.1.
   FLOAT, R_float, SUPPORTED; three routes (same build, Indus's own code, Grok
   rerun). Bound to `runs/spherical_anchor_seed0.json`.
 - **C2** the three other 6D 5-cell chains stay UNDETERMINED; their dropouts
   are logged with N.
-- **D1** "4-simplex" vs "5-simplex" wording (PR #20): UNRESOLVED.
+- **D1** "4-simplex" vs "5-simplex" wording (PR #20): RESOLVED 2026-12-05 by evidence from two
+  families (Coxeter p.388, read by Kimi and by Indus): "4-simplex" / "5-cell" in derived text;
+  received files stay verbatim.
 - **D2** lift C1 to EXACT in Q(sqrt2,sqrt3) via `helix_isoclinic.py`: DETECTED.
 
 ## In progress (additions, not built)
