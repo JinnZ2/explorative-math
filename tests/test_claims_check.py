@@ -207,13 +207,13 @@ class RouteFamilies(unittest.TestCase):
     def test_live_c1_counts_indus_only(self):
         v, f, inc = cc.check(RECORD)
         self.assertEqual(f, [])
-        self.assertTrue(any("route 2 (CROSS_FAMILY_RERUN, xAI (Grok)): return not held" in x
+        self.assertTrue(any("route 2 (CROSS_FAMILY_RERUN, XAI): return not held" in x
                             for x in inc))
 
     def test_route_without_family_is_not_counted(self):
         v, f, inc = run(lambda r: self.indus(r).pop("family"))
         self.assertTrue(any("no independent route counted" in x for x in f))
-        self.assertTrue(any("family UNDECLARED, not counted" in x for x in inc))
+        self.assertTrue(any("family UNDECLARED or not in vocabulary, not counted" in x for x in inc))
 
     def test_route_without_held_return_is_not_counted(self):
         for bad in (None, {"path": "nope.py", "sha256": "0" * 64},
@@ -223,22 +223,69 @@ class RouteFamilies(unittest.TestCase):
             self.assertTrue(any("no independent route counted" in x for x in f), bad)
 
     def test_writers_family_is_not_independent(self):
-        v, f, _ = run(lambda r: self.indus(r).update(family="Anthropic (Claude)"))
+        v, f, _ = run(lambda r: self.indus(r).update(family="ANTHROPIC"))
         self.assertTrue(any("same family as the writer" in x for x in f))
         self.assertTrue(any("no independent route counted" in x for x in f))
 
     def test_one_family_counts_once(self):
+        md = "docs/outside/2026-12-03_indus-eq51/as_received/2026-12-03_indus_WO-I0-LID_WO-I2.md"
+        import hashlib
         def m(r):
             twin = copy.deepcopy(self.indus(r))
             twin["route"] = "CROSS_FAMILY_RERUN"
+            twin["return"] = {"path": md, "sha256": hashlib.sha256((ROOT / md).read_bytes()).hexdigest()}
             r["claims"][0]["independence"].append(twin)
         v, f, inc = run(m)
-        self.assertEqual(f, [])
+        self.assertEqual((v, f), ([], []))
         self.assertTrue(any("family already counted by route 1, counted once" in x for x in inc))
 
     def test_missing_head_sha_is_listed(self):
         _, _, inc = cc.check(RECORD)
-        self.assertTrue(any("Sarvam AI (Indus)): head SHA not stated" in x for x in inc))
+        self.assertTrue(any("SARVAM): head SHA not stated" in x for x in inc))
+
+
+class RouteIdentityFromWOGR12(unittest.TestCase):
+    """GPT-6.2 WO-GR12 (2026-12-06) at a461a5a: a lower-case family alias counted twice; the
+    writer's family in lower case counted as independent; a held return handed to a route
+    it does not belong to counted. Closed set of families; work order named in the return;
+    one return per route."""
+
+    def indus(self, r):
+        return r["claims"][0]["independence"][1]
+
+    def test_family_alias_is_a_violation_and_not_counted(self):
+        for alias in ("sarvam ai (indus)", "Sarvam AI (Indus)", "sarvam"):
+            v, f, inc = run(lambda r: self.indus(r).update(family=alias))
+            self.assertTrue(any("not in vocabulary" in x for x in v), alias)
+            self.assertTrue(any("no independent route counted" in x for x in f), alias)
+
+    def test_writer_alias_is_a_violation(self):
+        v, f, _ = run(lambda r: self.indus(r).update(family="anthropic (claude)"))
+        self.assertTrue(any("not in vocabulary" in x for x in v))
+        self.assertTrue(any("no independent route counted" in x for x in f))
+
+    def test_return_of_another_order_is_not_counted(self):
+        def m(r):
+            routes = r["claims"][0]["independence"]
+            grok = routes[2]
+            grok["return"] = copy.deepcopy(routes[1]["return"])
+            r["claims"][0]["independence"] = [routes[0], grok]
+        v, f, inc = run(m)
+        self.assertTrue(any("work order 'WO-GR3' not found in the held return" in x for x in inc))
+        self.assertTrue(any("no independent route counted" in x for x in f))
+
+    def test_one_return_backs_one_route(self):
+        def m(r):
+            routes = r["claims"][0]["independence"]
+            routes[2]["return"] = copy.deepcopy(routes[1]["return"])
+            routes[2]["work_order"] = "WO-I2"
+        v, _, _ = run(m)
+        self.assertTrue(any("its return also backs" in x for x in v))
+
+    def test_counted_route_says_attribution_not_authenticated(self):
+        _, _, inc = cc.check(RECORD)
+        self.assertTrue(any("counted; return held and names WO-I2, attribution not "
+                            "authenticated" in x for x in inc))
 
 
 if __name__ == "__main__":

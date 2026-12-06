@@ -24,10 +24,12 @@ Reads claims/claims.json (or --file), and for every claim:
                  tier FLOAT needs field R_float and, if SUPPORTED, a tolerance
                  tier EXACT may not use field R_float
   independence a route from SECOND_BUILD / INDEPENDENT_CODE / CROSS_FAMILY_RERUN
-               COUNTS only if it names its `family`, the family is not the
-               writer's (the SAME_BUILD routes' family), and its `return`
-               {path, sha256} is a file in this repo with that hash. Each family
-               counts once. A route that fails any of these is listed, not counted
+               COUNTS only if it names its `family` from the closed FAMILY set, the
+               family is not the writer's (the SAME_BUILD routes' family), its
+               `return` {path, sha256} is a file in this repo with that hash, its
+               `work_order` appears in that file's text, and no other route uses
+               the same return. Each family counts once. Counted routes are listed:
+               the return's attribution is not authenticated (GPT WO-GR12). A route that fails any of these is listed, not counted
                (Indus, 2026-12-06: a Grok witness was nearly recorded for a run Grok
                did not produce). SUPPORTED with no counted route = FLAGGED; an
                UNDECLARED route counts as not independent and is listed
@@ -68,6 +70,12 @@ KIND = {"IDENTITY", "VALUE", "PATTERN", "NONE_FOUND", U}
 ROUTE = {"SAME_BUILD", "SECOND_BUILD", "INDEPENDENT_CODE", "CROSS_FAMILY_RERUN",
          "SAME_FAMILY_RERUN", U}
 INDEPENDENT = {"SECOND_BUILD", "INDEPENDENT_CODE", "CROSS_FAMILY_RERUN"}
+# model families, closed set (GPT WO-GR12: "anthropic (claude)" escaped the exact-string
+# writer check and "sarvam ai (indus)" counted beside "Sarvam AI (Indus)"). One canonical
+# word per developer; an alias is not resolved, it is a vocabulary violation. Add a family
+# here, in one place, when a new one joins.
+FAMILY = {"ANTHROPIC", "OPENAI", "SARVAM", "MOONSHOT", "XAI", "GOOGLE", "DEEPSEEK",
+          "ZHIPU", "MISTRAL", "META", U}
 ERROR_TYPES = {"E1_DROPPED_VARIABLE", "E2_STALE_CONDITIONS",
                "E3_DEFAULTED_SLOT", "E4_UNCHECKED_OBSERVER"}
 DECISION = {"DETECTED", "UNRESOLVED", "RESOLVED", "DEFERRED", "NOT_APPLICABLE"}
@@ -83,15 +91,21 @@ def _sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def _held(ret, root):
-    """A route's return: {path, sha256}, a file in this repo with that hash."""
+def _held_text(ret, root):
+    """A route's return: {path, sha256}, a file in this repo with that hash. Its text, or None."""
     if not isinstance(ret, dict) or not ret.get("path") or not ret.get("sha256"):
-        return False
+        return None
     rel = Path(str(ret["path"]).lstrip("./"))
     if rel.is_absolute() or ".." in rel.parts:
-        return False
+        return None
     f = Path(root) / rel
-    return f.is_file() and _sha256(f) == str(ret["sha256"]).strip().lower()
+    if not f.is_file() or _sha256(f) != str(ret["sha256"]).strip().lower():
+        return None
+    return f.read_bytes().decode("utf-8", "replace")
+
+
+def _held(ret, root):
+    return _held_text(ret, root) is not None
 
 
 def _resolve(obj, path):
@@ -119,6 +133,7 @@ def check(record, root=ROOT):
     if record.get("schema") != SCHEMA:
         v.append(f"schema {record.get('schema')!r} is not {SCHEMA!r}")
     seen = set()
+    returns_seen = {}
     for c in record.get("claims", []):
         cid = c.get("id", "?")
         if cid in seen:
@@ -193,21 +208,39 @@ def check(record, root=ROOT):
                   and r.get("family") not in (None, "", U)}
         counted = {}
         for i, r in enumerate(routes):
+            fam = r.get("family")
+            if fam not in (None, "") and fam not in FAMILY:
+                v.append(f"claim {cid}: route {i} family {fam!r} not in vocabulary "
+                         f"{sorted(FAMILY - {U})}")
             if r.get("route") not in INDEPENDENT:
                 continue
             tag = f"claim {cid}: route {i} ({r['route']}"
-            fam = r.get("family")
-            if fam in (None, "", U):
-                inc.append(f"{tag}): family UNDECLARED, not counted")
+            if fam in (None, "", U) or fam not in FAMILY:
+                inc.append(f"{tag}): family UNDECLARED or not in vocabulary, not counted")
                 continue
             tag += f", {fam}"
             if fam in writer:
                 flagged.append(f"{tag}): same family as the writer, not counted")
                 continue
-            if not _held(r.get("return"), root):
+            ret = r.get("return")
+            text = _held_text(ret, root)
+            if text is None:
                 inc.append(f"{tag}): return not held in this repo (path + sha256), "
                            f"asserted, not counted")
                 continue
+            # GPT WO-GR12: a held file can be handed to a route it does not belong to. The
+            # route names its work order and the order id must appear in the return's text;
+            # one held return backs one route in the whole record.
+            wo = r.get("work_order")
+            if not wo or wo == U or wo not in text:
+                inc.append(f"{tag}): work order {wo!r} not found in the held return, "
+                           f"not counted")
+                continue
+            key = str(ret["sha256"]).strip().lower()
+            if key in returns_seen and returns_seen[key] != (cid, i):
+                v.append(f"{tag}): its return also backs {returns_seen[key]}")
+                continue
+            returns_seen[key] = (cid, i)
             if r.get("head_sha") in (None, "", U):
                 inc.append(f"{tag}): head SHA not stated")
             if fam in counted:
@@ -215,6 +248,8 @@ def check(record, root=ROOT):
                            f"counted once")
                 continue
             counted[fam] = i
+            inc.append(f"{tag}): counted; return held and names {wo}, attribution not "
+                       f"authenticated (a reader must open it)")
         # an empty list is the same state as only non-independent routes (Grok WO-GR4)
         if sup == "SUPPORTED" and not counted:
             flagged.append(f"claim {cid}: SUPPORTED on {sorted(set(names))} only "
