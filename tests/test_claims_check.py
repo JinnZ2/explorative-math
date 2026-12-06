@@ -196,5 +196,50 @@ class HolesFoundInWOGR4(unittest.TestCase):
         self.assertFalse(any("status PROPOSED" in x for x in v))
 
 
+class RouteFamilies(unittest.TestCase):
+    """Indus's notes, 2026-12-06: family labels carry the independence argument and are the
+    cheapest thing to get wrong (a Grok witness was nearly recorded for a run Grok did not
+    produce). A route counts only with a family, not the writer's, and a held return."""
+
+    def indus(self, r):
+        return r["claims"][0]["independence"][1]
+
+    def test_live_c1_counts_indus_only(self):
+        v, f, inc = cc.check(RECORD)
+        self.assertEqual(f, [])
+        self.assertTrue(any("route 2 (CROSS_FAMILY_RERUN, xAI (Grok)): return not held" in x
+                            for x in inc))
+
+    def test_route_without_family_is_not_counted(self):
+        v, f, inc = run(lambda r: self.indus(r).pop("family"))
+        self.assertTrue(any("no independent route counted" in x for x in f))
+        self.assertTrue(any("family UNDECLARED, not counted" in x for x in inc))
+
+    def test_route_without_held_return_is_not_counted(self):
+        for bad in (None, {"path": "nope.py", "sha256": "0" * 64},
+                    {"path": self.indus(copy.deepcopy(RECORD))["return"]["path"], "sha256": "0" * 64},
+                    {"path": "../outside.py", "sha256": "0" * 64}):
+            v, f, inc = run(lambda r: self.indus(r).update({"return": bad}))
+            self.assertTrue(any("no independent route counted" in x for x in f), bad)
+
+    def test_writers_family_is_not_independent(self):
+        v, f, _ = run(lambda r: self.indus(r).update(family="Anthropic (Claude)"))
+        self.assertTrue(any("same family as the writer" in x for x in f))
+        self.assertTrue(any("no independent route counted" in x for x in f))
+
+    def test_one_family_counts_once(self):
+        def m(r):
+            twin = copy.deepcopy(self.indus(r))
+            twin["route"] = "CROSS_FAMILY_RERUN"
+            r["claims"][0]["independence"].append(twin)
+        v, f, inc = run(m)
+        self.assertEqual(f, [])
+        self.assertTrue(any("family already counted by route 1, counted once" in x for x in inc))
+
+    def test_missing_head_sha_is_listed(self):
+        _, _, inc = cc.check(RECORD)
+        self.assertTrue(any("Sarvam AI (Indus)): head SHA not stated" in x for x in inc))
+
+
 if __name__ == "__main__":
     unittest.main()

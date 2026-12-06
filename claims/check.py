@@ -23,9 +23,14 @@ Reads claims/claims.json (or --file), and for every claim:
                    (a finite set searched in full, in exact arithmetic)
                  tier FLOAT needs field R_float and, if SUPPORTED, a tolerance
                  tier EXACT may not use field R_float
-  independence SUPPORTED with no route from SECOND_BUILD / INDEPENDENT_CODE /
-               CROSS_FAMILY_RERUN = FLAGGED; an UNDECLARED route counts as not
-               independent and is listed as incompleteness
+  independence a route from SECOND_BUILD / INDEPENDENT_CODE / CROSS_FAMILY_RERUN
+               COUNTS only if it names its `family`, the family is not the
+               writer's (the SAME_BUILD routes' family), and its `return`
+               {path, sha256} is a file in this repo with that hash. Each family
+               counts once. A route that fails any of these is listed, not counted
+               (Indus, 2026-12-06: a Grok witness was nearly recorded for a run Grok
+               did not produce). SUPPORTED with no counted route = FLAGGED; an
+               UNDECLARED route counts as not independent and is listed
   status       PROPOSED (not yet run) may only carry support UNTESTED or UNDECLARED
   field move   from_field differs from field and no transfer_note = violation
   dropouts     each entry names N (or chain) and is kept (kept: true)
@@ -76,6 +81,17 @@ VOID_SLOTS = ("narrative_source", "lojban_form", "cobol_record")
 
 def _sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def _held(ret, root):
+    """A route's return: {path, sha256}, a file in this repo with that hash."""
+    if not isinstance(ret, dict) or not ret.get("path") or not ret.get("sha256"):
+        return False
+    rel = Path(str(ret["path"]).lstrip("./"))
+    if rel.is_absolute() or ".." in rel.parts:
+        return False
+    f = Path(root) / rel
+    return f.is_file() and _sha256(f) == str(ret["sha256"]).strip().lower()
 
 
 def _resolve(obj, path):
@@ -172,10 +188,38 @@ def check(record, root=ROOT):
         for n in names:
             if n == U:
                 inc.append(f"claim {cid}: an independence route is UNDECLARED")
+        # family, held return, writer's family, each family once (Indus notes, 2026-12-06)
+        writer = {r.get("family") for r in routes if r.get("route") == "SAME_BUILD"
+                  and r.get("family") not in (None, "", U)}
+        counted = {}
+        for i, r in enumerate(routes):
+            if r.get("route") not in INDEPENDENT:
+                continue
+            tag = f"claim {cid}: route {i} ({r['route']}"
+            fam = r.get("family")
+            if fam in (None, "", U):
+                inc.append(f"{tag}): family UNDECLARED, not counted")
+                continue
+            tag += f", {fam}"
+            if fam in writer:
+                flagged.append(f"{tag}): same family as the writer, not counted")
+                continue
+            if not _held(r.get("return"), root):
+                inc.append(f"{tag}): return not held in this repo (path + sha256), "
+                           f"asserted, not counted")
+                continue
+            if r.get("head_sha") in (None, "", U):
+                inc.append(f"{tag}): head SHA not stated")
+            if fam in counted:
+                inc.append(f"{tag}): family already counted by route {counted[fam]}, "
+                           f"counted once")
+                continue
+            counted[fam] = i
         # an empty list is the same state as only non-independent routes (Grok WO-GR4)
-        if sup == "SUPPORTED" and not any(n in INDEPENDENT for n in names):
+        if sup == "SUPPORTED" and not counted:
             flagged.append(f"claim {cid}: SUPPORTED on {sorted(set(names))} only "
-                           f"(no independent route)")
+                           f"(no independent route counted: family named, not the "
+                           f"writer's, return held)")
 
         for e in c.get("error_types", []):
             if e not in ERROR_TYPES:

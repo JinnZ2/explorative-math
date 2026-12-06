@@ -34,8 +34,10 @@ lab evidence hash-bound         every claim binds to a run file by sha256       
                                   run file is a violation, not a silent update
 Card 03 independence            SAME_BUILD · SECOND_BUILD · INDEPENDENT_CODE ·  independence
                                   CROSS_FAMILY_RERUN · SAME_FAMILY_RERUN;
-                                  SUPPORTED with no independent route = FLAGGED;
-                                  an UNDECLARED route counts as not independent
+                                  a route counts only with a family (not the
+                                  writer's) and a return held here by sha256;
+                                  each family once; SUPPORTED with no counted
+                                  route = FLAGGED; UNDECLARED = not independent
 error types E1-E4               same four, reused                              error_types
 decisions D1...                 same states; RESOLVED needs answer AND by      decisions
 incompleteness printed first    same; UNDECLARED kept as a value, never filled report order
@@ -86,10 +88,13 @@ and `exact/zphi.py` are where those fields are computed here.
 
 ## Open gaps in this checker (recorded, not built)
 
-- Independence routes carry no family field, so the rule "at least one independent route"
-  cannot see one family counted twice or a route whose family is only asserted (Indus,
-  2026-12-05: its WO-I13 check had been filed as a CROSS_FAMILY_RERUN beside its own
-  INDEPENDENT_CODE probe; moved to `reviews`).
+- ~~Independence routes carry no family field~~ built 2026-12-06 after Indus's notes: each
+  route names `family`, `head_sha` and `return` {path, sha256}. Live result: C1 counts the
+  Indus probe only. The Grok WO-GR3 route stays listed, not counted: that return was pasted
+  in chat and exists here only as Claude's summary in a PR comment, which is the near-miss
+  Indus named (WO-GR4 was also nearly credited to Grok). Not checked: that a `family`
+  string is true; it is a label the owner's routing supplies, and the held return is what
+  a reader can open.
 - The route vocabulary has no slot for an independent source-and-code check that does not
   rerun anything. Such checks go in `reviews` (not counted as independence) until a word
   that already exists is found for it; none is coined here.
