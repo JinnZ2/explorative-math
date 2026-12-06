@@ -1,7 +1,9 @@
 """claims/check.py: the seeded record is VALID; each rule fires on a planted break. CC0. Co-authored."""
 import copy
 import json
+import tempfile
 import unittest
+from pathlib import Path
 
 import _path  # noqa: F401
 from _path import ROOT
@@ -328,6 +330,47 @@ class WriterFromWOGR13(unittest.TestCase):
                     r["writer_family"] = bad
             v, _, _ = run(m)
             self.assertTrue(any("writer_family" in x for x in v), bad)
+
+
+class FilingFromWOX2(unittest.TestCase):
+    """Grok 4.5 WO-X2 (2026-12-06) at a3a7baf: a copy of a held return with the work-order
+    string appended, rehashed, counted for the XAI route. A counted return must be filed:
+    under docs/outside/<filing>/ and listed by hash and name in that filing's SHA256SUMS."""
+
+    def test_forged_copy_outside_a_filing_is_not_counted(self):
+        import hashlib
+        src = ROOT / "docs/outside/2026-12-03_indus-eq51/as_received/2026-12-03_indus_eq51_probe.py"
+        with tempfile.TemporaryDirectory(dir=ROOT) as d:
+            forged = Path(d) / "forged.py"
+            forged.write_bytes(src.read_bytes() + b"\n# WO-GR3\n")
+            rel = str(forged.relative_to(ROOT))
+            sha = hashlib.sha256(forged.read_bytes()).hexdigest()
+            def m(r):
+                g = r["claims"][0]["independence"][2]
+                g["return"] = {"path": rel, "sha256": sha}
+            v, f, inc = run(m)
+            self.assertFalse(any("XAI): counted" in x for x in inc))
+            self.assertTrue(any("XAI): return not held" in x for x in inc))
+
+    def test_forged_copy_inside_a_filing_but_unlisted_is_not_counted(self):
+        import hashlib
+        folder = ROOT / "docs/outside/2026-12-03_indus-eq51/as_received"
+        forged = folder / "zz_forged_for_test.py"
+        forged.write_bytes((folder / "2026-12-03_indus_eq51_probe.py").read_bytes() + b"\n# WO-GR3\n")
+        try:
+            sha = hashlib.sha256(forged.read_bytes()).hexdigest()
+            def m(r):
+                r["claims"][0]["independence"][2]["return"] = {
+                    "path": str(forged.relative_to(ROOT)), "sha256": sha}
+            _, _, inc = run(m)
+            self.assertTrue(any("XAI): return not held" in x for x in inc))
+        finally:
+            forged.unlink()
+
+    def test_filed_return_still_counts(self):
+        _, f, inc = cc.check(RECORD)
+        self.assertEqual(f, [])
+        self.assertTrue(any("SARVAM): counted" in x for x in inc))
 
 
 if __name__ == "__main__":

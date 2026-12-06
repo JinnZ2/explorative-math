@@ -112,6 +112,12 @@ and `exact/zphi.py` are where those fields are computed here.
   built per claim from SAME_BUILD fields, so blanking that field let an ANTHROPIC witness
   count. Now the record declares `writer_family` (closed set, required), joined with every
   SAME_BUILD family in the record.
+- Grok 4.5 WO-X2 (2026-12-06) at a3a7baf: steps 1-4 MATCH; new: a copy of a held return
+  with the work-order string appended, rehashed, counted for the XAI route. Now a counted
+  return must be filed: under docs/outside/<filing>/ and listed by hash and name in that
+  filing's SHA256SUMS. A forger must then also edit a filing manifest, a visible change in
+  history; code does not read history, so the counted line still says attribution is not
+  authenticated.
 - The route vocabulary has no slot for an independent source-and-code check that does not
   rerun anything. Such checks go in `reviews` (not counted as independence) until a word
   that already exists is found for it; none is coined here.

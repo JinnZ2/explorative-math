@@ -27,7 +27,8 @@ Reads claims/claims.json (or --file), and for every claim:
                COUNTS only if it names its `family` from the closed FAMILY set, the
                family is not the writer's (the record's `writer_family` plus every
                SAME_BUILD family in the record, GPT WO-GR13), its
-               `return` {path, sha256} is a file in this repo with that hash, its
+               `return` {path, sha256} is a file FILED under docs/outside/<filing>/
+               whose SHA256SUMS lists that hash and name (Grok WO-X2), its
                `work_order` appears in that file's text, and no other route uses
                the same return. Each family counts once. Counted routes are listed:
                the return's attribution is not authenticated (GPT WO-GR12). A route that fails any of these is listed, not counted
@@ -101,6 +102,22 @@ def _held_text(ret, root):
         return None
     f = Path(root) / rel
     if not f.is_file() or _sha256(f) != str(ret["sha256"]).strip().lower():
+        return None
+    # Grok WO-X2: a copy of a held return with the work-order string appended, rehashed and
+    # placed anywhere in the repo, counted. A return now counts only if it was FILED: it sits
+    # under docs/outside/<filing>/ and that filing's SHA256SUMS lists its hash and name. A
+    # forgery then has to edit a filing manifest too (a visible change in history); code
+    # cannot see past that, and every counted route still says attribution is unauthenticated.
+    parts = rel.parts
+    if len(parts) < 3 or parts[0] != "docs" or parts[1] != "outside":
+        return None
+    manifest = Path(root) / parts[0] / parts[1] / parts[2] / "SHA256SUMS"
+    if not manifest.is_file():
+        return None
+    listed = {tuple(line.split(None, 1)) for line in
+              manifest.read_text(encoding="utf-8").splitlines() if line.strip()}
+    if (str(ret["sha256"]).strip().lower(), f.name) not in {(h, n.strip().lstrip("*"))
+                                                             for h, n in listed}:
         return None
     return f.read_bytes().decode("utf-8", "replace")
 
