@@ -1,5 +1,6 @@
 {
   "schema": "explorative-math/claims/1",
+  "writer_family": "ANTHROPIC",
   "note": "Claims bound to run files. Co-authored, CC0. Seeded 2026-12-05 from the merged M1 run (PR #17) and its checks. Every slot not stated in a record is UNDECLARED or null, never filled to look complete.",
   "claims": [
     {

@@ -108,6 +108,10 @@ and `exact/zphi.py` are where those fields are computed here.
   never registered its return, so another route reused it and counted. Now every route's
   return is registered before any route is judged; a return backing two routes is a
   violation and neither counts.
+- GPT WO-GR13 (2026-12-06) at 2b85184: all earlier cases MATCH; new: the writer set was
+  built per claim from SAME_BUILD fields, so blanking that field let an ANTHROPIC witness
+  count. Now the record declares `writer_family` (closed set, required), joined with every
+  SAME_BUILD family in the record.
 - The route vocabulary has no slot for an independent source-and-code check that does not
   rerun anything. Such checks go in `reviews` (not counted as independence) until a word
   that already exists is found for it; none is coined here.

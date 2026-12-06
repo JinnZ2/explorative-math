@@ -25,7 +25,8 @@ Reads claims/claims.json (or --file), and for every claim:
                  tier EXACT may not use field R_float
   independence a route from SECOND_BUILD / INDEPENDENT_CODE / CROSS_FAMILY_RERUN
                COUNTS only if it names its `family` from the closed FAMILY set, the
-               family is not the writer's (the SAME_BUILD routes' family), its
+               family is not the writer's (the record's `writer_family` plus every
+               SAME_BUILD family in the record, GPT WO-GR13), its
                `return` {path, sha256} is a file in this repo with that hash, its
                `work_order` appears in that file's text, and no other route uses
                the same return. Each family counts once. Counted routes are listed:
@@ -146,6 +147,19 @@ def check(record, root=ROOT):
         if len(users) > 1:
             v.append(f"one return (sha256 {key[:12]}...) backs {len(users)} routes: {users}")
     shared = {k for k, u in return_users.items() if len(u) > 1}
+    wf = record.get("writer_family")
+    if wf in (None, "", U) or wf not in FAMILY:
+        v.append(f"writer_family {wf!r} missing or not in vocabulary: the record must name the "
+                 f"family that wrote it")
+    record_writers = {wf} if wf in FAMILY and wf != U else set()
+    for c in record.get("claims", []):
+        for r in c.get("independence", []) or []:
+            if isinstance(r, dict) and r.get("route") == "SAME_BUILD":
+                if r.get("family") in FAMILY and r.get("family") != U:
+                    record_writers.add(r["family"])
+                else:
+                    inc.append(f"claim {c.get('id', '?')}: a SAME_BUILD route has no family; "
+                               f"the record's writer_family still applies")
     for c in record.get("claims", []):
         cid = c.get("id", "?")
         if cid in seen:
@@ -216,8 +230,10 @@ def check(record, root=ROOT):
             if n == U:
                 inc.append(f"claim {cid}: an independence route is UNDECLARED")
         # family, held return, writer's family, each family once (Indus notes, 2026-12-06)
-        writer = {r.get("family") for r in routes if r.get("route") == "SAME_BUILD"
-                  and r.get("family") not in (None, "", U)}
+        # GPT WO-GR13: a per-claim writer set built from SAME_BUILD fields emptied when that
+        # field went UNDECLARED, and an ANTHROPIC witness then counted. The writer's family is
+        # declared once for the record and joined with every SAME_BUILD family in it.
+        writer = set(record_writers)
         counted = {}
         for i, r in enumerate(routes):
             fam = r.get("family")

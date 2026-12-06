@@ -305,5 +305,30 @@ class ReturnReuseFromWOK10(unittest.TestCase):
         self.assertFalse(any("XAI): counted" in x for x in inc))
 
 
+class WriterFromWOGR13(unittest.TestCase):
+    """GPT-6.2 WO-GR13 (2026-12-06) at 2b85184: with C1's SAME_BUILD family set to UNDECLARED,
+    a witness declared ANTHROPIC counted. The writer family is now declared for the record."""
+
+    def test_writer_witness_never_counts_when_same_build_family_is_blank(self):
+        def m(r):
+            routes = r["claims"][0]["independence"]
+            routes[0]["family"] = "UNDECLARED"
+            routes[1]["family"] = "ANTHROPIC"
+        v, f, inc = run(m)
+        self.assertTrue(any("same family as the writer" in x for x in f))
+        self.assertTrue(any("no independent route counted" in x for x in f))
+        self.assertTrue(any("SAME_BUILD route has no family" in x for x in inc))
+
+    def test_record_must_name_its_writer(self):
+        for bad in (None, "UNDECLARED", "anthropic"):
+            def m(r, bad=bad):
+                if bad is None:
+                    r.pop("writer_family")
+                else:
+                    r["writer_family"] = bad
+            v, _, _ = run(m)
+            self.assertTrue(any("writer_family" in x for x in v), bad)
+
+
 if __name__ == "__main__":
     unittest.main()
