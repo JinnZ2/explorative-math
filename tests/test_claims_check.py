@@ -1,7 +1,9 @@
 """claims/check.py: the seeded record is VALID; each rule fires on a planted break. CC0. Co-authored."""
 import copy
 import json
+import tempfile
 import unittest
+from pathlib import Path
 
 import _path  # noqa: F401
 from _path import ROOT
@@ -194,6 +196,181 @@ class HolesFoundInWOGR4(unittest.TestCase):
         v, _, _ = run(lambda r: r["claims"][0].update(status="PROPOSED",
                                                       support="UNTESTED"))
         self.assertFalse(any("status PROPOSED" in x for x in v))
+
+
+class RouteFamilies(unittest.TestCase):
+    """Indus's notes, 2026-12-06: family labels carry the independence argument and are the
+    cheapest thing to get wrong (a Grok witness was nearly recorded for a run Grok did not
+    produce). A route counts only with a family, not the writer's, and a held return."""
+
+    def indus(self, r):
+        return r["claims"][0]["independence"][1]
+
+    def test_live_c1_counts_indus_only(self):
+        v, f, inc = cc.check(RECORD)
+        self.assertEqual(f, [])
+        self.assertTrue(any("route 2 (CROSS_FAMILY_RERUN, XAI): return not held" in x
+                            for x in inc))
+
+    def test_route_without_family_is_not_counted(self):
+        v, f, inc = run(lambda r: self.indus(r).pop("family"))
+        self.assertTrue(any("no independent route counted" in x for x in f))
+        self.assertTrue(any("family UNDECLARED or not in vocabulary, not counted" in x for x in inc))
+
+    def test_route_without_held_return_is_not_counted(self):
+        for bad in (None, {"path": "nope.py", "sha256": "0" * 64},
+                    {"path": self.indus(copy.deepcopy(RECORD))["return"]["path"], "sha256": "0" * 64},
+                    {"path": "../outside.py", "sha256": "0" * 64}):
+            v, f, inc = run(lambda r: self.indus(r).update({"return": bad}))
+            self.assertTrue(any("no independent route counted" in x for x in f), bad)
+
+    def test_writers_family_is_not_independent(self):
+        v, f, _ = run(lambda r: self.indus(r).update(family="ANTHROPIC"))
+        self.assertTrue(any("same family as the writer" in x for x in f))
+        self.assertTrue(any("no independent route counted" in x for x in f))
+
+    def test_one_family_counts_once(self):
+        md = "docs/outside/2026-12-03_indus-eq51/as_received/2026-12-03_indus_WO-I0-LID_WO-I2.md"
+        import hashlib
+        def m(r):
+            twin = copy.deepcopy(self.indus(r))
+            twin["route"] = "CROSS_FAMILY_RERUN"
+            twin["return"] = {"path": md, "sha256": hashlib.sha256((ROOT / md).read_bytes()).hexdigest()}
+            r["claims"][0]["independence"].append(twin)
+        v, f, inc = run(m)
+        self.assertEqual((v, f), ([], []))
+        self.assertTrue(any("family already counted by route 1, counted once" in x for x in inc))
+
+    def test_missing_head_sha_is_listed(self):
+        _, _, inc = cc.check(RECORD)
+        self.assertTrue(any("SARVAM): head SHA not stated" in x for x in inc))
+
+
+class RouteIdentityFromWOGR12(unittest.TestCase):
+    """GPT-6.2 WO-GR12 (2026-12-06) at a461a5a: a lower-case family alias counted twice; the
+    writer's family in lower case counted as independent; a held return handed to a route
+    it does not belong to counted. Closed set of families; work order named in the return;
+    one return per route."""
+
+    def indus(self, r):
+        return r["claims"][0]["independence"][1]
+
+    def test_family_alias_is_a_violation_and_not_counted(self):
+        for alias in ("sarvam ai (indus)", "Sarvam AI (Indus)", "sarvam"):
+            v, f, inc = run(lambda r: self.indus(r).update(family=alias))
+            self.assertTrue(any("not in vocabulary" in x for x in v), alias)
+            self.assertTrue(any("no independent route counted" in x for x in f), alias)
+
+    def test_writer_alias_is_a_violation(self):
+        v, f, _ = run(lambda r: self.indus(r).update(family="anthropic (claude)"))
+        self.assertTrue(any("not in vocabulary" in x for x in v))
+        self.assertTrue(any("no independent route counted" in x for x in f))
+
+    def test_return_of_another_order_is_not_counted(self):
+        def m(r):
+            routes = r["claims"][0]["independence"]
+            grok = routes[2]
+            grok["return"] = copy.deepcopy(routes[1]["return"])
+            r["claims"][0]["independence"] = [routes[0], grok]
+        v, f, inc = run(m)
+        self.assertTrue(any("work order 'WO-GR3' not found in the held return" in x for x in inc))
+        self.assertTrue(any("no independent route counted" in x for x in f))
+
+    def test_one_return_backs_one_route(self):
+        def m(r):
+            routes = r["claims"][0]["independence"]
+            routes[2]["return"] = copy.deepcopy(routes[1]["return"])
+            routes[2]["work_order"] = "WO-I2"
+        v, _, _ = run(m)
+        self.assertTrue(any("backs 2 routes" in x for x in v))
+
+    def test_counted_route_says_attribution_not_authenticated(self):
+        _, _, inc = cc.check(RECORD)
+        self.assertTrue(any("counted; return held and names WO-I2, attribution not "
+                            "authenticated" in x for x in inc))
+
+
+class ReturnReuseFromWOK10(unittest.TestCase):
+    """Kimi K3.1 WO-K10 (2026-12-06) at b034063: route 1 made to fail its work-order check
+    never registered its return, so route 2 reused it and was counted. Returns are now
+    registered for every route before any route is judged."""
+
+    def test_rejected_route_still_owns_its_return(self):
+        def m(r):
+            routes = r["claims"][0]["independence"]
+            routes[1]["work_order"] = "WO-DELIBERATELY-NOT-IN-RETURN"
+            routes[2]["return"] = copy.deepcopy(routes[1]["return"])
+            routes[2]["work_order"] = "WO-I2"
+        v, f, inc = run(m)
+        self.assertTrue(any("backs 2 routes" in x for x in v))
+        self.assertTrue(any("no independent route counted" in x for x in f))
+        self.assertFalse(any("XAI): counted" in x for x in inc))
+
+
+class WriterFromWOGR13(unittest.TestCase):
+    """GPT-6.2 WO-GR13 (2026-12-06) at 2b85184: with C1's SAME_BUILD family set to UNDECLARED,
+    a witness declared ANTHROPIC counted. The writer family is now declared for the record."""
+
+    def test_writer_witness_never_counts_when_same_build_family_is_blank(self):
+        def m(r):
+            routes = r["claims"][0]["independence"]
+            routes[0]["family"] = "UNDECLARED"
+            routes[1]["family"] = "ANTHROPIC"
+        v, f, inc = run(m)
+        self.assertTrue(any("same family as the writer" in x for x in f))
+        self.assertTrue(any("no independent route counted" in x for x in f))
+        self.assertTrue(any("SAME_BUILD route has no family" in x for x in inc))
+
+    def test_record_must_name_its_writer(self):
+        for bad in (None, "UNDECLARED", "anthropic"):
+            def m(r, bad=bad):
+                if bad is None:
+                    r.pop("writer_family")
+                else:
+                    r["writer_family"] = bad
+            v, _, _ = run(m)
+            self.assertTrue(any("writer_family" in x for x in v), bad)
+
+
+class FilingFromWOX2(unittest.TestCase):
+    """Grok 4.5 WO-X2 (2026-12-06) at a3a7baf: a copy of a held return with the work-order
+    string appended, rehashed, counted for the XAI route. A counted return must be filed:
+    under docs/outside/<filing>/ and listed by hash and name in that filing's SHA256SUMS."""
+
+    def test_forged_copy_outside_a_filing_is_not_counted(self):
+        import hashlib
+        src = ROOT / "docs/outside/2026-12-03_indus-eq51/as_received/2026-12-03_indus_eq51_probe.py"
+        with tempfile.TemporaryDirectory(dir=ROOT) as d:
+            forged = Path(d) / "forged.py"
+            forged.write_bytes(src.read_bytes() + b"\n# WO-GR3\n")
+            rel = str(forged.relative_to(ROOT))
+            sha = hashlib.sha256(forged.read_bytes()).hexdigest()
+            def m(r):
+                g = r["claims"][0]["independence"][2]
+                g["return"] = {"path": rel, "sha256": sha}
+            v, f, inc = run(m)
+            self.assertFalse(any("XAI): counted" in x for x in inc))
+            self.assertTrue(any("XAI): return not held" in x for x in inc))
+
+    def test_forged_copy_inside_a_filing_but_unlisted_is_not_counted(self):
+        import hashlib
+        folder = ROOT / "docs/outside/2026-12-03_indus-eq51/as_received"
+        forged = folder / "zz_forged_for_test.py"
+        forged.write_bytes((folder / "2026-12-03_indus_eq51_probe.py").read_bytes() + b"\n# WO-GR3\n")
+        try:
+            sha = hashlib.sha256(forged.read_bytes()).hexdigest()
+            def m(r):
+                r["claims"][0]["independence"][2]["return"] = {
+                    "path": str(forged.relative_to(ROOT)), "sha256": sha}
+            _, _, inc = run(m)
+            self.assertTrue(any("XAI): return not held" in x for x in inc))
+        finally:
+            forged.unlink()
+
+    def test_filed_return_still_counts(self):
+        _, f, inc = cc.check(RECORD)
+        self.assertEqual(f, [])
+        self.assertTrue(any("SARVAM): counted" in x for x in inc))
 
 
 if __name__ == "__main__":

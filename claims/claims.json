@@ -1,5 +1,6 @@
 {
   "schema": "explorative-math/claims/1",
+  "writer_family": "ANTHROPIC",
   "note": "Claims bound to run files. Co-authored, CC0. Seeded 2026-12-05 from the merged M1 run (PR #17) and its checks. Every slot not stated in a record is UNDECLARED or null, never filled to look complete.",
   "claims": [
     {
@@ -41,9 +42,9 @@
         }
       ],
       "independence": [
-        {"route": "SAME_BUILD", "by": "experiments/spherical_anchor.py (Claude Code build)", "ref": "PR #17, commit 49c8d32"},
-        {"route": "INDEPENDENT_CODE", "by": "Indus (Sarvam AI), own probe eq51_probe.py", "ref": "docs/outside/2026-12-03_indus-eq51/ (PR #18)"},
-        {"route": "CROSS_FAMILY_RERUN", "by": "Grok (xAI family per the owner's routing; model version not stated in the return)", "ref": "WO-GR3, 2026-12-05, comment on PR #17"}
+        {"route": "SAME_BUILD", "by": "experiments/spherical_anchor.py (Claude Code build)", "ref": "PR #17, commit 49c8d32", "family": "ANTHROPIC", "head_sha": "49c8d32"},
+        {"route": "INDEPENDENT_CODE", "by": "Indus (Sarvam AI), own probe eq51_probe.py", "ref": "docs/outside/2026-12-03_indus-eq51/ (PR #18)", "family": "SARVAM", "work_order": "WO-I2", "head_sha": "UNDECLARED", "return": {"path": "docs/outside/2026-12-03_indus-eq51/as_received/2026-12-03_indus_eq51_probe.py", "sha256": "549fa9037d02e0ccedb1a74367fe9c3e10fcc7b93846c32f1907bef5404831bc"}},
+        {"route": "CROSS_FAMILY_RERUN", "by": "Grok (xAI family per the owner's routing; model version not stated in the return)", "ref": "WO-GR3, 2026-12-05, comment on PR #17", "family": "XAI", "work_order": "WO-GR3", "head_sha": "UNDECLARED", "return": null}
       ],
       "reviews": [
         {"kind": "source and code check (not a rerun; the vocabulary has no route for it)", "by": "Indus (Sarvam AI), WO-I13", "ref": "2026-12-05 at f343e94 and 5974645: suite 599 OK; helix_setting.residual equals eq 5.1 bounded form; Coxeter pp. 388/390/391 read in extracted full text pp. 385-392; span wording supplied. Moved out of independence 2026-12-05 at Indus's request: it was mislabelled CROSS_FAMILY_RERUN and counted Indus twice."},
@@ -89,8 +90,8 @@
         }
       ],
       "independence": [
-        {"route": "SAME_BUILD", "by": "experiments/spherical_anchor.py (Claude Code build)", "ref": "PR #17"},
-        {"route": "CROSS_FAMILY_RERUN", "by": "Grok (xAI family per the owner's routing; model version not stated in the return)", "ref": "WO-GR3, 2026-12-05"}
+        {"route": "SAME_BUILD", "by": "experiments/spherical_anchor.py (Claude Code build)", "ref": "PR #17", "family": "ANTHROPIC"},
+        {"route": "CROSS_FAMILY_RERUN", "by": "Grok (xAI family per the owner's routing; model version not stated in the return)", "ref": "WO-GR3, 2026-12-05", "family": "XAI", "work_order": "WO-GR3", "head_sha": "UNDECLARED", "return": null}
       ],
       "error_types": [],
       "dropouts": [

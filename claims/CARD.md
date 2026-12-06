@@ -34,8 +34,11 @@ lab evidence hash-bound         every claim binds to a run file by sha256       
                                   run file is a violation, not a silent update
 Card 03 independence            SAME_BUILD · SECOND_BUILD · INDEPENDENT_CODE ·  independence
                                   CROSS_FAMILY_RERUN · SAME_FAMILY_RERUN;
-                                  SUPPORTED with no independent route = FLAGGED;
-                                  an UNDECLARED route counts as not independent
+                                  a route counts only with a family from a
+                                  closed set (not the writer's), a return held
+                                  here by sha256 that names the route's work
+                                  order, one route per return; each family once; SUPPORTED with no counted
+                                  route = FLAGGED; UNDECLARED = not independent
 error types E1-E4               same four, reused                              error_types
 decisions D1...                 same states; RESOLVED needs answer AND by      decisions
 incompleteness printed first    same; UNDECLARED kept as a value, never filled report order
@@ -86,10 +89,35 @@ and `exact/zphi.py` are where those fields are computed here.
 
 ## Open gaps in this checker (recorded, not built)
 
-- Independence routes carry no family field, so the rule "at least one independent route"
-  cannot see one family counted twice or a route whose family is only asserted (Indus,
-  2026-12-05: its WO-I13 check had been filed as a CROSS_FAMILY_RERUN beside its own
-  INDEPENDENT_CODE probe; moved to `reviews`).
+- ~~Independence routes carry no family field~~ built 2026-12-06 after Indus's notes: each
+  route names `family`, `head_sha` and `return` {path, sha256}. Live result: C1 counts the
+  Indus probe only. The Grok WO-GR3 route stays listed, not counted: that return was pasted
+  in chat and exists here only as Claude's summary in a PR comment, which is the near-miss
+  Indus named (WO-GR4 was also nearly credited to Grok). Not checked: that a `family`
+  string is true; it is a label the owner's routing supplies, and the held return is what
+  a reader can open.
+- GPT WO-GR12 (2026-12-06) at a461a5a: three routes counted that should not have: a
+  lower-case alias of a family (counted twice), the writer's family in lower case
+  (counted as independent), and a held return handed to a route it did not belong to.
+  Now: families from a closed set (alias = vocabulary violation); the route's
+  `work_order` must appear in the return's text; one return backs one route. Still
+  open, same class as formula-audit's held copies: a return's attribution cannot be
+  authenticated by code (the Indus probe names WO-I2 in its own docstring; the runner's
+  name appears only in Claude's staging header). Every counted route says so.
+- Kimi WO-K10 (2026-12-06) at b034063: all GR12 cases MATCH; new: a route rejected early
+  never registered its return, so another route reused it and counted. Now every route's
+  return is registered before any route is judged; a return backing two routes is a
+  violation and neither counts.
+- GPT WO-GR13 (2026-12-06) at 2b85184: all earlier cases MATCH; new: the writer set was
+  built per claim from SAME_BUILD fields, so blanking that field let an ANTHROPIC witness
+  count. Now the record declares `writer_family` (closed set, required), joined with every
+  SAME_BUILD family in the record.
+- Grok 4.5 WO-X2 (2026-12-06) at a3a7baf: steps 1-4 MATCH; new: a copy of a held return
+  with the work-order string appended, rehashed, counted for the XAI route. Now a counted
+  return must be filed: under docs/outside/<filing>/ and listed by hash and name in that
+  filing's SHA256SUMS. A forger must then also edit a filing manifest, a visible change in
+  history; code does not read history, so the counted line still says attribution is not
+  authenticated.
 - The route vocabulary has no slot for an independent source-and-code check that does not
   rerun anything. Such checks go in `reviews` (not counted as independence) until a word
   that already exists is found for it; none is coined here.
