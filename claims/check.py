@@ -133,7 +133,19 @@ def check(record, root=ROOT):
     if record.get("schema") != SCHEMA:
         v.append(f"schema {record.get('schema')!r} is not {SCHEMA!r}")
     seen = set()
-    returns_seen = {}
+    # every route's return, registered before any route is judged (Kimi WO-K10: a route
+    # rejected early never registered its return, so a second route could reuse it)
+    return_users = {}
+    for c in record.get("claims", []):
+        for i, r in enumerate(c.get("independence", []) or []):
+            ret = r.get("return") if isinstance(r, dict) else None
+            if isinstance(ret, dict) and ret.get("sha256"):
+                return_users.setdefault(str(ret["sha256"]).strip().lower(), []).append(
+                    (c.get("id", "?"), i))
+    for key, users in return_users.items():
+        if len(users) > 1:
+            v.append(f"one return (sha256 {key[:12]}...) backs {len(users)} routes: {users}")
+    shared = {k for k, u in return_users.items() if len(u) > 1}
     for c in record.get("claims", []):
         cid = c.get("id", "?")
         if cid in seen:
@@ -223,6 +235,9 @@ def check(record, root=ROOT):
                 flagged.append(f"{tag}): same family as the writer, not counted")
                 continue
             ret = r.get("return")
+            if isinstance(ret, dict) and str(ret.get("sha256", "")).strip().lower() in shared:
+                inc.append(f"{tag}): its return backs another route too, not counted")
+                continue
             text = _held_text(ret, root)
             if text is None:
                 inc.append(f"{tag}): return not held in this repo (path + sha256), "
@@ -236,11 +251,6 @@ def check(record, root=ROOT):
                 inc.append(f"{tag}): work order {wo!r} not found in the held return, "
                            f"not counted")
                 continue
-            key = str(ret["sha256"]).strip().lower()
-            if key in returns_seen and returns_seen[key] != (cid, i):
-                v.append(f"{tag}): its return also backs {returns_seen[key]}")
-                continue
-            returns_seen[key] = (cid, i)
             if r.get("head_sha") in (None, "", U):
                 inc.append(f"{tag}): head SHA not stated")
             if fam in counted:

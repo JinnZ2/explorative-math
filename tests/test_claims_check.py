@@ -280,12 +280,29 @@ class RouteIdentityFromWOGR12(unittest.TestCase):
             routes[2]["return"] = copy.deepcopy(routes[1]["return"])
             routes[2]["work_order"] = "WO-I2"
         v, _, _ = run(m)
-        self.assertTrue(any("its return also backs" in x for x in v))
+        self.assertTrue(any("backs 2 routes" in x for x in v))
 
     def test_counted_route_says_attribution_not_authenticated(self):
         _, _, inc = cc.check(RECORD)
         self.assertTrue(any("counted; return held and names WO-I2, attribution not "
                             "authenticated" in x for x in inc))
+
+
+class ReturnReuseFromWOK10(unittest.TestCase):
+    """Kimi K3.1 WO-K10 (2026-12-06) at b034063: route 1 made to fail its work-order check
+    never registered its return, so route 2 reused it and was counted. Returns are now
+    registered for every route before any route is judged."""
+
+    def test_rejected_route_still_owns_its_return(self):
+        def m(r):
+            routes = r["claims"][0]["independence"]
+            routes[1]["work_order"] = "WO-DELIBERATELY-NOT-IN-RETURN"
+            routes[2]["return"] = copy.deepcopy(routes[1]["return"])
+            routes[2]["work_order"] = "WO-I2"
+        v, f, inc = run(m)
+        self.assertTrue(any("backs 2 routes" in x for x in v))
+        self.assertTrue(any("no independent route counted" in x for x in f))
+        self.assertFalse(any("XAI): counted" in x for x in inc))
 
 
 if __name__ == "__main__":
