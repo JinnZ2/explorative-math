@@ -247,6 +247,10 @@ experiments/
   loop_length.py          ba Q25/Q26 source: loop length against rank, ranks 2-5, two rule
                              cuts, residual for every subset of kinds; pre-registered in
                              docs/prereg/prereg_loop_length_2026-11-30.json; --small
+  arrow_axis.py           bc the four 6D 5-cell chains with an added axis (none, 4th plane, constant,
+                             parity, linear, quadratic, log, damping, asymmetric periodic): is any
+                             order reversal a congruence (no arrow), step isometry, D, handedness;
+                             report docs/arrow_axis_2026-12-12.md
   exact_inflation.py      s  Fibonacci / pentagon / Penrose inflation in exact forms:
                              two constructions per level must be EQUAL; --small
   field_response.py       t  hexagonal sheet under a gradient field + uniform control;
