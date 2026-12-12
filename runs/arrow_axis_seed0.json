@@ -1,0 +1,4845 @@
+{
+ "params": {
+  "sources": [
+   "runs/spherical_anchor_seed0.json"
+  ],
+  "status_before_run": "PROPOSED",
+  "seed": 0
+ },
+ "outputs": {
+  "bound": {
+   "seed": 0,
+   "tol": 1e-09,
+   "points_per_shape": "N of the chain (18, 24, 28)",
+   "relabellings": "closed: 2N (shifts, reflections); open: identity, reverse",
+   "mirror_scope": "wiring-preserving relabellings only; unlabelled symmetries not searched"
+  },
+  "results": [
+   {
+    "closed": true,
+    "ambient_declared": 6,
+    "span": 6,
+    "symmetries_found": [
+     {
+      "sigma": "shift 0",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 0",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 1",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 1",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 2",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 2",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 3",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 3",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 4",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 4",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 5",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 5",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 6",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 6",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 7",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 7",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 8",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 8",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 9",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 9",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 10",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 10",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 11",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 11",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 12",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 12",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 13",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 13",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 14",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 14",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 15",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 15",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 16",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 16",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 17",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 17",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     }
+    ],
+    "ARROW": false,
+    "step_isometry": true,
+    "windows_regular": true,
+    "D": true,
+    "mirror_free": true,
+    "frame": {
+     "size": "radius 1, fixed (norm min 1.0000 max 1.0000)",
+     "duplicates": "none",
+     "dimension": "span 6 in declared R^6",
+     "exact": "exact field of the chain",
+     "wiring": "declared (consecutive windows)"
+    },
+    "chain": "6D 5-cells N=18 (1, 5, 8)",
+    "mutation": "M0 none"
+   },
+   {
+    "closed": true,
+    "ambient_declared": 8,
+    "span": 8,
+    "symmetries_found": [
+     {
+      "sigma": "shift 0",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 0",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 1",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 1",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 2",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 2",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 3",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 3",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 4",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 4",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 5",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 5",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 6",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 6",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 7",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 7",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 8",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 8",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 9",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 9",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 10",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 10",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 11",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 11",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 12",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 12",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 13",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 13",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 14",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 14",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 15",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 15",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 16",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 16",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 17",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 17",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     }
+    ],
+    "ARROW": false,
+    "step_isometry": true,
+    "windows_regular": false,
+    "D": false,
+    "mirror_free": false,
+    "frame": {
+     "size": "radius 1, fixed (norm min 1.0000 max 1.0000)",
+     "duplicates": "none",
+     "dimension": "span 8 in declared R^8",
+     "exact": "exact (cyclotomic)",
+     "wiring": "declared (consecutive windows)"
+    },
+    "chain": "6D 5-cells N=18 (1, 5, 8)",
+    "mutation": "M1 4th plane m=3"
+   },
+   {
+    "closed": true,
+    "ambient_declared": 7,
+    "span": 6,
+    "symmetries_found": [
+     {
+      "sigma": "shift 0",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 0",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 1",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 1",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 2",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 2",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 3",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 3",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 4",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 4",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 5",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 5",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 6",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 6",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 7",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 7",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 8",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 8",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 9",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 9",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 10",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 10",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 11",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 11",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 12",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 12",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 13",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 13",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 14",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 14",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 15",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 15",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 16",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 16",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 17",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 17",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     }
+    ],
+    "ARROW": false,
+    "step_isometry": true,
+    "windows_regular": true,
+    "D": true,
+    "mirror_free": true,
+    "frame": {
+     "size": "R^6 part radius 1 (norm min 1.0440 max 1.0440)",
+     "duplicates": "none",
+     "dimension": "span 6 in declared R^7",
+     "exact": "exact",
+     "wiring": "declared (consecutive windows)"
+    },
+    "chain": "6D 5-cells N=18 (1, 5, 8)",
+    "mutation": "M2 constant"
+   },
+   {
+    "closed": true,
+    "ambient_declared": 7,
+    "span": 7,
+    "symmetries_found": [
+     {
+      "sigma": "shift 0",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 0",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 1",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 1",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 2",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 2",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 3",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 3",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 4",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 4",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 5",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 5",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 6",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 6",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 7",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 7",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 8",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 8",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 9",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 9",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 10",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 10",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 11",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 11",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 12",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 12",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 13",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 13",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 14",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 14",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 15",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 15",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 16",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 16",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 17",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 17",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     }
+    ],
+    "ARROW": false,
+    "step_isometry": true,
+    "windows_regular": false,
+    "D": false,
+    "mirror_free": true,
+    "frame": {
+     "size": "R^6 part radius 1 (norm min 1.0050 max 1.0050)",
+     "duplicates": "none",
+     "dimension": "span 7 in declared R^7",
+     "exact": "exact",
+     "wiring": "declared (consecutive windows)"
+    },
+    "chain": "6D 5-cells N=18 (1, 5, 8)",
+    "mutation": "M3 parity"
+   },
+   {
+    "closed": false,
+    "ambient_declared": 7,
+    "span": 7,
+    "symmetries_found": [
+     {
+      "sigma": "identity",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reverse",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     }
+    ],
+    "ARROW": false,
+    "step_isometry": null,
+    "windows_regular": false,
+    "D": null,
+    "mirror_free": false,
+    "frame": {
+     "size": "R^6 part radius 1 (norm min 1.0000 max 1.3124)",
+     "duplicates": "none",
+     "dimension": "span 7 in declared R^7",
+     "exact": "exact (rational step)",
+     "wiring": "declared (consecutive windows, open path)"
+    },
+    "chain": "6D 5-cells N=18 (1, 5, 8)",
+    "mutation": "M4 linear"
+   },
+   {
+    "closed": false,
+    "ambient_declared": 7,
+    "span": 7,
+    "symmetries_found": [
+     {
+      "sigma": "identity",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     }
+    ],
+    "ARROW": true,
+    "step_isometry": null,
+    "windows_regular": false,
+    "D": null,
+    "mirror_free": false,
+    "frame": {
+     "size": "R^6 part radius 1 (norm min 1.0000 max 1.1550)",
+     "duplicates": "none",
+     "dimension": "span 7 in declared R^7",
+     "exact": "exact (rational)",
+     "wiring": "declared (consecutive windows, open path)"
+    },
+    "chain": "6D 5-cells N=18 (1, 5, 8)",
+    "mutation": "M5 quadratic"
+   },
+   {
+    "closed": false,
+    "ambient_declared": 7,
+    "span": 7,
+    "symmetries_found": [
+     {
+      "sigma": "identity",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     }
+    ],
+    "ARROW": true,
+    "step_isometry": null,
+    "windows_regular": false,
+    "D": null,
+    "mirror_free": false,
+    "frame": {
+     "size": "R^6 part radius 1 (norm min 1.0000 max 1.0409)",
+     "duplicates": "none",
+     "dimension": "span 7 in declared R^7",
+     "exact": "NO exact form here; tolerance 1e-9 declared",
+     "wiring": "declared (consecutive windows, open path)"
+    },
+    "chain": "6D 5-cells N=18 (1, 5, 8)",
+    "mutation": "M6 log"
+   },
+   {
+    "closed": false,
+    "ambient_declared": 6,
+    "span": 6,
+    "symmetries_found": [
+     {
+      "sigma": "identity",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     }
+    ],
+    "ARROW": true,
+    "step_isometry": null,
+    "windows_regular": false,
+    "D": null,
+    "mirror_free": false,
+    "frame": {
+     "size": "size counts: radius rho^i by design (norm min 0.7093 max 1.0000)",
+     "duplicates": "none",
+     "dimension": "span 6 in declared R^6",
+     "exact": "exact (rho = 49/50)",
+     "wiring": "declared (consecutive windows, open path)"
+    },
+    "chain": "6D 5-cells N=18 (1, 5, 8)",
+    "mutation": "M7 damping"
+   },
+   {
+    "closed": true,
+    "ambient_declared": 7,
+    "span": 7,
+    "symmetries_found": [
+     {
+      "sigma": "shift 0",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     }
+    ],
+    "ARROW": true,
+    "step_isometry": false,
+    "windows_regular": false,
+    "D": false,
+    "mirror_free": false,
+    "frame": {
+     "size": "R^6 part radius 1 (norm min 1.0001 max 1.0100)",
+     "duplicates": "none",
+     "dimension": "span 7 in declared R^7",
+     "exact": "NO exact form here (phase 0.7); tolerance 1e-9 declared",
+     "wiring": "declared (consecutive windows)"
+    },
+    "chain": "6D 5-cells N=18 (1, 5, 8)",
+    "mutation": "M8 periodic asym"
+   },
+   {
+    "closed": true,
+    "ambient_declared": 6,
+    "span": 5,
+    "symmetries_found": [
+     {
+      "sigma": "shift 0",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 0",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 1",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 1",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 2",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 2",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 3",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 3",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 4",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 4",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 5",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 5",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 6",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 6",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 7",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 7",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 8",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 8",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 9",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 9",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 10",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 10",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 11",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 11",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 12",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 12",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 13",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 13",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 14",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 14",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 15",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 15",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 16",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 16",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 17",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 17",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 18",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 18",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 19",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 19",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 20",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 20",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 21",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 21",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 22",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 22",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 23",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 23",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     }
+    ],
+    "ARROW": false,
+    "step_isometry": true,
+    "windows_regular": true,
+    "D": true,
+    "mirror_free": true,
+    "frame": {
+     "size": "radius 1, fixed (norm min 1.0000 max 1.0000)",
+     "duplicates": "none",
+     "dimension": "span 5 in declared R^6",
+     "exact": "exact field of the chain",
+     "wiring": "declared (consecutive windows)"
+    },
+    "chain": "6D 5-cells N=24 (1, 7, 12)",
+    "mutation": "M0 none"
+   },
+   {
+    "closed": true,
+    "ambient_declared": 8,
+    "span": 7,
+    "symmetries_found": [
+     {
+      "sigma": "shift 0",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 0",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 1",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 1",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 2",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 2",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 3",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 3",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 4",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 4",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 5",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 5",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 6",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 6",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 7",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 7",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 8",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 8",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 9",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 9",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 10",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 10",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 11",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 11",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 12",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 12",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 13",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 13",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 14",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 14",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 15",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 15",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 16",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 16",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 17",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 17",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 18",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 18",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 19",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 19",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 20",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 20",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 21",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 21",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 22",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 22",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 23",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 23",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     }
+    ],
+    "ARROW": false,
+    "step_isometry": true,
+    "windows_regular": false,
+    "D": false,
+    "mirror_free": true,
+    "frame": {
+     "size": "radius 1, fixed (norm min 1.0000 max 1.0000)",
+     "duplicates": "none",
+     "dimension": "span 7 in declared R^8",
+     "exact": "exact (cyclotomic)",
+     "wiring": "declared (consecutive windows)"
+    },
+    "chain": "6D 5-cells N=24 (1, 7, 12)",
+    "mutation": "M1 4th plane m=3"
+   },
+   {
+    "closed": true,
+    "ambient_declared": 7,
+    "span": 5,
+    "symmetries_found": [
+     {
+      "sigma": "shift 0",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 0",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 1",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 1",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 2",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 2",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 3",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 3",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 4",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 4",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 5",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 5",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 6",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 6",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 7",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 7",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 8",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 8",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 9",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 9",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 10",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 10",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 11",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 11",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 12",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 12",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 13",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 13",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 14",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 14",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 15",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 15",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 16",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 16",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 17",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 17",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 18",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 18",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 19",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 19",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 20",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 20",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 21",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 21",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 22",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 22",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 23",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 23",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     }
+    ],
+    "ARROW": false,
+    "step_isometry": true,
+    "windows_regular": true,
+    "D": true,
+    "mirror_free": true,
+    "frame": {
+     "size": "R^6 part radius 1 (norm min 1.0440 max 1.0440)",
+     "duplicates": "none",
+     "dimension": "span 5 in declared R^7",
+     "exact": "exact",
+     "wiring": "declared (consecutive windows)"
+    },
+    "chain": "6D 5-cells N=24 (1, 7, 12)",
+    "mutation": "M2 constant"
+   },
+   {
+    "closed": true,
+    "ambient_declared": 7,
+    "span": 5,
+    "symmetries_found": [
+     {
+      "sigma": "shift 0",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 0",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 1",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 1",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 2",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 2",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 3",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 3",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 4",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 4",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 5",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 5",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 6",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 6",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 7",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 7",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 8",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 8",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 9",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 9",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 10",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 10",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 11",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 11",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 12",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 12",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 13",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 13",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 14",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 14",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 15",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 15",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 16",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 16",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 17",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 17",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 18",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 18",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 19",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 19",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 20",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 20",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 21",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 21",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 22",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 22",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 23",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 23",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     }
+    ],
+    "ARROW": false,
+    "step_isometry": true,
+    "windows_regular": false,
+    "D": false,
+    "mirror_free": true,
+    "frame": {
+     "size": "R^6 part radius 1 (norm min 1.0050 max 1.0050)",
+     "duplicates": "none",
+     "dimension": "span 5 in declared R^7",
+     "exact": "exact",
+     "wiring": "declared (consecutive windows)"
+    },
+    "chain": "6D 5-cells N=24 (1, 7, 12)",
+    "mutation": "M3 parity"
+   },
+   {
+    "closed": false,
+    "ambient_declared": 7,
+    "span": 6,
+    "symmetries_found": [
+     {
+      "sigma": "identity",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reverse",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     }
+    ],
+    "ARROW": false,
+    "step_isometry": null,
+    "windows_regular": false,
+    "D": null,
+    "mirror_free": true,
+    "frame": {
+     "size": "R^6 part radius 1 (norm min 1.0000 max 1.5240)",
+     "duplicates": "none",
+     "dimension": "span 6 in declared R^7",
+     "exact": "exact (rational step)",
+     "wiring": "declared (consecutive windows, open path)"
+    },
+    "chain": "6D 5-cells N=24 (1, 7, 12)",
+    "mutation": "M4 linear"
+   },
+   {
+    "closed": false,
+    "ambient_declared": 7,
+    "span": 6,
+    "symmetries_found": [
+     {
+      "sigma": "identity",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     }
+    ],
+    "ARROW": true,
+    "step_isometry": null,
+    "windows_regular": false,
+    "D": null,
+    "mirror_free": true,
+    "frame": {
+     "size": "R^6 part radius 1 (norm min 1.0000 max 1.4558)",
+     "duplicates": "none",
+     "dimension": "span 6 in declared R^7",
+     "exact": "exact (rational)",
+     "wiring": "declared (consecutive windows, open path)"
+    },
+    "chain": "6D 5-cells N=24 (1, 7, 12)",
+    "mutation": "M5 quadratic"
+   },
+   {
+    "closed": false,
+    "ambient_declared": 7,
+    "span": 6,
+    "symmetries_found": [
+     {
+      "sigma": "identity",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     }
+    ],
+    "ARROW": true,
+    "step_isometry": null,
+    "windows_regular": false,
+    "D": null,
+    "mirror_free": true,
+    "frame": {
+     "size": "R^6 part radius 1 (norm min 1.0000 max 1.0493)",
+     "duplicates": "none",
+     "dimension": "span 6 in declared R^7",
+     "exact": "NO exact form here; tolerance 1e-9 declared",
+     "wiring": "declared (consecutive windows, open path)"
+    },
+    "chain": "6D 5-cells N=24 (1, 7, 12)",
+    "mutation": "M6 log"
+   },
+   {
+    "closed": false,
+    "ambient_declared": 6,
+    "span": 5,
+    "symmetries_found": [
+     {
+      "sigma": "identity",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     }
+    ],
+    "ARROW": true,
+    "step_isometry": null,
+    "windows_regular": false,
+    "D": null,
+    "mirror_free": true,
+    "frame": {
+     "size": "size counts: radius rho^i by design (norm min 0.6283 max 1.0000)",
+     "duplicates": "none",
+     "dimension": "span 5 in declared R^6",
+     "exact": "exact (rho = 49/50)",
+     "wiring": "declared (consecutive windows, open path)"
+    },
+    "chain": "6D 5-cells N=24 (1, 7, 12)",
+    "mutation": "M7 damping"
+   },
+   {
+    "closed": true,
+    "ambient_declared": 7,
+    "span": 6,
+    "symmetries_found": [
+     {
+      "sigma": "shift 0",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     }
+    ],
+    "ARROW": true,
+    "step_isometry": false,
+    "windows_regular": false,
+    "D": false,
+    "mirror_free": true,
+    "frame": {
+     "size": "R^6 part radius 1 (norm min 1.0000 max 1.0103)",
+     "duplicates": "none",
+     "dimension": "span 6 in declared R^7",
+     "exact": "NO exact form here (phase 0.7); tolerance 1e-9 declared",
+     "wiring": "declared (consecutive windows)"
+    },
+    "chain": "6D 5-cells N=24 (1, 7, 12)",
+    "mutation": "M8 periodic asym"
+   },
+   {
+    "closed": true,
+    "ambient_declared": 6,
+    "span": 6,
+    "symmetries_found": [
+     {
+      "sigma": "shift 0",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 0",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 1",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 1",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 2",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 2",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 3",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 3",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 4",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 4",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 5",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 5",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 6",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 6",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 7",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 7",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 8",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 8",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 9",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 9",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 10",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 10",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 11",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 11",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 12",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 12",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 13",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 13",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 14",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 14",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 15",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 15",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 16",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 16",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 17",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 17",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 18",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 18",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 19",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 19",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 20",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 20",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 21",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 21",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 22",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 22",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 23",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 23",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 24",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 24",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 25",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 25",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 26",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 26",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 27",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 27",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     }
+    ],
+    "ARROW": false,
+    "step_isometry": true,
+    "windows_regular": true,
+    "D": true,
+    "mirror_free": true,
+    "frame": {
+     "size": "radius 1, fixed (norm min 1.0000 max 1.0000)",
+     "duplicates": "none",
+     "dimension": "span 6 in declared R^6",
+     "exact": "exact field of the chain",
+     "wiring": "declared (consecutive windows)"
+    },
+    "chain": "6D 5-cells N=28 (1, 8, 13)",
+    "mutation": "M0 none"
+   },
+   {
+    "closed": true,
+    "ambient_declared": 8,
+    "span": 8,
+    "symmetries_found": [
+     {
+      "sigma": "shift 0",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 0",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 1",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 1",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 2",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 2",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 3",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 3",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 4",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 4",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 5",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 5",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 6",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 6",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 7",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 7",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 8",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 8",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 9",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 9",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 10",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 10",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 11",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 11",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 12",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 12",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 13",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 13",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 14",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 14",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 15",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 15",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 16",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 16",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 17",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 17",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 18",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 18",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 19",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 19",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 20",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 20",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 21",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 21",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 22",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 22",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 23",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 23",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 24",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 24",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 25",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 25",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 26",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 26",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 27",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 27",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     }
+    ],
+    "ARROW": false,
+    "step_isometry": true,
+    "windows_regular": false,
+    "D": false,
+    "mirror_free": false,
+    "frame": {
+     "size": "radius 1, fixed (norm min 1.0000 max 1.0000)",
+     "duplicates": "none",
+     "dimension": "span 8 in declared R^8",
+     "exact": "exact (cyclotomic)",
+     "wiring": "declared (consecutive windows)"
+    },
+    "chain": "6D 5-cells N=28 (1, 8, 13)",
+    "mutation": "M1 4th plane m=3"
+   },
+   {
+    "closed": true,
+    "ambient_declared": 7,
+    "span": 6,
+    "symmetries_found": [
+     {
+      "sigma": "shift 0",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 0",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 1",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 1",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 2",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 2",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 3",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 3",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 4",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 4",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 5",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 5",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 6",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 6",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 7",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 7",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 8",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 8",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 9",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 9",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 10",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 10",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 11",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 11",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 12",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 12",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 13",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 13",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 14",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 14",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 15",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 15",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 16",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 16",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 17",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 17",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 18",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 18",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 19",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 19",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 20",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 20",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 21",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 21",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 22",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 22",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 23",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 23",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 24",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 24",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 25",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 25",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 26",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 26",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 27",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 27",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     }
+    ],
+    "ARROW": false,
+    "step_isometry": true,
+    "windows_regular": true,
+    "D": true,
+    "mirror_free": true,
+    "frame": {
+     "size": "R^6 part radius 1 (norm min 1.0440 max 1.0440)",
+     "duplicates": "none",
+     "dimension": "span 6 in declared R^7",
+     "exact": "exact",
+     "wiring": "declared (consecutive windows)"
+    },
+    "chain": "6D 5-cells N=28 (1, 8, 13)",
+    "mutation": "M2 constant"
+   },
+   {
+    "closed": true,
+    "ambient_declared": 7,
+    "span": 7,
+    "symmetries_found": [
+     {
+      "sigma": "shift 0",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 0",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 1",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 1",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 2",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 2",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 3",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 3",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 4",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 4",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 5",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 5",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 6",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 6",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 7",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 7",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 8",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 8",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 9",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 9",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 10",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 10",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 11",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 11",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 12",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 12",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 13",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 13",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 14",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 14",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 15",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 15",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 16",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 16",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 17",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 17",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 18",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 18",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 19",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 19",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 20",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 20",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 21",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 21",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 22",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 22",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 23",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 23",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 24",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 24",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 25",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 25",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 26",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 26",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 27",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 27",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     }
+    ],
+    "ARROW": false,
+    "step_isometry": true,
+    "windows_regular": false,
+    "D": false,
+    "mirror_free": true,
+    "frame": {
+     "size": "R^6 part radius 1 (norm min 1.0050 max 1.0050)",
+     "duplicates": "none",
+     "dimension": "span 7 in declared R^7",
+     "exact": "exact",
+     "wiring": "declared (consecutive windows)"
+    },
+    "chain": "6D 5-cells N=28 (1, 8, 13)",
+    "mutation": "M3 parity"
+   },
+   {
+    "closed": false,
+    "ambient_declared": 7,
+    "span": 7,
+    "symmetries_found": [
+     {
+      "sigma": "identity",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reverse",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     }
+    ],
+    "ARROW": false,
+    "step_isometry": null,
+    "windows_regular": false,
+    "D": null,
+    "mirror_free": false,
+    "frame": {
+     "size": "R^6 part radius 1 (norm min 1.0000 max 1.6800)",
+     "duplicates": "none",
+     "dimension": "span 7 in declared R^7",
+     "exact": "exact (rational step)",
+     "wiring": "declared (consecutive windows, open path)"
+    },
+    "chain": "6D 5-cells N=28 (1, 8, 13)",
+    "mutation": "M4 linear"
+   },
+   {
+    "closed": false,
+    "ambient_declared": 7,
+    "span": 7,
+    "symmetries_found": [
+     {
+      "sigma": "identity",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     }
+    ],
+    "ARROW": true,
+    "step_isometry": null,
+    "windows_regular": false,
+    "D": null,
+    "mirror_free": false,
+    "frame": {
+     "size": "R^6 part radius 1 (norm min 1.0000 max 1.7680)",
+     "duplicates": "none",
+     "dimension": "span 7 in declared R^7",
+     "exact": "exact (rational)",
+     "wiring": "declared (consecutive windows, open path)"
+    },
+    "chain": "6D 5-cells N=28 (1, 8, 13)",
+    "mutation": "M5 quadratic"
+   },
+   {
+    "closed": false,
+    "ambient_declared": 7,
+    "span": 7,
+    "symmetries_found": [
+     {
+      "sigma": "identity",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     }
+    ],
+    "ARROW": true,
+    "step_isometry": null,
+    "windows_regular": false,
+    "D": null,
+    "mirror_free": false,
+    "frame": {
+     "size": "R^6 part radius 1 (norm min 1.0000 max 1.0541)",
+     "duplicates": "none",
+     "dimension": "span 7 in declared R^7",
+     "exact": "NO exact form here; tolerance 1e-9 declared",
+     "wiring": "declared (consecutive windows, open path)"
+    },
+    "chain": "6D 5-cells N=28 (1, 8, 13)",
+    "mutation": "M6 log"
+   },
+   {
+    "closed": false,
+    "ambient_declared": 6,
+    "span": 6,
+    "symmetries_found": [
+     {
+      "sigma": "identity",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     }
+    ],
+    "ARROW": true,
+    "step_isometry": null,
+    "windows_regular": false,
+    "D": null,
+    "mirror_free": false,
+    "frame": {
+     "size": "size counts: radius rho^i by design (norm min 0.5796 max 1.0000)",
+     "duplicates": "none",
+     "dimension": "span 6 in declared R^6",
+     "exact": "exact (rho = 49/50)",
+     "wiring": "declared (consecutive windows, open path)"
+    },
+    "chain": "6D 5-cells N=28 (1, 8, 13)",
+    "mutation": "M7 damping"
+   },
+   {
+    "closed": true,
+    "ambient_declared": 7,
+    "span": 7,
+    "symmetries_found": [
+     {
+      "sigma": "shift 0",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     }
+    ],
+    "ARROW": true,
+    "step_isometry": false,
+    "windows_regular": false,
+    "D": false,
+    "mirror_free": false,
+    "frame": {
+     "size": "R^6 part radius 1 (norm min 1.0000 max 1.0102)",
+     "duplicates": "none",
+     "dimension": "span 7 in declared R^7",
+     "exact": "NO exact form here (phase 0.7); tolerance 1e-9 declared",
+     "wiring": "declared (consecutive windows)"
+    },
+    "chain": "6D 5-cells N=28 (1, 8, 13)",
+    "mutation": "M8 periodic asym"
+   },
+   {
+    "closed": true,
+    "ambient_declared": 6,
+    "span": 6,
+    "symmetries_found": [
+     {
+      "sigma": "shift 0",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 0",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 1",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 1",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 2",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 2",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 3",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 3",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 4",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 4",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 5",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 5",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 6",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 6",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 7",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 7",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 8",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 8",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 9",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 9",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 10",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 10",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 11",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 11",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 12",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 12",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 13",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 13",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 14",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 14",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 15",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 15",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 16",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 16",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 17",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 17",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 18",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 18",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 19",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 19",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 20",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 20",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 21",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 21",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 22",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 22",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 23",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 23",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 24",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 24",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 25",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 25",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 26",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 26",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 27",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 27",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     }
+    ],
+    "ARROW": false,
+    "step_isometry": true,
+    "windows_regular": true,
+    "D": true,
+    "mirror_free": true,
+    "frame": {
+     "size": "radius 1, fixed (norm min 1.0000 max 1.0000)",
+     "duplicates": "none",
+     "dimension": "span 6 in declared R^6",
+     "exact": "exact field of the chain",
+     "wiring": "declared (consecutive windows)"
+    },
+    "chain": "6D 5-cells N=28 (5, 9, 12)",
+    "mutation": "M0 none"
+   },
+   {
+    "closed": true,
+    "ambient_declared": 8,
+    "span": 8,
+    "symmetries_found": [
+     {
+      "sigma": "shift 0",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 0",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 1",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 1",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 2",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 2",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 3",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 3",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 4",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 4",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 5",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 5",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 6",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 6",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 7",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 7",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 8",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 8",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 9",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 9",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 10",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 10",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 11",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 11",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 12",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 12",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 13",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 13",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 14",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 14",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 15",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 15",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 16",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 16",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 17",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 17",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 18",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 18",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 19",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 19",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 20",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 20",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 21",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 21",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 22",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 22",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 23",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 23",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 24",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 24",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 25",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 25",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 26",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 26",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 27",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 27",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     }
+    ],
+    "ARROW": false,
+    "step_isometry": true,
+    "windows_regular": false,
+    "D": false,
+    "mirror_free": false,
+    "frame": {
+     "size": "radius 1, fixed (norm min 1.0000 max 1.0000)",
+     "duplicates": "none",
+     "dimension": "span 8 in declared R^8",
+     "exact": "exact (cyclotomic)",
+     "wiring": "declared (consecutive windows)"
+    },
+    "chain": "6D 5-cells N=28 (5, 9, 12)",
+    "mutation": "M1 4th plane m=3"
+   },
+   {
+    "closed": true,
+    "ambient_declared": 7,
+    "span": 6,
+    "symmetries_found": [
+     {
+      "sigma": "shift 0",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 0",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 1",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 1",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 2",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 2",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 3",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 3",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 4",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 4",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 5",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 5",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 6",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 6",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 7",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 7",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 8",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 8",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 9",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 9",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 10",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 10",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 11",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 11",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 12",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 12",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 13",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 13",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 14",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 14",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 15",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 15",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 16",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 16",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 17",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 17",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 18",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 18",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 19",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 19",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 20",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 20",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 21",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 21",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 22",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 22",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 23",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 23",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 24",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 24",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 25",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 25",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 26",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 26",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 27",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 27",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     }
+    ],
+    "ARROW": false,
+    "step_isometry": true,
+    "windows_regular": true,
+    "D": true,
+    "mirror_free": true,
+    "frame": {
+     "size": "R^6 part radius 1 (norm min 1.0440 max 1.0440)",
+     "duplicates": "none",
+     "dimension": "span 6 in declared R^7",
+     "exact": "exact",
+     "wiring": "declared (consecutive windows)"
+    },
+    "chain": "6D 5-cells N=28 (5, 9, 12)",
+    "mutation": "M2 constant"
+   },
+   {
+    "closed": true,
+    "ambient_declared": 7,
+    "span": 7,
+    "symmetries_found": [
+     {
+      "sigma": "shift 0",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 0",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 1",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 1",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 2",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 2",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 3",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 3",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 4",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 4",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 5",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 5",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 6",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 6",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 7",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 7",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 8",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 8",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 9",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 9",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 10",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 10",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 11",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 11",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 12",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 12",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 13",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 13",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 14",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 14",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 15",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 15",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 16",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 16",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 17",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 17",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 18",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 18",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 19",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 19",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 20",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 20",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 21",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 21",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 22",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 22",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 23",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 23",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 24",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 24",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 25",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 25",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "shift 26",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reflect 26",
+      "order_reversing": true,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "shift 27",
+      "order_reversing": false,
+      "det_on_span": -1.0
+     },
+     {
+      "sigma": "reflect 27",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     }
+    ],
+    "ARROW": false,
+    "step_isometry": true,
+    "windows_regular": false,
+    "D": false,
+    "mirror_free": true,
+    "frame": {
+     "size": "R^6 part radius 1 (norm min 1.0050 max 1.0050)",
+     "duplicates": "none",
+     "dimension": "span 7 in declared R^7",
+     "exact": "exact",
+     "wiring": "declared (consecutive windows)"
+    },
+    "chain": "6D 5-cells N=28 (5, 9, 12)",
+    "mutation": "M3 parity"
+   },
+   {
+    "closed": false,
+    "ambient_declared": 7,
+    "span": 7,
+    "symmetries_found": [
+     {
+      "sigma": "identity",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     },
+     {
+      "sigma": "reverse",
+      "order_reversing": true,
+      "det_on_span": 1.0
+     }
+    ],
+    "ARROW": false,
+    "step_isometry": null,
+    "windows_regular": false,
+    "D": null,
+    "mirror_free": false,
+    "frame": {
+     "size": "R^6 part radius 1 (norm min 1.0000 max 1.6800)",
+     "duplicates": "none",
+     "dimension": "span 7 in declared R^7",
+     "exact": "exact (rational step)",
+     "wiring": "declared (consecutive windows, open path)"
+    },
+    "chain": "6D 5-cells N=28 (5, 9, 12)",
+    "mutation": "M4 linear"
+   },
+   {
+    "closed": false,
+    "ambient_declared": 7,
+    "span": 7,
+    "symmetries_found": [
+     {
+      "sigma": "identity",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     }
+    ],
+    "ARROW": true,
+    "step_isometry": null,
+    "windows_regular": false,
+    "D": null,
+    "mirror_free": false,
+    "frame": {
+     "size": "R^6 part radius 1 (norm min 1.0000 max 1.7680)",
+     "duplicates": "none",
+     "dimension": "span 7 in declared R^7",
+     "exact": "exact (rational)",
+     "wiring": "declared (consecutive windows, open path)"
+    },
+    "chain": "6D 5-cells N=28 (5, 9, 12)",
+    "mutation": "M5 quadratic"
+   },
+   {
+    "closed": false,
+    "ambient_declared": 7,
+    "span": 7,
+    "symmetries_found": [
+     {
+      "sigma": "identity",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     }
+    ],
+    "ARROW": true,
+    "step_isometry": null,
+    "windows_regular": false,
+    "D": null,
+    "mirror_free": false,
+    "frame": {
+     "size": "R^6 part radius 1 (norm min 1.0000 max 1.0541)",
+     "duplicates": "none",
+     "dimension": "span 7 in declared R^7",
+     "exact": "NO exact form here; tolerance 1e-9 declared",
+     "wiring": "declared (consecutive windows, open path)"
+    },
+    "chain": "6D 5-cells N=28 (5, 9, 12)",
+    "mutation": "M6 log"
+   },
+   {
+    "closed": false,
+    "ambient_declared": 6,
+    "span": 6,
+    "symmetries_found": [
+     {
+      "sigma": "identity",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     }
+    ],
+    "ARROW": true,
+    "step_isometry": null,
+    "windows_regular": false,
+    "D": null,
+    "mirror_free": false,
+    "frame": {
+     "size": "size counts: radius rho^i by design (norm min 0.5796 max 1.0000)",
+     "duplicates": "none",
+     "dimension": "span 6 in declared R^6",
+     "exact": "exact (rho = 49/50)",
+     "wiring": "declared (consecutive windows, open path)"
+    },
+    "chain": "6D 5-cells N=28 (5, 9, 12)",
+    "mutation": "M7 damping"
+   },
+   {
+    "closed": true,
+    "ambient_declared": 7,
+    "span": 7,
+    "symmetries_found": [
+     {
+      "sigma": "shift 0",
+      "order_reversing": false,
+      "det_on_span": 1.0
+     }
+    ],
+    "ARROW": true,
+    "step_isometry": false,
+    "windows_regular": false,
+    "D": false,
+    "mirror_free": false,
+    "frame": {
+     "size": "R^6 part radius 1 (norm min 1.0000 max 1.0102)",
+     "duplicates": "none",
+     "dimension": "span 7 in declared R^7",
+     "exact": "NO exact form here (phase 0.7); tolerance 1e-9 declared",
+     "wiring": "declared (consecutive windows)"
+    },
+    "chain": "6D 5-cells N=28 (5, 9, 12)",
+    "mutation": "M8 periodic asym"
+   }
+  ],
+  "summary": {
+   "runs": 36,
+   "arrow_runs": 16,
+   "arrow_runs_with_D_true": 0,
+   "arrow_mutations": [
+    "M5 quadratic",
+    "M6 log",
+    "M7 damping",
+    "M8 periodic asym"
+   ],
+   "no_arrow_mutations": [
+    "M0 none",
+    "M1 4th plane m=3",
+    "M2 constant",
+    "M3 parity",
+    "M4 linear"
+   ]
+  }
+ },
+ "angles": null,
+ "human_interest": null,
+ "ai_interest": null,
+ "compressibility": {
+  "definition": "per (chain, mutation) in run order: A arrow, a no arrow",
+  "n": 36,
+  "phrases": 4,
+  "zlib_ratio": 0.4722222222222222
+ },
+ "nature_match": null,
+ "divergence_note": null
+}
