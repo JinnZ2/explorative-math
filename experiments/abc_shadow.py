@@ -529,10 +529,11 @@ def enum_part(cmax, spf):
         sq_c = isqrt_exact(c)
         sq_a, sq_b = isqrt_exact(a), isqrt_exact(b)
         on_surface = sq_c is not None and (sq_a is not None or sq_b is not None)
-        on_line = False
-        if on_surface:
-            x = sq_a if sq_a is not None else sq_b
-            on_line = (sq_c - x) in (1, 2)       # v = 1: y - x = 1 (odd t) or 2 (even t)
+        # v = 1: y - x = 1 (odd t) or 2 (even t), for EITHER square addend: when a and b
+        # are both squares the line's x^2 can be the larger one (24^2 + 49 = 25^2).
+        # Before 2026-12-17 only the smaller square was tried: 3 false negatives,
+        # 7 recorded against 10 (found by GPT, WO-ABCREVIEW1 return, JinnZ2 PR 913).
+        on_line = on_surface and any(sq_c - x in (1, 2) for x in (sq_a, sq_b) if x is not None)
         out.append({"a": a, "b": b, "c": c, "rad": R, "q": quality(c, R),
                     "factored": f"{fstr(a, spf)} + {fstr(b, spf)} = {fstr(c, spf)}",
                     "on_surface": on_surface, "on_line": on_line})
@@ -764,7 +765,9 @@ def run(seed=0, small=False):
 AI_LINE = ("AI reading (Claude), labelled: shadows above 1 sit where t-1, t, t+1 "
            "together carry square content of about size t (K > xz/y). Every t = 8^i "
            "does (k(t) = t/2, and 9 divides t-1 or t+1), so the line has infinitely "
-           "many shadows above 1, tending to 1 from above. Generic shadows tend to 2/3.")
+           "many shadows above 1; their proven lower bound on q falls toward 1 (whether q "
+           "itself does is not shown). q tends to 2/3 in natural density, not for every "
+           "sequence of t (the t = 8^i family stays above 1).")
 AI_SURF = ("AI reading (Claude), labelled: the surface is every coprime square pair "
            "x^2 + z = y^2; path length against quality: not interpretable atm beyond the "
            "rank correlations logged.")

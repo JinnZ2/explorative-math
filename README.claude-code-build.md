@@ -68,7 +68,7 @@ The regular 5-cell in R⁴, rotated in all six coordinate planes and projected o
 ### bd. abc_shadow — `runs/abc_shadow_*_seed0.json(.gz)`, `docs/abc_shadow_images/`
 
 ABC quality of every integer shadow of (t−1)² + 4t = (t+1)², t = 2..10,000, and of its 2-D lift (u−v)² + 4uv = (u+v)². Full report: `docs/abc_shadow_2026-12-17.md`.
-- **OBSERVED:** at the polynomial level the identity meets Mason–Stothers with equality (degree 2, three distinct roots). Generic shadows sit near q = 2/3.
+- **OBSERVED:** at the polynomial level the identity meets Mason–Stothers with equality (degree 2, three distinct roots). In natural density the shadows sit near q = 2/3.
 - **OBSERVED:** 78 of 9,999 shadows have q > 1 (one above 1.3). Hits cluster next to perfect powers; every t = 8ⁱ is above 1 (DERIVED: 9 divides 8ⁱ ∓ 1).
 - **OBSERVED:** an enumeration of all triples with c < 10⁴ matches the carried counts (R9). The surface holds 0.02% of those triples but 37% of the ones with q > 1.
 - **OBSERVED:** each surface point's path back to a root (Stern–Brocot; Berggren where it applies) is logged. Path length does not rank with q (Q27).

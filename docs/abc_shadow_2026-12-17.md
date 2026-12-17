@@ -38,7 +38,11 @@ lift: (u-v)^2 + 4uv - (u+v)^2 = 0      coefficientwise
 ```
 
 DERIVED: equality at the polynomial level is degree 2 against degree 3. A
-generic integer shadow keeps that ratio: rad ~ t^3, c ~ t^2, so q -> 2/3.
+typical integer shadow keeps that ratio: rad ~ t^3, c ~ t^2, so q -> 2/3 in
+natural density (all t outside a set of density zero). Not as an ordinary
+limit over every t: the t = 8^i family stays above 1 (corrected 2026-12-17
+after GPT's review, WO-ABCREVIEW1 step 3f; its density proof is in its return,
+JinnZ2 PR 913).
 OBSERVED: mean q over t = 9901..10000 is 0.711. The shape sits on the
 polynomial bound; its shadows sit near 2/3, not near 1.
 
@@ -102,7 +106,8 @@ t = 8^i, i >= 1
   8 = -1 mod 9, so t = +-1 mod 9   -> 9 divides t-1 or t+1, that k >= 3
   K y >= 6t (t+1) > 4t (t-1) = x z -> q > 1, every i
   equivalently rad <= 2(t^2 - 1)/3 < (t+1)^2
-  q lower bound from that: 1.1757 (i=1) ... 1.00244 (i=40), falling toward 1
+  q lower bound from that: 1.1757 (i=1) ... 1.00244 (i=40), falling toward 1;
+  whether q itself falls toward 1 is not shown (the bound is one-sided)
 ```
 
 Mirror of the sourced family (R8): there c = 9^n and 8 divides 9^n - 1; here
@@ -180,7 +185,11 @@ c <        q>1   >1.05  >1.1  >1.2  >1.3  >1.4
 10^3        31     17    14     8     3     1     matches R9
 10^4       120     74    50    22     8     3     matches R9
 
-of the 120 with q > 1: 44 on the surface, 7 on the t line
+of the 120 with q > 1: 44 on the surface, 10 on the t line
+(corrected 2026-12-17: the first run recorded 7. When both addends are
+squares it tried only the smaller one as x; 49 + 576 = 625, 81 + 1600 = 1681
+and 256 + 3969 = 4225 are on the line through the larger square. Found by
+GPT, WO-ABCREVIEW1, JinnZ2 PR 913; the classifier now tries both)
 base rate: 2,987 surface triples among 15,196,742 coprime triples
            (0.0197 %), against 36.7 % of the q > 1 ones
 

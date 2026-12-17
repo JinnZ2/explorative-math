@@ -86,6 +86,14 @@ class TestOutside(unittest.TestCase):
             if dec in E["counts_by_c_below"]:
                 self.assertEqual(list(E["counts_by_c_below"][dec].values()), row)
 
+    def test_line_membership_both_squares(self):
+        # both addends square: the line's x^2 may be the larger one (GPT, WO-ABCREVIEW1 E1)
+        E = X.enum_part(10000, X.spf_sieve(10001))
+        on = {(d["a"], d["b"], d["c"]): d["on_line"] for d in E["triples"]}
+        for tri in ((49, 576, 625), (81, 1600, 1681), (256, 3969, 4225)):
+            self.assertTrue(on[tri], tri)
+        self.assertEqual((E["n_found"], E["n_on_surface"], E["n_on_line"]), (120, 44, 10))
+
     def test_family(self):
         self.assertTrue(all(f["c_gt_rad"] for f in OUT["F"]))
         self.assertEqual([f["n"] for f in OUT["F"] if f["on_line"]], [1])

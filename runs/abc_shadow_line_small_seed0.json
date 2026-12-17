@@ -15990,7 +15990,7 @@
  },
  "angles": null,
  "human_interest": null,
- "ai_interest": "AI reading (Claude), labelled: shadows above 1 sit where t-1, t, t+1 together carry square content of about size t (K > xz/y). Every t = 8^i does (k(t) = t/2, and 9 divides t-1 or t+1), so the line has infinitely many shadows above 1, tending to 1 from above. Generic shadows tend to 2/3.",
+ "ai_interest": "AI reading (Claude), labelled: shadows above 1 sit where t-1, t, t+1 together carry square content of about size t (K > xz/y). Every t = 8^i does (k(t) = t/2, and 9 divides t-1 or t+1), so the line has infinitely many shadows above 1; their proven lower bound on q falls toward 1 (whether q itself does is not shown). q tends to 2/3 in natural density, not for every sequence of t (the t = 8^i family stays above 1).",
  "compressibility": {
   "definition": "per t = 2..tmax: '1' if the shadow's q > 1 else '0'",
   "n": 999,

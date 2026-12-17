@@ -67,7 +67,7 @@
     ]
    },
    "n_on_surface": 17,
-   "n_on_line": 3,
+   "n_on_line": 4,
    "triples": [
     {
      "a": 3,
@@ -147,7 +147,7 @@
      "q": 1.2039689893561185,
      "factored": "7^2 + 2^6*3^2 = 5^4",
      "on_surface": true,
-     "on_line": false
+     "on_line": true
     },
     {
      "a": 169,

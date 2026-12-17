@@ -75,7 +75,7 @@
     ]
    },
    "n_on_surface": 44,
-   "n_on_line": 7,
+   "n_on_line": 10,
    "triples": [
     {
      "a": 1,
@@ -285,7 +285,7 @@
      "q": 1.2039689893561185,
      "factored": "7^2 + 2^6*3^2 = 5^4",
      "on_surface": true,
-     "on_line": false
+     "on_line": true
     },
     {
      "a": 243,
@@ -785,7 +785,7 @@
      "q": 1.0551964751750895,
      "factored": "2^8 + 3^4*7^2 = 5^2*13^2",
      "on_surface": true,
-     "on_line": false
+     "on_line": true
     },
     {
      "a": 64,
@@ -865,7 +865,7 @@
      "q": 1.0439051029424253,
      "factored": "3^4 + 2^6*5^2 = 41^2",
      "on_surface": true,
-     "on_line": false
+     "on_line": true
     },
     {
      "a": 1,
