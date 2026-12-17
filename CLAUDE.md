@@ -251,6 +251,12 @@ experiments/
                              parity, linear, quadratic, log, damping, asymmetric periodic): is any
                              order reversal a congruence (no arrow), step isometry, D, handedness;
                              report docs/arrow_axis_2026-12-12.md
+  abc_shadow.py           bd ABC quality q of every integer shadow of (t-1)^2 + 4t = (t+1)^2
+                             (t <= 10^4) and of its lift (u-v)^2 + 4uv = (u+v)^2 (y <= 100);
+                             q > p/r flags exact on integers; Stern-Brocot and Berggren paths
+                             back from a root; enumeration c < 10^4 against a carried table;
+                             tree pictures by depth (PNG, zlib only) in docs/abc_shadow_images/;
+                             --small; report docs/abc_shadow_2026-12-17.md
   exact_inflation.py      s  Fibonacci / pentagon / Penrose inflation in exact forms:
                              two constructions per level must be EQUAL; --small
   field_response.py       t  hexagonal sheet under a gradient field + uniform control;

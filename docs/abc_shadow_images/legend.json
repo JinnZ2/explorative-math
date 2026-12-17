@@ -1,0 +1,33 @@
+{
+ "what": "pictures of the surface (u - v)^2 + 4uv = (u + v)^2, u > v >= 1, coloured by the ABC quality q of each point's reduced triple",
+ "tree_images": {
+  "files": [
+   "tree_depth00.png",
+   "tree_depth01.png",
+   "tree_depth02.png",
+   "tree_depth03.png",
+   "tree_depth04.png",
+   "tree_depth05.png",
+   "tree_depth06.png",
+   "tree_depth07.png",
+   "tree_depth08.png",
+   "tree_depth09.png",
+   "tree_depth10.png"
+  ],
+  "node_set": "Stern-Brocot nodes u/v > 1, from 2/1 (word 'R' from 1/1) down to the image's depth; each node is exactly one coprime surface point",
+  "rows": "one band of 8 pixel rows per depth d, top band d = 0 (2/1)",
+  "columns": "image depth k is 2^k pixels wide; a node at depth d, index i (left to right) fills columns i * 2^(k-d) .. (i+1) * 2^(k-d) - 1, i.e. every column under a node shares the node's path prefix",
+  "zoom": "OBSERVED by construction: image k holds exactly the addresses of length <= k + 1 (counting the root's 'R'); image k is image k + 1 with the deepest band removed and each column pair merged",
+  "left_to_right": "numerical order of u/v (smallest at the left)"
+ },
+ "grid_image": {
+  "file": "grid_uv_256.png",
+  "x": "u - 1 (u = 1 at the left)",
+  "y": "v - 1 (v = 1 at the top)",
+  "black": "u <= v (not on the surface)"
+ },
+ "color_rule": "q <= 1: gray, level = round(200 * (q - 0.5) / 0.5) clamped to 0..200 (R = G = B); q > 1: R = 255, G = B = round(220 * (1 - min((q - 1) / 0.5, 1))) (pale red just above 1, pure red at q >= 1.5); no point: black (0, 0, 0); grid only, non-coprime (u, v) (a repeat of a smaller point): blue (0, 0, 120)",
+ "q": "log c / log rad(abc) of the reduced triple x^2 + z = y^2 (float)",
+ "node_table": "outputs.tree_nodes in runs/abc_shadow_tree_seed<k>.json: [depth, index, u, v, word, word_length, q, above_1, x, z, y]",
+ "proposed": "PROPOSED, not run: the bridge's coarse-to-fine coder (a multiscale residual VQ-VAE, as read in the owner's NCM audit) would code image k + 1 as image k plus the residual of one more path letter; zoom level = path-prefix depth"
+}
