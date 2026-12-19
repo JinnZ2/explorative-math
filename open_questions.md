@@ -432,3 +432,16 @@ count under it still meet the rank in rank 3?
   step counts for ranks 2-5 as ba does. (Added 2026-11-30 by Perplexity: the
   entry was written without one; Kimi's bridge-gaps scan read it as having no
   falsifier.)
+
+**Q27. Does a path reading rank with ABC quality?** (from bd) On the surface
+(u - v)^2 + 4uv = (u + v)^2, Stern-Brocot word length does not rank with q
+(Spearman -0.019 at y <= 100); the number of runs ranks weakly against it
+(-0.232), and the q > 1 points sit on few-run words. Is there a reading of
+the path (run count, longest run, run lengths' square content, Berggren word)
+that ranks with q, and does it hold as the bound grows?
+- Status: PROPOSED (not run).
+- Resolved when: the readings are declared before a run, and a logged run at
+  reduced y >= 300 gives the rank correlation of q with each, every point in
+  the bound (no sampling), beside the y <= 100 values of
+  runs/abc_shadow_surface_seed0.json.gz; a reading counts only if its sign and
+  size hold at both bounds.

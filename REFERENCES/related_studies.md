@@ -187,3 +187,68 @@ carried   Wikipedia: 104 known convex uniform 5-polytopes, the complete set
 used by   open_questions.md Q18
 ```
 
+## R8. abc triples (Martin and Miao)
+
+```text
+where     https://arxiv.org/abs/1409.2974 (read at ar5iv.labs.arxiv.org/html/1409.2974)
+status    BODY READ 2026-12-17 through a summarising reader, first 100,000 of
+          120,188 characters; the page itself was not stored here
+carried   the infinite family (a, b, c) = (1, 9^n - 1, 9^n): 8 divides 9^n - 1
+          for every n >= 1, so rad(abc) <= 6k < 8k + 1 = c with b = 2^3 k
+used by   experiments/abc_shadow.py (family_part, n = 1..20)
+```
+
+## R9. abc conjecture (Wikipedia)
+
+```text
+where     https://en.wikipedia.org/wiki/Abc_conjecture
+status    BODY READ through a summarising reader, stored copy dated 2026-12-14;
+          the page's formulas did not come through
+carried   counts of abc triples with q above 1, 1.05, 1.1, 1.2, 1.3, 1.4 for
+          c < 10^2: 6 4 4 2 0 0;  10^3: 31 17 14 8 3 1;  10^4: 120 74 50 22 8 3;
+          10^5: 418 240 152 51 13 6;  10^6: 1268 667 379 102 29 11.
+          Top quality 1.6299 (2 + 3^10*109 = 23^5). "The abc conjecture is an
+          integer analogue of the Mason-Stothers theorem for polynomials."
+used by   experiments/abc_shadow.py (enum_part checks the rows to 10^4)
+```
+
+## R10. Mason-Stothers theorem (Archive of Formal Proofs, Eberl, 2017)
+
+```text
+where     https://isa-afp.org/entries/Mason_Stothers.html
+status    ENTRY PAGE READ 2026-12-17 through a summarising reader; the formal
+          proof was not read
+carried   for three non-zero coprime polynomials A, B, C over a field summing to
+          0, not all with vanishing derivatives:
+          max{deg A, deg B, deg C} < deg rad(ABC)
+used by   experiments/abc_shadow.py (polynomial_part)
+```
+
+## R11. Stern-Brocot tree (Wikipedia)
+
+```text
+where     https://en.wikipedia.org/wiki/Stern%E2%80%93Brocot_tree
+status    BODY READ through a summarising reader, stored copy dated 2026-09-14
+carried   every positive rational appears exactly once; a finite continued
+          fraction [a0; a1, ..., ak] reaches the root 1/1 in a0 + ... + ak - 1
+          steps; Stern 1858, Brocot 1861. The run-length word used here
+          (R^a0 L^a1 ..., last run shortened by 1) is checked in code by walking
+          the mediants, not carried
+used by   experiments/abc_shadow.py (stern_brocot, tree pictures)
+```
+
+## R12. Primitive Pythagorean triple trees (MathWorld; Wikipedia)
+
+```text
+where     https://mathworld.wolfram.com/PythagoreanTriple.html
+          https://en.wikipedia.org/wiki/Tree_of_primitive_Pythagorean_triples
+status    BOTH READ through a summarising reader (stored copies dated 2026-12-16
+          and 2026-09-04); the Wikipedia page's matrices did not come through
+carried   MathWorld (Hall 1970, Roberts 1977): U = [1 2 2; -2 -1 -2; 2 2 3],
+          A = [1 2 2; 2 1 2; 2 2 3], D = [-1 -2 -2; 2 1 2; 2 2 3], applied to the
+          row vector (a, b, c) on the right, odd leg first; every primitive triple
+          is (3, 4, 5) times a product of them. Wikipedia: root (3, 4, 5), each
+          triple reached by one path; Berggren 1934, Barning 1963, Hall 1970.
+          Checked in code: (3,4,5) U, A, D = (5,12,13), (21,20,29), (15,8,17)
+used by   experiments/abc_shadow.py (berggren_path)
+```
