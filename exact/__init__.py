@@ -10,6 +10,9 @@
          polynomial; cos(2 pi k / N) exact, Galois maps, coordinates in a basis
   fold   reflect a point set into the wedge of its mirrors, with
          multiplicities; exact equality, no tolerance
+  clifford  Cl(3,0) with int / Fraction components: the geometric product,
+         reverse, grade involution, and the commuting subalgebras closed
+         under the product
 """
 from .zphi import ZPhi, PHI, ONE, ZERO  # noqa: F401
 from .cyc5 import Cyc5, ZETA, W, cross, dot, norm2  # noqa: F401
@@ -18,3 +21,4 @@ from . import fold  # noqa: F401,E402
 from . import complement  # noqa: F401,E402
 from . import corkscrew  # noqa: F401,E402
 from . import volume  # noqa: F401,E402
+from . import clifford  # noqa: F401,E402

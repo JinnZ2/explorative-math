@@ -92,6 +92,10 @@ exact/                 numbers with no floats: ZPhi (a + b*phi, a, b Fractions,
                        volume (exact 4-volume from tetrahedral facets; sqrt(5) = 2*phi - 1)
                        cyclo (the field Q(zeta_N) for any N: cos(2 pi k / N) exact, Galois maps
                        zeta -> zeta^u, coordinates of an element in a given basis)
+                       clifford (Cl(3,0): eight components over the blades 1, e1, e2, e12,
+                       e3, e13, e23, e123; geometric product, reverse, grade involution,
+                       grade parts, <M M~>_0; the centre and the commuting subalgebras
+                       closed under the product, computed not assumed)
 field/                 hexsheet: CONSTRUCTED toy. Ideal hexagonal sheet (exact
                        reference), a field over it, a local relaxation rule, and
                        each cell's RESPONSE (never called error); saturating rule,
@@ -257,6 +261,16 @@ experiments/
                              back from a root; enumeration c < 10^4 against a carried table;
                              tree pictures by depth (PNG, zlib only) in docs/abc_shadow_images/;
                              --small; report docs/abc_shadow_2026-12-17.md
+  number_shape.py         be can a Cl(3,0) shape carry a whole number so the number walks
+                             back exactly, and does the shape beat the digits? Digit spread
+                             (round trip, and whether the product carries multiplication);
+                             the commuting subalgebras that can carry multiplication at all
+                             and two 2-dim charts beside the 4-dim one; the radical of bd's
+                             shadow from the triple's integers against from the parameters,
+                             one counted trial-division routine on both sides, with bits and
+                             coverage; the multivector as container. Pre-registered in
+                             docs/prereg/prereg_number_shape_2026-12-21.json; --small;
+                             report docs/number_shape_2026-12-21.md
   exact_inflation.py      s  Fibonacci / pentagon / Penrose inflation in exact forms:
                              two constructions per level must be EQUAL; --small
   field_response.py       t  hexagonal sheet under a gradient field + uniform control;
