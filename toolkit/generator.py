@@ -6,7 +6,8 @@ From a seed, pick one of three pipelines and its parameters, run it, apply
 the probes, and log the run through loghook (interest slots void). The spec
 that was drawn is stored in `params`, so a run can be re-made from its file.
 
-  shape     source shape -> optional phi_stack -> rotate in random planes
+  shape     source shape -> optional phi_stack spec (scale only, kept for
+            replay of the committed runs; see composers.scale_stack) ->
             -> project to 2D -> symmetry, mirror, polar-angle histogram, zlib
   cut       Z^2 cut at a random slope -> projected chain -> gap lengths,
             period profile, zlib
@@ -79,7 +80,15 @@ def draw_spec(seed, pipeline=None):
 def _shape(spec):
     src = spec["source"]
     pts = P.POLYTOPES[src](spec["dim"]) if src in P.POLYTOPES else P.FIXED_SHAPES[src]()
-    stacked = [r["point"] for r in C.phi_stack(pts, spec["phi_stack"])]
+    # The spec key stays "phi_stack" (it is stored in the params of the ten
+    # committed runs/generated_seed*.json files, and those runs must keep
+    # remaking identically). The operation it names here is the pre-repair
+    # phi_stack behaviour: scale only, no rotation. After the 2026-12-23
+    # phi_stack repair (scale AND golden-angle rotation, matching Build A),
+    # that behaviour lives in scale_stack, so this pipeline calls scale_stack.
+    # A drawn run made after the repair therefore replays the same way as a
+    # drawn run made before it.
+    stacked = [r["point"] for r in C.scale_stack(pts, spec["phi_stack"])]
     proj = C.rotate_project(stacked, [(tuple(pl), th) for pl, th in spec["rotations"]])
     proj = _round(proj, 9)
     ang = Q.polar_angles(proj)

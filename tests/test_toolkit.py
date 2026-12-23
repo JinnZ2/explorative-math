@@ -61,8 +61,34 @@ class Composers(unittest.TestCase):
 
     def test_phi_scale_and_stack(self):
         self.assertAlmostEqual(C.phi_scale([[1.0, 0.0]], 2)[0][0], P.PHI ** 2)
+        st = C.scale_stack([[1.0, 0.0]], (0, 1))
+        self.assertEqual([r["tag"] for r in st], ["phi^0", "phi^1"])
+        # scale only: the scaled copy keeps its direction exactly
+        self.assertAlmostEqual(st[1]["point"][1], 0.0, places=12)
+
+    def test_phi_stack_rotates_by_the_golden_angle(self):
+        ga = math.radians(C.GOLDEN_ANGLE_DEG)
         st = C.phi_stack([[1.0, 0.0]], (0, 1))
         self.assertEqual([r["tag"] for r in st], ["phi^0", "phi^1"])
+        # k = 0 copy is not rotated
+        self.assertAlmostEqual(st[0]["point"][0], 1.0, places=12)
+        # k > 0 copy: scaled by phi AND rotated in-plane by the golden angle
+        self.assertAlmostEqual(st[1]["point"][0], P.PHI * math.cos(ga), places=12)
+        self.assertAlmostEqual(st[1]["point"][1], P.PHI * math.sin(ga), places=12)
+
+    def test_scale_stack_adds_no_new_directions_but_phi_stack_does(self):
+        # a welded-term regression test: uniform scaling alone does not change
+        # angles, so scale_stack adds no new directions; phi_stack (scale and
+        # golden-angle rotation) does add new directions to the union.
+        pent = P.regular_polygon(5)
+        base = {round(math.degrees(math.atan2(p[1], p[0])) % 360.0, 9) for p in pent}
+
+        def directions(points):
+            return {round(math.degrees(math.atan2(p["point"][1], p["point"][0])) % 360.0, 9)
+                    for p in points}
+
+        self.assertLessEqual(directions(C.scale_stack(pent, (0, 1))), base)
+        self.assertFalse(directions(C.phi_stack(pent, (0, 1))) <= base)
 
     def test_iterate_and_overlay(self):
         self.assertEqual(C.iterate(lambda x: x * 2, 1, 3), [1, 2, 4, 8])
