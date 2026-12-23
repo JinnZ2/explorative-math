@@ -1,0 +1,76 @@
+{
+ "params": {
+  "base": 10,
+  "nmax": 2000,
+  "dense_t": 100,
+  "ladder": 20,
+  "tmax": 1000,
+  "cmax": 1000,
+  "pairs": 100,
+  "small": true,
+  "seed": 0
+ },
+ "outputs": {
+  "digit_spread": {
+   "encoding": "E1 digit spread: n base 10, digit k in blade k",
+   "base": 10,
+   "capacity": 100000000,
+   "range": [
+    0,
+    2000
+   ],
+   "round_trip_exact": 2001,
+   "round_trip_failed": 0,
+   "failures": [],
+   "over_capacity_checks": [
+    {
+     "n": 100000000,
+     "decoded": 0,
+     "exact": false,
+     "carry": 1
+    },
+    {
+     "n": 100000001,
+     "decoded": 1,
+     "exact": false,
+     "carry": 1
+    },
+    {
+     "n": 700000003,
+     "decoded": 3,
+     "exact": false,
+     "carry": 7
+    }
+   ],
+   "product_decodes_to_product": {
+    "pairs": 100,
+    "ok": 1,
+    "ok_with_a_single_digit_factor": 1,
+    "examples": [
+     {
+      "a": 2,
+      "b": 1253,
+      "decoded": 2506,
+      "one_factor_is_a_single_digit": true
+     }
+    ]
+   },
+   "sum_decodes_to_sum_no_carry": {
+    "pairs": 100,
+    "ok": 100
+   },
+   "note": "the blade index is a digit position here; no product, inner product or rotation of the algebra is used, so this encoding carries no geometry (OBSERVED: the product check above)"
+  }
+ },
+ "angles": null,
+ "human_interest": null,
+ "ai_interest": "AI reading (Claude), labelled: E1 round-trips because a blade index is being used as a digit position. The product check is the point: the geometric product of two E1 shapes decodes to the product of the two numbers in none of the pairs tried, so this encoding is base-10 notation written on eight slots and carries no geometry.",
+ "compressibility": {
+  "definition": "per over-capacity check: '1' if the decode was exact",
+  "n": 3,
+  "phrases": 2,
+  "zlib_ratio": 3.6666666666666665
+ },
+ "nature_match": null,
+ "divergence_note": null
+}

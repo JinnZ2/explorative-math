@@ -1,0 +1,489 @@
+{
+ "params": {
+  "base": 10,
+  "nmax": 20000,
+  "dense_t": 200,
+  "ladder": 60,
+  "tmax": 10000,
+  "cmax": 10000,
+  "pairs": 400,
+  "small": false,
+  "seed": 0
+ },
+ "outputs": {
+  "multiplicative": {
+   "centre_blades": [
+    "1",
+    "e123"
+   ],
+   "centre_dimension": 2,
+   "largest_commuting_closed_dimension": 4,
+   "commuting_closed_subalgebras": [
+    {
+     "blades": [
+      "1",
+      "e1",
+      "e23",
+      "e123"
+     ],
+     "dimension": 4
+    },
+    {
+     "blades": [
+      "1",
+      "e2",
+      "e13",
+      "e123"
+     ],
+     "dimension": 4
+    },
+    {
+     "blades": [
+      "1",
+      "e12",
+      "e3",
+      "e123"
+     ],
+     "dimension": 4
+    },
+    {
+     "blades": [
+      "1",
+      "e1"
+     ],
+     "dimension": 2
+    },
+    {
+     "blades": [
+      "1",
+      "e2"
+     ],
+     "dimension": 2
+    },
+    {
+     "blades": [
+      "1",
+      "e12"
+     ],
+     "dimension": 2
+    },
+    {
+     "blades": [
+      "1",
+      "e3"
+     ],
+     "dimension": 2
+    },
+    {
+     "blades": [
+      "1",
+      "e13"
+     ],
+     "dimension": 2
+    },
+    {
+     "blades": [
+      "1",
+      "e23"
+     ],
+     "dimension": 2
+    },
+    {
+     "blades": [
+      "1",
+      "e123"
+     ],
+     "dimension": 2
+    },
+    {
+     "blades": [
+      "1"
+     ],
+     "dimension": 1
+    }
+   ],
+   "why_commutative": "the positive integers commute, so any map carrying multiplication into Cl(3,0) has commuting image (DERIVED)",
+   "charts": {
+    "E2a_centre": {
+     "blades": [
+      "1",
+      "e123"
+     ],
+     "decode": "<M M~>_0",
+     "range": [
+      1,
+      20000
+     ],
+     "round_trip_exact": 4318,
+     "round_trip_failed": 15682,
+     "failure_reasons": {
+      "prime 3 mod 4 has no element": 15682
+     },
+     "failures": [
+      {
+       "n": 3,
+       "primes_without_an_element": [
+        3
+       ]
+      },
+      {
+       "n": 6,
+       "primes_without_an_element": [
+        3
+       ]
+      },
+      {
+       "n": 7,
+       "primes_without_an_element": [
+        7
+       ]
+      },
+      {
+       "n": 9,
+       "primes_without_an_element": [
+        3
+       ]
+      },
+      {
+       "n": 11,
+       "primes_without_an_element": [
+        11
+       ]
+      },
+      {
+       "n": 12,
+       "primes_without_an_element": [
+        3
+       ]
+      },
+      {
+       "n": 14,
+       "primes_without_an_element": [
+        7
+       ]
+      },
+      {
+       "n": 15,
+       "primes_without_an_element": [
+        3
+       ]
+      },
+      {
+       "n": 18,
+       "primes_without_an_element": [
+        3
+       ]
+      },
+      {
+       "n": 19,
+       "primes_without_an_element": [
+        19
+       ]
+      },
+      {
+       "n": 21,
+       "primes_without_an_element": [
+        3,
+        7
+       ]
+      },
+      {
+       "n": 22,
+       "primes_without_an_element": [
+        11
+       ]
+      },
+      {
+       "n": 23,
+       "primes_without_an_element": [
+        23
+       ]
+      },
+      {
+       "n": 24,
+       "primes_without_an_element": [
+        3
+       ]
+      },
+      {
+       "n": 27,
+       "primes_without_an_element": [
+        3
+       ]
+      },
+      {
+       "n": 28,
+       "primes_without_an_element": [
+        7
+       ]
+      },
+      {
+       "n": 30,
+       "primes_without_an_element": [
+        3
+       ]
+      },
+      {
+       "n": 31,
+       "primes_without_an_element": [
+        31
+       ]
+      },
+      {
+       "n": 33,
+       "primes_without_an_element": [
+        3,
+        11
+       ]
+      },
+      {
+       "n": 35,
+       "primes_without_an_element": [
+        7
+       ]
+      }
+     ],
+     "product_carries_multiplication": {
+      "pairs": 484,
+      "ok": 484
+     }
+    },
+    "E2b_split": {
+     "blades": [
+      "1",
+      "e1"
+     ],
+     "decode": "<M M*>_0",
+     "range": [
+      1,
+      20000
+     ],
+     "round_trip_exact": 10000,
+     "round_trip_failed": 10000,
+     "failure_reasons": {
+      "prime 2 has no element": 10000
+     },
+     "failures": [
+      {
+       "n": 2,
+       "primes_without_an_element": [
+        2
+       ]
+      },
+      {
+       "n": 4,
+       "primes_without_an_element": [
+        2
+       ]
+      },
+      {
+       "n": 6,
+       "primes_without_an_element": [
+        2
+       ]
+      },
+      {
+       "n": 8,
+       "primes_without_an_element": [
+        2
+       ]
+      },
+      {
+       "n": 10,
+       "primes_without_an_element": [
+        2
+       ]
+      },
+      {
+       "n": 12,
+       "primes_without_an_element": [
+        2
+       ]
+      },
+      {
+       "n": 14,
+       "primes_without_an_element": [
+        2
+       ]
+      },
+      {
+       "n": 16,
+       "primes_without_an_element": [
+        2
+       ]
+      },
+      {
+       "n": 18,
+       "primes_without_an_element": [
+        2
+       ]
+      },
+      {
+       "n": 20,
+       "primes_without_an_element": [
+        2
+       ]
+      },
+      {
+       "n": 22,
+       "primes_without_an_element": [
+        2
+       ]
+      },
+      {
+       "n": 24,
+       "primes_without_an_element": [
+        2
+       ]
+      },
+      {
+       "n": 26,
+       "primes_without_an_element": [
+        2
+       ]
+      },
+      {
+       "n": 28,
+       "primes_without_an_element": [
+        2
+       ]
+      },
+      {
+       "n": 30,
+       "primes_without_an_element": [
+        2
+       ]
+      },
+      {
+       "n": 32,
+       "primes_without_an_element": [
+        2
+       ]
+      },
+      {
+       "n": 34,
+       "primes_without_an_element": [
+        2
+       ]
+      },
+      {
+       "n": 36,
+       "primes_without_an_element": [
+        2
+       ]
+      },
+      {
+       "n": 38,
+       "primes_without_an_element": [
+        2
+       ]
+      },
+      {
+       "n": 40,
+       "primes_without_an_element": [
+        2
+       ]
+      }
+     ],
+     "product_carries_multiplication": {
+      "pairs": 900,
+      "ok": 900
+     }
+    },
+    "E2c_four": {
+     "blades": [
+      "1",
+      "e1",
+      "e123",
+      "e23"
+     ],
+     "decode": "isqrt of the product of the four images",
+     "range": [
+      1,
+      20000
+     ],
+     "round_trip_exact": 20000,
+     "round_trip_failed": 0,
+     "failure_reasons": {},
+     "failures": [],
+     "product_carries_multiplication": {
+      "pairs": 3600,
+      "ok": 3600
+     }
+    }
+   },
+   "atlas": {
+    "range": [
+     1,
+     20000
+    ],
+    "covered_by_centre": 4318,
+    "covered_by_split": 10000,
+    "covered_by_either_two_dimensional_chart": 12246,
+    "covered_by_neither_two_dimensional_chart_first_20": [
+     6,
+     12,
+     14,
+     18,
+     22,
+     24,
+     28,
+     30,
+     36,
+     38,
+     42,
+     44,
+     46,
+     48,
+     54,
+     56,
+     60,
+     62,
+     66,
+     70
+    ],
+    "covered_by_the_four_dimensional_chart": 20000,
+    "chart_tag_bits": 1,
+    "components_used_by_the_four_chart": 4,
+    "note": "one bit says which 2-dimensional chart a shape is read in: the address beside the picture. The 4-dimensional chart needs no such bit, and it is the largest commuting closed subalgebra there is here (see largest_commuting_closed_dimension)"
+   },
+   "two_square_gap": {
+    "count_sum_of_two_squares": 5258,
+    "definition": "n that is a sum of two squares but has no per-prime multiplicative element in the centre: the two-square criterion is about existence of a Gaussian integer of norm n, the per-prime product is about building one multiplicatively",
+    "first_20": [
+     9,
+     18,
+     36,
+     45,
+     49,
+     72,
+     81,
+     90,
+     98,
+     117,
+     121,
+     144,
+     153,
+     162,
+     180,
+     196,
+     225,
+     234,
+     242,
+     245
+    ]
+   }
+  }
+ },
+ "angles": null,
+ "human_interest": null,
+ "ai_interest": "AI reading (Claude), labelled: an encoding that carries multiplication must sit in a commutative subalgebra, and in Cl(3,0) the blade-spanned ones that are closed under the product top out at dimension 4, with the centre at 2. Neither 2-dimensional chart carries every integer, and neither do the two of them together: the centre has no element for a prime 3 mod 4 and the split line none for 2, so an n with both (6 is the first) is in neither. The 4-dimensional chart, span{1, e1, e123, e23}, carries every integer tested: 2 goes in the e123 direction, every odd prime in the e1 direction, the geometric product carries multiplication exactly, and the walk back is the integer square root of the product of the shape's four images. So in this algebra four components is what it takes, and four is also the most on offer.",
+ "compressibility": {
+  "definition": "per commuting closed subalgebra, largest first: its dimension",
+  "n": 11,
+  "phrases": 3,
+  "zlib_ratio": 1.2727272727272727
+ },
+ "nature_match": null,
+ "divergence_note": null
+}

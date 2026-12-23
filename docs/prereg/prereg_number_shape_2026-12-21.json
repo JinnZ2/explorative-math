@@ -1,0 +1,37 @@
+{
+  "prereg_version": "1",
+  "mode": "CONFIRM for P1-P7; anything else observed is EXPLORE",
+  "repo": "https://github.com/JinnZ2/explorative-math",
+  "repo_commit": "b14a90105d8f18fa341108a61b7da0da619238cf (main, after merge of #29)",
+  "written_before_running": true,
+  "date": "2026-12-21",
+  "co_authored": "JinnZ2, Claude",
+  "experiment": "experiments/number_shape.py (be), uses exact/clifford.py",
+  "question": "Can a Cl(3,0) multivector carry a whole number, so that the number walks back out of the shape exactly; and on one named task (the ABC radical of a shadow of (t-1)^2 + 4t = (t+1)^2), does the shape form beat the digit form?",
+  "definitions": {
+    "shape": "an element of Cl(3,0) with exact components (exact/clifford.py), 8 components over the blades 1, e1, e2, e12, e3, e13, e23, e123.",
+    "E1": "digit spread: n written in base B, digit k placed in blade index k; decode = sum of component k times B^k. Capacity B^8.",
+    "E2": "multiplicative encoding: n = product p_i^m_i mapped to the product of per-prime multivectors, with the geometric product standing in for integer multiplication; n read back as norm2 = <M M~>_0.",
+    "E3": "parameter shape: the shadow of the identity at (u, v) placed as the vector u e1 + v e2, the reduced triple (x, z, y) kept as derived, not stored.",
+    "M1_round_trip": "for a stated range of n, decode(encode(n)) == n exactly, with no tolerance. Reported as counts of exact / failed, failures listed with their reason.",
+    "M2_ops": "number of integer remainder operations (n % d) used by ONE trial-division routine, counted by a wrapper around that one routine, to produce rad(abc) of the reduced triple. The same routine and the same counter on both sides; the only difference is which integers it is handed.",
+    "M3_bits": "sum of the bit lengths of the integers stored by the form: digit form = bits(a) + bits(b) + bits(c) of the reduced triple; shape form = bits(u) + bits(v). The family tag costs 0 bits because the atlas here holds one family; stated, not measured.",
+    "M4_coverage": "fraction of the integers 1..cmax that occur as the c of some shadow of this one family (u > v >= 1 coprime), by enumeration.",
+    "M5_container_cost": "M2 and M3 of the shape form when (u, v) sits in a Cl(3,0) multivector, divided by M2 and M3 of the same (u, v) as a plain pair of integers."
+  },
+  "predictions": {
+    "P1": "E1 round-trips exactly for every n in 0..B^8 - 1 and fails for every n >= B^8 (M1). Over random pairs (n, m), the geometric product of the two encodings decodes to n*m in 0 of them; E1 carries addition of same-slot digits only and no multiplication.",
+    "P2": "The centre of Cl(3,0) spanned by blades is 2-dimensional (1 and e123); the largest blade-spanned commuting subalgebra closed under the product is 4-dimensional. So no encoding that carries integer multiplication uses more than 4 of the 8 components, and 8 free components and multiplicativity cannot both hold.",
+    "P3": "E2 carries multiplication exactly on every tested pair (M(n) M(m) == M(nm)), and round-trips by norm2 for exactly those n in which every prime congruent to 3 mod 4 occurs to an even power. The count of failures in 1..nmax equals the count of n failing that criterion, with no third case.",
+    "P4": "On M2 the shape form beats the digit form: the median ops ratio digits/shape is above 10 at t near tmax = 10^4, and the ratio grows about like sqrt(t) (slope of log(ratio) against log(t), least squares over the run, between 0.3 and 0.7).",
+    "P5": "On M3 the shape form beats the digit form by about a factor of 4: the median bits ratio digits/shape is between 3 and 5 (three integers of size about t^2 against two of size about t).",
+    "P6": "On M4 the shape form loses: coverage of the one-family atlas over c < 10^4 is below 2 percent. The win in P4/P5 is bought with coverage; an atlas of one shape addresses almost no integers.",
+    "P7": "M5 is exactly 1 on both measures. The algebra is the container here and contributes nothing to the race; what it does contribute is the constraint in P2 and the failure boundary in P3."
+  },
+  "next_starting_points_rule": "A prediction that misses is kept as written, with the observed value beside it, and becomes the next starting point. No prediction is edited after the run.",
+  "not_claimed": [
+    "that Cl(3,0) is the right or the only algebra for this; Cl(3,0) is what was asked for",
+    "that trial division is the fastest way to a radical; it is one routine, used identically on both sides, so the ratio is comparable and the absolute counts are not a speed claim about factoring",
+    "anything about numbers outside the stated bounds"
+  ]
+}

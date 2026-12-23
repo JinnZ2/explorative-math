@@ -1,0 +1,88 @@
+{
+ "params": {
+  "base": 10,
+  "nmax": 20000,
+  "dense_t": 200,
+  "ladder": 60,
+  "tmax": 10000,
+  "cmax": 10000,
+  "pairs": 400,
+  "small": false,
+  "seed": 0
+ },
+ "outputs": {
+  "digit_spread": {
+   "encoding": "E1 digit spread: n base 10, digit k in blade k",
+   "base": 10,
+   "capacity": 100000000,
+   "range": [
+    0,
+    20000
+   ],
+   "round_trip_exact": 20001,
+   "round_trip_failed": 0,
+   "failures": [],
+   "over_capacity_checks": [
+    {
+     "n": 100000000,
+     "decoded": 0,
+     "exact": false,
+     "carry": 1
+    },
+    {
+     "n": 100000001,
+     "decoded": 1,
+     "exact": false,
+     "carry": 1
+    },
+    {
+     "n": 700000003,
+     "decoded": 3,
+     "exact": false,
+     "carry": 7
+    }
+   ],
+   "product_decodes_to_product": {
+    "pairs": 400,
+    "ok": 3,
+    "ok_with_a_single_digit_factor": 3,
+    "examples": [
+     {
+      "a": 1,
+      "b": 637,
+      "decoded": 637,
+      "one_factor_is_a_single_digit": true
+     },
+     {
+      "a": 3,
+      "b": 2981,
+      "decoded": 8943,
+      "one_factor_is_a_single_digit": true
+     },
+     {
+      "a": 4,
+      "b": 4203,
+      "decoded": 16812,
+      "one_factor_is_a_single_digit": true
+     }
+    ]
+   },
+   "sum_decodes_to_sum_no_carry": {
+    "pairs": 400,
+    "ok": 400
+   },
+   "note": "the blade index is a digit position here; no product, inner product or rotation of the algebra is used, so this encoding carries no geometry (OBSERVED: the product check above)"
+  }
+ },
+ "angles": null,
+ "human_interest": null,
+ "ai_interest": "AI reading (Claude), labelled: E1 round-trips because a blade index is being used as a digit position. The product check is the point: the geometric product of two E1 shapes decodes to the product of the two numbers in none of the pairs tried, so this encoding is base-10 notation written on eight slots and carries no geometry.",
+ "compressibility": {
+  "definition": "per over-capacity check: '1' if the decode was exact",
+  "n": 3,
+  "phrases": 2,
+  "zlib_ratio": 3.6666666666666665
+ },
+ "nature_match": null,
+ "divergence_note": null
+}

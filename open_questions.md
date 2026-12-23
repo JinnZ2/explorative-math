@@ -445,3 +445,23 @@ that ranks with q, and does it hold as the bound grows?
   the bound (no sampling), beside the y <= 100 values of
   runs/abc_shadow_surface_seed0.json.gz; a reading counts only if its sign and
   size hold at both bounds.
+
+**Q28. One form instead of a square root, and addition beside multiplication.**
+(from be) In Cl(3,0) the charts that can carry integer multiplication are the
+blade-spanned commuting subalgebras closed under the product; the largest has
+dimension 4, and in it the walk back from a shape to its number is an exact
+integer square root, because the product of a shape over its four images is
+n^2, not n (OBSERVED, runs/number_shape_multiplicative_seed0.json). Two
+questions follow. Is there an algebra of this family in which one quadratic
+form reads the number back directly, with no square root, and every positive
+integer represented? And does any chart carry addition and multiplication at
+the same time, so that the sum of two shapes decodes to the sum of the two
+numbers and the product to the product (in be, the digit spread carries a
+restricted addition and no multiplication; the four-dimensional chart carries
+multiplication and not addition)?
+- Status: PROPOSED (not run).
+- Resolved when: the algebra and the decode are declared before a run, and a
+  logged run gives, for every n in a stated range, whether the walk back is
+  exact and whether each of the two operations is carried, with every failure
+  kept and its reason given; a chart counts as carrying an operation only if
+  every tested pair in the bound decodes, no sampling.
