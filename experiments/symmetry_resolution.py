@@ -83,7 +83,7 @@ def union_frames():
             {"dimension": 4, "shape": name, "frames": 4, "seed": 0, "composition": "phi"}))
         for frame in [o for o in run["outputs"] if o["kind"] == "projection_frame"]:
             yield (name, frame["frame_index"], frame["composed_points"],
-                   [r["point"] for r in C.phi_stack(frame["projected_points"], (0, 1))])
+                   [r["point"] for r in C.scale_stack(frame["projected_points"], (0, 1))])
 
 
 def unions_mirror():
@@ -108,7 +108,7 @@ def unions():
             {"dimension": 4, "shape": name, "frames": 4, "seed": 0, "composition": "phi"}))
         for frame in [o for o in run["outputs"] if o["kind"] == "projection_frame"]:
             a_union = frame["composed_points"]
-            b_union = [r["point"] for r in C.phi_stack(frame["projected_points"], (0, 1))]
+            b_union = [r["point"] for r in C.scale_stack(frame["projected_points"], (0, 1))]
             dirs = [len({round(x, 9) for x in Q.polar_angles(u)}) for u in (a_union, b_union)]
             out.append({"shape": name, "dimension": 4, "frame": frame["frame_index"],
                         "a_operation": "phi_scale_rotate (Build A)",
