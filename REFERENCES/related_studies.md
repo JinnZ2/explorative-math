@@ -252,3 +252,82 @@ carried   MathWorld (Hall 1970, Roberts 1977): U = [1 2 2; -2 -1 -2; 2 2 3],
           Checked in code: (3,4,5) U, A, D = (5,12,13), (21,20,29), (15,8,17)
 used by   experiments/abc_shadow.py (berggren_path)
 ```
+
+## R13. U.S. Climate Reference Network, daily product (NOAA NCEI)
+
+```text
+where     https://www.ncei.noaa.gov/pub/data/uscrn/products/daily01/README.txt
+status    README READ through a summarising reader (stored copy dated 2026-10-23);
+          the data files themselves were fetched 2026-12-25 and are not stored here
+carried   28 fields a day; soil moisture and temperature at 5, 10, 20, 50, 100 cm;
+          "an average of the day's hourly soil measurements"; missing values are
+          -9999.0 or -99.000
+used by   toolkit/uscrn.py, experiments bh, bi, bj
+```
+
+## R14. Six algorithms for soil thermal diffusivity (Gao, Wang, Horton, 2009)
+
+```text
+where     Hydrol. Earth Syst. Sci. Discuss. 6, 2247-2274.
+          https://hess.copernicus.org/preprints/6/2247/2009/hessd-6-2247-2009.pdf
+status    BODY READ through a summarising reader (stored copy dated 2026-10-15)
+carried   k = w dz^2 / (2 ln(A1/A2)^2) from the amplitudes, and the same with the
+          phase difference in place of ln(A1/A2); the two agree when
+          W = dk/dz - (Cw/Cg) (water flux) is 0. In their field week ln(A1/A2)
+          was larger than the phase difference throughout
+used by   docs/ground_phase_angle_2026-12-25.md (accepted cause for a != b)
+```
+
+## R15. Conduction and conduction-convection models (Tong, Gao, Horton, Wang, 2017)
+
+```text
+where     J. Hydrometeorology 18(1), 109-118, doi 10.1175/JHM-D-16-0086.1
+          read at https://dr.lib.iastate.edu/handle/20.500.12876/4766
+status    ABSTRACT READ through a summarising reader. Body unread
+carried   conduction alone does not always do well for soil; diffusivity for a fixed
+          phase shift depends on whether the shift is larger or smaller than the
+          logarithmic amplitude attenuation
+```
+
+## R16. Constant phase element (Allagui, Balaguera, Elwakil)
+
+```text
+where     arXiv:2510.17812, "Energy-based interpretation of the dispersion
+          coefficient of the constant phase element"
+status    READ IN PART through a summarising reader
+carried   "a clear physical meaning of the element and its parameters is still
+          clouded and ill-defined"
+used by   docs/ground_phase_angle_2026-12-25.md (S3)
+```
+
+## R17. Kramers-Kronig, Bode, and the meaning of zero (Bechhoefer)
+
+```text
+where     arXiv:1107.0071
+status    READ IN PART through a summarising reader
+carried   phase lag is about (pi/2) times the local log-log slope of the magnitude
+          where the slope holds over about a decade; exact for minimum-phase
+          responses; other responses lag more
+used by   toolkit/uscrn.py power_angle (the 4-band data span about 1.3 decades)
+```
+
+## R18. The Ekman spiral (Southard, Introduction to Fluid Motions, 7.04)
+
+```text
+where     https://geo.libretexts.org/ (Flow in Rotating Environments, 7.04)
+status    PAGE READ through a summarising reader
+carried   at the depth where the current is opposite to the surface current its
+          speed is e^-pi of the surface speed
+used by   experiments/diffusion_phase.py (part C)
+```
+
+## R19. Propagation constant; Warburg element (Wikipedia)
+
+```text
+where     https://en.wikipedia.org/wiki/Propagation_constant
+          https://en.wikipedia.org/wiki/Warburg_element
+status    BOTH READ through a summarising reader (stored copies of 2026-09-04)
+carried   real part = attenuation constant, imaginary part = phase constant; the
+          Warburg element models diffusion and is "a constant phase element (CPE),
+          with a constant phase of 45 degrees"
+```

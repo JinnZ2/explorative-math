@@ -1,0 +1,13 @@
+station                    days  coldest 10cm | shrink/lag 20 to 100 cm (years drawn again, 10 to 90) | swing left at 1 m, by shrink and by e^-lag | depth where half a year late
+AZ_Yuma_27_ENE 0 too few days
+AZ_Tucson_11_W 0 too few days
+TX_Panther_Junction_2_N 0 too few days
+TX_Edinburg_17_NNE         2727   12.9 C | 1.053 (0.982 to 1.142) | 0.830  0.837 | 13.3 m
+TX_Muleshoe_19_S           2854    2.0 C | 1.119 (1.061 to 1.182) | 0.701  0.728 | 7.9 m
+GA_Newton_8_W              2620    8.7 C | 1.045 (0.980 to 1.139) | 0.787  0.795 | 10.8 m
+FL_Sebring_23_SSE          1162   17.2 C | 1.022 (0.918 to 1.107) | 0.786  0.790 | 10.0 m
+KS_Oakley_19_SSW           2565   -1.0 C | 0.872 (0.846 to 0.903) | 0.779  0.751 | 8.6 m
+WI_Necedah_5_WNW           3638   -6.2 C | 1.262 (1.229 to 1.302) | 0.799  0.837 | 13.6 m
+MN_Sandstone_6_W           3571   -1.5 C | 0.967 (0.940 to 0.992) | 0.816  0.811 | 11.3 m
+MN_Goodridge_12_NNW        3553   -3.5 C | 0.999 (0.980 to 1.024) | 0.794  0.794 | 10.1 m
+ND_Jamestown_38_WSW 0 too few days

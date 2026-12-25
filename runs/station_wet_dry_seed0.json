@@ -1,0 +1,1365 @@
+{
+ "params": {
+  "source": "NOAA USCRN daily01, CRND0103, 2014-2023, fetched 2026-12-25; not in this repo",
+  "small": false,
+  "seed": 0
+ },
+ "outputs": {
+  "bound": {
+   "window_days": 128,
+   "every_days": 32,
+   "periods_days": [
+    21.333333333333332,
+    64.0
+   ],
+   "random_splits": 2000,
+   "sampling": "every qualifying window"
+  },
+  "summary": {
+   "places": 69,
+   "moves": 9,
+   "moves_expected_by_luck": 3.45,
+   "as_many_by_luck": 0.00731352960105411,
+   "moves_whole_years": 7,
+   "as_many_by_luck_whole_years": 0.05665406173200538,
+   "wetter_toward_0": 31,
+   "wetter_toward_90": 38,
+   "movers_toward_0": 3,
+   "movers_toward_90": 6,
+   "middle_wet_minus_dry": 0.25823044851831867,
+   "middle_drawn_again_5_95": [
+    -0.2195450802850374,
+    1.091405992485491
+   ],
+   "middle_size_of_change": 1.8842237533243846,
+   "smallest_change_luck_would_not_give_middle": 3.1312693661574995,
+   "uniform_ground_reads_middle": 43.30543335120544,
+   "uniform_ground_largest_wet_minus_dry": 2.7952798205736187
+  },
+  "stations": {
+   "AK_Kenai_29_ENE": {
+    "wet": 20.735984237161343,
+    "dry": 14.858982889599426,
+    "wet_minus_dry": 5.877001347561917,
+    "luck_allows": 10.299994034212133,
+    "luck_sd": 5.4023538790011045,
+    "moves": false,
+    "luck_allows_whole_years": 12.36250149679339,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -0.35021599578250573,
+    "uniform_ground_reads": 38.49775345371581,
+    "moisture_wet": 0.23894969622640064,
+    "moisture_dry": 0.21556528871391076,
+    "windows": 16
+   },
+   "AL_Gadsden_19_N": {
+    "wet": 39.75626333328873,
+    "dry": 36.413803829299475,
+    "wet_minus_dry": 3.3424595039892537,
+    "luck_allows": 3.8029477111120857,
+    "luck_sd": 1.9856196993317738,
+    "moves": false,
+    "luck_allows_whole_years": 4.553931691248323,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -0.30582937851175984,
+    "uniform_ground_reads": 43.264371069702094,
+    "moisture_wet": 0.26957657941004987,
+    "moisture_dry": 0.23213609205831695,
+    "windows": 96
+   },
+   "AL_Selma_13_WNW": {
+    "wet": 41.12966950185325,
+    "dry": 43.17499662626164,
+    "wet_minus_dry": -2.045327124408388,
+    "luck_allows": 2.0310532152457856,
+    "luck_sd": 1.048875120761769,
+    "moves": true,
+    "luck_allows_whole_years": 2.6349749736163024,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -1.2632561078062494,
+    "uniform_ground_reads": 42.65556950560274,
+    "moisture_wet": 0.5484476429417598,
+    "moisture_dry": 0.5113697538255315,
+    "windows": 72
+   },
+   "AR_Batesville_8_WNW": {
+    "wet": 42.47001979841342,
+    "dry": 40.31523991880606,
+    "wet_minus_dry": 2.1547798796073607,
+    "luck_allows": 2.0155690223623632,
+    "luck_sd": 1.048142973613065,
+    "moves": true,
+    "luck_allows_whole_years": 1.785768774253959,
+    "moves_whole_years": true,
+    "uniform_ground_wet_minus_dry": 0.9827846568736618,
+    "uniform_ground_reads": 43.38668267555863,
+    "moisture_wet": 0.29825531085958007,
+    "moisture_dry": 0.24838864002539526,
+    "windows": 76
+   },
+   "AZ_Elgin_5_S": {
+    "wet": 39.01892462382773,
+    "dry": 44.58758566230347,
+    "wet_minus_dry": -5.568661038475739,
+    "luck_allows": 8.605540377474577,
+    "luck_sd": 4.5456296616471805,
+    "moves": false,
+    "luck_allows_whole_years": 9.61814317662813,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.029378470264759926,
+    "uniform_ground_reads": 43.75906320118273,
+    "moisture_wet": 0.16025583119168732,
+    "moisture_dry": 0.1265645792407047,
+    "windows": 32
+   },
+   "CA_Bodega_6_WSW": {
+    "wet": 41.51854535087375,
+    "dry": 39.690831390846164,
+    "wet_minus_dry": 1.8277139600275873,
+    "luck_allows": 2.3095215230462567,
+    "luck_sd": 1.2124099757799631,
+    "moves": false,
+    "luck_allows_whole_years": 1.751070685130032,
+    "moves_whole_years": true,
+    "uniform_ground_wet_minus_dry": 0.25932955501348687,
+    "uniform_ground_reads": 43.98418434968454,
+    "moisture_wet": 0.13657072280104152,
+    "moisture_dry": 0.11108636774583794,
+    "windows": 112
+   },
+   "CA_Santa_Barbara_11_W": {
+    "wet": 42.715091367250956,
+    "dry": 36.994149188982355,
+    "wet_minus_dry": 5.720942178268601,
+    "luck_allows": 6.111795887454638,
+    "luck_sd": 3.2263836319752652,
+    "moves": false,
+    "luck_allows_whole_years": 6.90885144043731,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.14181366612622526,
+    "uniform_ground_reads": 43.8120443786359,
+    "moisture_wet": 0.3408423863486368,
+    "moisture_dry": 0.31939865207843904,
+    "windows": 32
+   },
+   "CA_Yosemite_Village_12_W": {
+    "wet": 40.223690454708745,
+    "dry": 37.60705134834971,
+    "wet_minus_dry": 2.616639106359038,
+    "luck_allows": 3.159656446194278,
+    "luck_sd": 1.6381707368571656,
+    "moves": false,
+    "luck_allows_whole_years": 2.8796092131543745,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -0.5855228065329072,
+    "uniform_ground_reads": 43.06066672713736,
+    "moisture_wet": 0.10134264195816958,
+    "moisture_dry": 0.07706632903509257,
+    "windows": 52
+   },
+   "CO_Cortez_8_SE": {
+    "wet": 40.99984405701591,
+    "dry": 43.062128765590636,
+    "wet_minus_dry": -2.0622847085747225,
+    "luck_allows": 2.4267185459121468,
+    "luck_sd": 1.2549719055365252,
+    "moves": false,
+    "luck_allows_whole_years": 2.780188024405209,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -0.40650062034536916,
+    "uniform_ground_reads": 43.895643556349505,
+    "moisture_wet": 0.18499411307180352,
+    "moisture_dry": 0.158678188663917,
+    "windows": 42
+   },
+   "CO_Dinosaur_2_E": {
+    "wet": 41.4762369359204,
+    "dry": 40.22511176060764,
+    "wet_minus_dry": 1.2511251753127581,
+    "luck_allows": 2.271412844921734,
+    "luck_sd": 1.1684503883515496,
+    "moves": false,
+    "luck_allows_whole_years": 2.478572467874244,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 1.2655014684535644,
+    "uniform_ground_reads": 42.27350574825802,
+    "moisture_wet": 0.25124042964089716,
+    "moisture_dry": 0.2141437550571597,
+    "windows": 44
+   },
+   "CO_La_Junta_17_WSW": {
+    "wet": 42.501060504142025,
+    "dry": 40.2543132097772,
+    "wet_minus_dry": 2.2467472943648232,
+    "luck_allows": 3.253728812336473,
+    "luck_sd": 1.7169804379056626,
+    "moves": false,
+    "luck_allows_whole_years": 3.705032710331118,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.4729875340473697,
+    "uniform_ground_reads": 42.59376295185295,
+    "moisture_wet": 0.17279631143637286,
+    "moisture_dry": 0.1462312795367985,
+    "windows": 62
+   },
+   "CO_Montrose_11_ENE": {
+    "wet": 33.96805794588919,
+    "dry": 39.93622972120454,
+    "wet_minus_dry": -5.968171775315348,
+    "luck_allows": 4.445488787829993,
+    "luck_sd": 2.2611438287241965,
+    "moves": true,
+    "luck_allows_whole_years": 5.848268380684289,
+    "moves_whole_years": true,
+    "uniform_ground_wet_minus_dry": -1.767819210772494,
+    "uniform_ground_reads": 42.180576039399924,
+    "moisture_wet": 0.22739404914688974,
+    "moisture_dry": 0.20380834874960482,
+    "windows": 34
+   },
+   "CO_Nunn_7_NNE": {
+    "wet": 42.572207512157945,
+    "dry": 43.12864300210348,
+    "wet_minus_dry": -0.5564354899455353,
+    "luck_allows": 2.023756798906469,
+    "luck_sd": 1.0433764906232996,
+    "moves": false,
+    "luck_allows_whole_years": 1.9004722351011607,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 1.228392139907065,
+    "uniform_ground_reads": 43.76203802043112,
+    "moisture_wet": 0.09273415581236868,
+    "moisture_dry": 0.0852579208848894,
+    "windows": 42
+   },
+   "GA_Brunswick_23_S": {
+    "wet": 42.574601279656974,
+    "dry": 38.662582070382754,
+    "wet_minus_dry": 3.91201920927422,
+    "luck_allows": 2.4133927629167946,
+    "luck_sd": 1.2279818927199222,
+    "moves": true,
+    "luck_allows_whole_years": 3.519019646192,
+    "moves_whole_years": true,
+    "uniform_ground_wet_minus_dry": 1.084711743820229,
+    "uniform_ground_reads": 43.23637320188067,
+    "moisture_wet": 0.07747252927028822,
+    "moisture_dry": 0.060607139927821525,
+    "windows": 84
+   },
+   "GA_Newton_11_SW": {
+    "wet": 44.38454138307152,
+    "dry": 42.50031762974714,
+    "wet_minus_dry": 1.8842237533243846,
+    "luck_allows": 2.0564878510980953,
+    "luck_sd": 1.021627412356565,
+    "moves": false,
+    "luck_allows_whole_years": 1.985613946118969,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.091149603793383,
+    "uniform_ground_reads": 43.878695736024916,
+    "moisture_wet": 0.26092906414041994,
+    "moisture_dry": 0.2151819841937516,
+    "windows": 90
+   },
+   "GA_Newton_8_W": {
+    "wet": 42.97022781509479,
+    "dry": 39.65922837728352,
+    "wet_minus_dry": 3.310999437811269,
+    "luck_allows": 2.9904122604749257,
+    "luck_sd": 1.5138015129255955,
+    "moves": true,
+    "luck_allows_whole_years": 4.193911736909177,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.31167847782514,
+    "uniform_ground_reads": 43.282589067660865,
+    "moisture_wet": 0.1588673586239683,
+    "moisture_dry": 0.14085877274778108,
+    "windows": 60
+   },
+   "IA_Des_Moines_17_E": {
+    "wet": 42.61015614885592,
+    "dry": 39.88707807185951,
+    "wet_minus_dry": 2.7230780769964085,
+    "luck_allows": 3.750991202569556,
+    "luck_sd": 1.980650565245296,
+    "moves": false,
+    "luck_allows_whole_years": 4.486131631890508,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.26958826637707034,
+    "uniform_ground_reads": 42.906359951963246,
+    "moisture_wet": 0.43480652280275944,
+    "moisture_dry": 0.3787865684975142,
+    "windows": 30
+   },
+   "IN_Bedford_5_WNW": {
+    "wet": 41.458513352825676,
+    "dry": 40.613063960640446,
+    "wet_minus_dry": 0.8454493921852304,
+    "luck_allows": 3.2532457821324856,
+    "luck_sd": 1.716773458970356,
+    "moves": false,
+    "luck_allows_whole_years": 3.062608705223774,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -0.7942090107558215,
+    "uniform_ground_reads": 43.26139152472628,
+    "moisture_wet": 0.40905573947782164,
+    "moisture_dry": 0.3187627375154087,
+    "windows": 46
+   },
+   "KS_Oakley_19_SSW": {
+    "wet": 43.96444433507078,
+    "dry": 44.13922445597222,
+    "wet_minus_dry": -0.17478012090143835,
+    "luck_allows": 3.369822656607332,
+    "luck_sd": 1.9469215669183497,
+    "moves": false,
+    "luck_allows_whole_years": 2.7381751260849256,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -1.0292381526250765,
+    "uniform_ground_reads": 42.479509846273885,
+    "moisture_wet": 0.2910066956474191,
+    "moisture_dry": 0.2496693480809776,
+    "windows": 30
+   },
+   "KY_Versailles_3_NNW": {
+    "wet": 41.14452041944486,
+    "dry": 43.50715299999708,
+    "wet_minus_dry": -2.362632580552223,
+    "luck_allows": 3.304400517978906,
+    "luck_sd": 1.7439073560430993,
+    "moves": false,
+    "luck_allows_whole_years": 3.751145680310562,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -1.1189828064865281,
+    "uniform_ground_reads": 43.08093304340339,
+    "moisture_wet": 0.32477971480872114,
+    "moisture_dry": 0.24046802648703317,
+    "windows": 84
+   },
+   "LA_Lafayette_13_SE": {
+    "wet": 35.68637212384312,
+    "dry": 37.33308956382231,
+    "wet_minus_dry": -1.6467174399791915,
+    "luck_allows": 2.6666313243048085,
+    "luck_sd": 1.3988406245112799,
+    "moves": false,
+    "luck_allows_whole_years": 3.5788342747481896,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -0.6209873401042643,
+    "uniform_ground_reads": 43.84096288963039,
+    "moisture_wet": 0.3927338627173957,
+    "moisture_dry": 0.3520501461670498,
+    "windows": 96
+   },
+   "ME_Limestone_4_NNW": {
+    "wet": 40.38071883155179,
+    "dry": 40.207114982152724,
+    "wet_minus_dry": 0.1736038493990648,
+    "luck_allows": 3.3382483842289608,
+    "luck_sd": 1.7456458540996678,
+    "moves": false,
+    "luck_allows_whole_years": 2.599752009591022,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 1.4356737440019742,
+    "uniform_ground_reads": 43.54355975712639,
+    "moisture_wet": 0.24732070209973753,
+    "moisture_dry": 0.20231350304844706,
+    "windows": 24
+   },
+   "MI_Chatham_1_SE": {
+    "wet": 35.55710751708379,
+    "dry": 33.02553704520563,
+    "wet_minus_dry": 2.5315704718781618,
+    "luck_allows": 2.945190737093149,
+    "luck_sd": 1.487815202784366,
+    "moves": false,
+    "luck_allows_whole_years": 3.784347717532271,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -0.13281238224832492,
+    "uniform_ground_reads": 43.63136934718641,
+    "moisture_wet": 0.17004107069151636,
+    "moisture_dry": 0.13492753993998396,
+    "windows": 62
+   },
+   "MI_Gaylord_9_SSW": {
+    "wet": 42.40935838815098,
+    "dry": 43.40732761399719,
+    "wet_minus_dry": -0.9979692258462123,
+    "luck_allows": 3.190224904589396,
+    "luck_sd": 1.644211368393292,
+    "moves": false,
+    "luck_allows_whole_years": 3.410058547770803,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -2.7952798205736187,
+    "uniform_ground_reads": 43.37135627418637,
+    "moisture_wet": 0.13189020670322024,
+    "moisture_dry": 0.10597889927116316,
+    "windows": 48
+   },
+   "MN_Goodridge_12_NNW": {
+    "wet": 40.5332588802748,
+    "dry": 39.94206756663938,
+    "wet_minus_dry": 0.5911913136354201,
+    "luck_allows": 2.9460851635391423,
+    "luck_sd": 1.539329572574347,
+    "moves": false,
+    "luck_allows_whole_years": 2.9894612780227523,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 2.377873027383643,
+    "uniform_ground_reads": 42.90655196246817,
+    "moisture_wet": 0.431852563347126,
+    "moisture_dry": 0.3442375290801718,
+    "windows": 22
+   },
+   "MN_Sandstone_6_W": {
+    "wet": 40.38034839130848,
+    "dry": 44.5733738758238,
+    "wet_minus_dry": -4.193025484515317,
+    "luck_allows": 3.257749293880034,
+    "luck_sd": 1.844916115326943,
+    "moves": true,
+    "luck_allows_whole_years": 3.346927728092429,
+    "moves_whole_years": true,
+    "uniform_ground_wet_minus_dry": -1.8847022136611074,
+    "uniform_ground_reads": 41.96892787133433,
+    "moisture_wet": 0.25867871772232515,
+    "moisture_dry": 0.23236688233364214,
+    "windows": 34
+   },
+   "MO_Joplin_24_N": {
+    "wet": 39.75338728070274,
+    "dry": 40.505492670249524,
+    "wet_minus_dry": -0.7521053895467844,
+    "luck_allows": 1.6471382232999225,
+    "luck_sd": 0.8339836289420121,
+    "moves": false,
+    "luck_allows_whole_years": 1.234169894902614,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -0.19334663288519494,
+    "uniform_ground_reads": 42.60020311296205,
+    "moisture_wet": 0.4699124361407949,
+    "moisture_dry": 0.3918188001730759,
+    "windows": 98
+   },
+   "MO_Salem_10_W": {
+    "wet": 39.182624539668595,
+    "dry": 40.201195531720394,
+    "wet_minus_dry": -1.0185709920517994,
+    "luck_allows": 2.193702852123482,
+    "luck_sd": 1.0922713747057475,
+    "moves": false,
+    "luck_allows_whole_years": 2.4714071128589343,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.18780755759279089,
+    "uniform_ground_reads": 43.74122651759872,
+    "moisture_wet": 0.29226054844786536,
+    "moisture_dry": 0.2448549367065004,
+    "windows": 100
+   },
+   "MT_Lewistown_42_WSW": {
+    "wet": 38.616289470223705,
+    "dry": 39.14914967671499,
+    "wet_minus_dry": -0.5328602064912857,
+    "luck_allows": 2.436473291665998,
+    "luck_sd": 1.2541313782559935,
+    "moves": false,
+    "luck_allows_whole_years": 2.7411066774948756,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.45820223816939176,
+    "uniform_ground_reads": 42.87199010553789,
+    "moisture_wet": 0.21988891167249927,
+    "moisture_dry": 0.18493347641440652,
+    "windows": 36
+   },
+   "MT_Wolf_Point_29_ENE": {
+    "wet": 41.0952892796807,
+    "dry": 40.002797484160254,
+    "wet_minus_dry": 1.092491795520445,
+    "luck_allows": 8.036882447215465,
+    "luck_sd": 4.349700043019241,
+    "moves": false,
+    "luck_allows_whole_years": 10.52895503739721,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -1.263281445168289,
+    "uniform_ground_reads": 43.22546973888546,
+    "moisture_wet": 0.23535851357480847,
+    "moisture_dry": 0.17498215676597503,
+    "windows": 20
+   },
+   "MT_Wolf_Point_34_NE": {
+    "wet": 39.36744914876514,
+    "dry": 42.9054175791966,
+    "wet_minus_dry": -3.5379684304314623,
+    "luck_allows": 6.040257638144054,
+    "luck_sd": 3.0438551403926986,
+    "moves": false,
+    "luck_allows_whole_years": 5.2434616237524105,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -0.7752957474416249,
+    "uniform_ground_reads": 44.41296445609069,
+    "moisture_wet": 0.16676742494937796,
+    "moisture_dry": 0.12769123587725836,
+    "windows": 20
+   },
+   "NC_Asheville_13_S": {
+    "wet": 44.76868495702866,
+    "dry": 43.366167386583584,
+    "wet_minus_dry": 1.4025175704450774,
+    "luck_allows": 1.7645734992467759,
+    "luck_sd": 0.8923430768556331,
+    "moves": false,
+    "luck_allows_whole_years": 1.99763812972431,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -0.0427655811577381,
+    "uniform_ground_reads": 42.54229376226103,
+    "moisture_wet": 0.3365114370333247,
+    "moisture_dry": 0.2997465704630197,
+    "windows": 110
+   },
+   "NC_Asheville_8_SSW": {
+    "wet": 43.62118300884799,
+    "dry": 42.5297770163625,
+    "wet_minus_dry": 1.091405992485491,
+    "luck_allows": 2.6387348238167503,
+    "luck_sd": 1.3689902932286468,
+    "moves": false,
+    "luck_allows_whole_years": 2.5295429047934164,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -0.14212264487502324,
+    "uniform_ground_reads": 43.251154349886875,
+    "moisture_wet": 0.338588380297269,
+    "moisture_dry": 0.2830125899650048,
+    "windows": 80
+   },
+   "NC_Durham_11_W": {
+    "wet": 41.72729740497438,
+    "dry": 32.66110231040878,
+    "wet_minus_dry": 9.0661950945656,
+    "luck_allows": 4.932080114023299,
+    "luck_sd": 2.577622804078018,
+    "moves": true,
+    "luck_allows_whole_years": 10.182727083105418,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.6946700732739828,
+    "uniform_ground_reads": 44.00108584027676,
+    "moisture_wet": 0.36575886898056315,
+    "moisture_dry": 0.32365301537053653,
+    "windows": 84
+   },
+   "ND_Northgate_5_ESE": {
+    "wet": 39.55611153417064,
+    "dry": 40.85353950334591,
+    "wet_minus_dry": -1.297427969175267,
+    "luck_allows": 4.408015972461978,
+    "luck_sd": 2.281160833425352,
+    "moves": false,
+    "luck_allows_whole_years": 5.400560480938793,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -0.7145649897896575,
+    "uniform_ground_reads": 42.94076689481771,
+    "moisture_wet": 0.22576283457731847,
+    "moisture_dry": 0.16875024948053366,
+    "windows": 24
+   },
+   "NE_Lincoln_11_SW": {
+    "wet": 38.93197890471275,
+    "dry": 38.67374845619443,
+    "wet_minus_dry": 0.25823044851831867,
+    "luck_allows": 3.1312693661574995,
+    "luck_sd": 1.601687687156928,
+    "moves": false,
+    "luck_allows_whole_years": 2.5343764399288133,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -1.1789953681587946,
+    "uniform_ground_reads": 43.5616846718747,
+    "moisture_wet": 0.3067391147299908,
+    "moisture_dry": 0.23685663453373476,
+    "windows": 34
+   },
+   "NE_Whitman_5_ENE": {
+    "wet": 36.83259057998134,
+    "dry": 39.97097830982242,
+    "wet_minus_dry": -3.138387729841078,
+    "luck_allows": 3.511183727166707,
+    "luck_sd": 1.7907148750372062,
+    "moves": false,
+    "luck_allows_whole_years": 5.307370905075345,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -0.7792797074826368,
+    "uniform_ground_reads": 42.44770273637836,
+    "moisture_wet": 0.08037488615844343,
+    "moisture_dry": 0.059730778769841265,
+    "windows": 42
+   },
+   "NM_Las_Cruces_20_N": {
+    "wet": 42.02160437958554,
+    "dry": 41.66170676806935,
+    "wet_minus_dry": 0.35989761151618893,
+    "luck_allows": 1.4687536024513275,
+    "luck_sd": 0.7496772433857058,
+    "moves": false,
+    "luck_allows_whole_years": 1.5989536107148012,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -0.10064375821583127,
+    "uniform_ground_reads": 43.56382023866858,
+    "moisture_wet": 0.10919136304251031,
+    "moisture_dry": 0.08935034097300339,
+    "windows": 112
+   },
+   "NM_Los_Alamos_13_W": {
+    "wet": 25.092339336418206,
+    "dry": 28.12616697005577,
+    "wet_minus_dry": -3.0338276336375642,
+    "luck_allows": 6.912684309183409,
+    "luck_sd": 3.512867098088731,
+    "moves": false,
+    "luck_allows_whole_years": 8.942502853376409,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -1.1932505176885684,
+    "uniform_ground_reads": 44.501513538618845,
+    "moisture_wet": 0.24710416666666665,
+    "moisture_dry": 0.17167080993971015,
+    "windows": 36
+   },
+   "NM_Socorro_20_N": {
+    "wet": 42.68212688205591,
+    "dry": 42.18740256750127,
+    "wet_minus_dry": 0.49472431455463806,
+    "luck_allows": 2.1616211769904607,
+    "luck_sd": 1.1211299321751984,
+    "moves": false,
+    "luck_allows_whole_years": 2.175806420884856,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.04254315984985624,
+    "uniform_ground_reads": 43.854850856467635,
+    "moisture_wet": 0.07968832277312991,
+    "moisture_dry": 0.0654759862170549,
+    "windows": 96
+   },
+   "NV_Mercury_3_SSW": {
+    "wet": 41.656217775027955,
+    "dry": 41.018013789187854,
+    "wet_minus_dry": 0.6382039858401001,
+    "luck_allows": 2.7366758972617387,
+    "luck_sd": 1.4226116909780593,
+    "moves": false,
+    "luck_allows_whole_years": 3.3277539070033892,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.09676357458865681,
+    "uniform_ground_reads": 44.014588084928064,
+    "moisture_wet": 0.057514595971262523,
+    "moisture_dry": 0.039584765133790674,
+    "windows": 98
+   },
+   "NY_Ithaca_13_E": {
+    "wet": 44.15646524432231,
+    "dry": 44.37601032460735,
+    "wet_minus_dry": -0.2195450802850374,
+    "luck_allows": 2.388688441846525,
+    "luck_sd": 1.2229550714681174,
+    "moves": false,
+    "luck_allows_whole_years": 2.4912006776987567,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -1.373642140416905,
+    "uniform_ground_reads": 43.63780927221936,
+    "moisture_wet": 0.3122040867623402,
+    "moisture_dry": 0.24879923917930397,
+    "windows": 54
+   },
+   "NY_Millbrook_3_W": {
+    "wet": 46.96016781239502,
+    "dry": 44.80771515226598,
+    "wet_minus_dry": 2.1524526601290432,
+    "luck_allows": 3.8327745406991047,
+    "luck_sd": 1.9770643615425925,
+    "moves": false,
+    "luck_allows_whole_years": 4.473133880604832,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.39917422088962695,
+    "uniform_ground_reads": 42.879809535916095,
+    "moisture_wet": 0.174530682762655,
+    "moisture_dry": 0.1309253854326722,
+    "windows": 40
+   },
+   "OK_Goodwell_2_SE": {
+    "wet": 45.24687070361327,
+    "dry": 42.53069097874068,
+    "wet_minus_dry": 2.716179724872589,
+    "luck_allows": 1.9750908220269923,
+    "luck_sd": 1.0122461806123886,
+    "moves": true,
+    "luck_allows_whole_years": 2.887834870709256,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.5632259190969506,
+    "uniform_ground_reads": 43.34898696149285,
+    "moisture_wet": 0.2758116775116652,
+    "moisture_dry": 0.19858895670810245,
+    "windows": 108
+   },
+   "OK_Stillwater_2_W": {
+    "wet": 28.747076256720394,
+    "dry": 40.92747525164295,
+    "wet_minus_dry": -12.180398994922559,
+    "luck_allows": 12.63386996369237,
+    "luck_sd": 8.174137036632551,
+    "moves": false,
+    "luck_allows_whole_years": 13.710677669623115,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.5049997507088122,
+    "uniform_ground_reads": 43.47751493040677,
+    "moisture_wet": 0.42539796882346675,
+    "moisture_dry": 0.39031008037073134,
+    "windows": 98
+   },
+   "OK_Stillwater_5_WNW": {
+    "wet": 41.94129276819135,
+    "dry": 42.47132596291695,
+    "wet_minus_dry": -0.530033194725597,
+    "luck_allows": 1.9720539201001426,
+    "luck_sd": 1.0014898456854222,
+    "moves": false,
+    "luck_allows_whole_years": 2.778542062339462,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -0.521226280516629,
+    "uniform_ground_reads": 43.816276619573244,
+    "moisture_wet": 0.3284449042591267,
+    "moisture_dry": 0.24192492841803864,
+    "windows": 110
+   },
+   "OR_Corvallis_10_SSW": {
+    "wet": 41.349436200389334,
+    "dry": 41.52733851641802,
+    "wet_minus_dry": -0.17790231602868545,
+    "luck_allows": 3.1645387050448286,
+    "luck_sd": 1.626159717345091,
+    "moves": false,
+    "luck_allows_whole_years": 0.8649540507600193,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.07242394635763105,
+    "uniform_ground_reads": 42.30219591157405,
+    "moisture_wet": 0.4144518764148622,
+    "moisture_dry": 0.38804712821061965,
+    "windows": 48
+   },
+   "OR_John_Day_35_WNW": {
+    "wet": 8.173935885003054,
+    "dry": 13.039943721729294,
+    "wet_minus_dry": -4.86600783672624,
+    "luck_allows": 22.56494728626548,
+    "luck_sd": 11.536524983782542,
+    "moves": false,
+    "luck_allows_whole_years": 25.055289767088897,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.36168123418541853,
+    "uniform_ground_reads": 43.74888384895989,
+    "moisture_wet": 0.13329998697313572,
+    "moisture_dry": 0.10433731195696125,
+    "windows": 68
+   },
+   "OR_Riley_10_WSW": {
+    "wet": 37.351822776385724,
+    "dry": 37.72763531658052,
+    "wet_minus_dry": -0.3758125401947936,
+    "luck_allows": 2.9029729811387104,
+    "luck_sd": 1.4783503798617266,
+    "moves": false,
+    "luck_allows_whole_years": 2.622962815453683,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -0.40632700095600427,
+    "uniform_ground_reads": 43.30543335120544,
+    "moisture_wet": 0.15823013533464567,
+    "moisture_dry": 0.12827624917979003,
+    "windows": 50
+   },
+   "PA_Avondale_2_N": {
+    "wet": 42.831302182058906,
+    "dry": 45.33129300579164,
+    "wet_minus_dry": -2.4999908237327375,
+    "luck_allows": 3.1109991885172037,
+    "luck_sd": 1.5882069963818701,
+    "moves": false,
+    "luck_allows_whole_years": 1.9634182342877537,
+    "moves_whole_years": true,
+    "uniform_ground_wet_minus_dry": -1.942016708001006,
+    "uniform_ground_reads": 42.973020419193546,
+    "moisture_wet": 0.30709500964062186,
+    "moisture_dry": 0.2605695216868925,
+    "windows": 52
+   },
+   "RI_Kingston_1_NW": {
+    "wet": 42.6274329984588,
+    "dry": 43.34827384363868,
+    "wet_minus_dry": -0.7208408451798789,
+    "luck_allows": 3.3842404685494483,
+    "luck_sd": 1.7048735477269126,
+    "moves": false,
+    "luck_allows_whole_years": 3.7395107165106096,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.3985106260657787,
+    "uniform_ground_reads": 43.29320854666537,
+    "moisture_wet": 0.22171921534193306,
+    "moisture_dry": 0.18099915586408555,
+    "windows": 70
+   },
+   "RI_Kingston_1_W": {
+    "wet": 44.780549725217256,
+    "dry": 41.52873342690679,
+    "wet_minus_dry": 3.251816298310466,
+    "luck_allows": 3.6144265951502006,
+    "luck_sd": 1.8935565581574667,
+    "moves": false,
+    "luck_allows_whole_years": 3.852974873035898,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.2911392205562393,
+    "uniform_ground_reads": 43.120591661383614,
+    "moisture_wet": 0.15627323058164427,
+    "moisture_dry": 0.1114092820940756,
+    "windows": 52
+   },
+   "SC_McClellanville_7_NE": {
+    "wet": 42.85476725988685,
+    "dry": 41.38920245962326,
+    "wet_minus_dry": 1.4655648002635857,
+    "luck_allows": 2.0443627913011673,
+    "luck_sd": 1.072372393679964,
+    "moves": false,
+    "luck_allows_whole_years": 2.091885255384653,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -0.2582075971832509,
+    "uniform_ground_reads": 43.07589169561989,
+    "moisture_wet": 0.3126512794849977,
+    "moisture_dry": 0.23903585502809355,
+    "windows": 82
+   },
+   "SD_Aberdeen_35_WNW": {
+    "wet": 39.419049362079285,
+    "dry": 38.92311715515008,
+    "wet_minus_dry": 0.49593220692920426,
+    "luck_allows": 3.6531817831488365,
+    "luck_sd": 1.9053329071113745,
+    "moves": false,
+    "luck_allows_whole_years": 3.5978798379701407,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -0.6249931127413006,
+    "uniform_ground_reads": 41.270970037767796,
+    "moisture_wet": 0.21820047412693205,
+    "moisture_dry": 0.17250386523950131,
+    "windows": 36
+   },
+   "SD_Buffalo_13_ESE": {
+    "wet": 41.73265830498581,
+    "dry": 41.608930992123355,
+    "wet_minus_dry": 0.12372731286245653,
+    "luck_allows": 2.2851583470787404,
+    "luck_sd": 1.1822021410152146,
+    "moves": false,
+    "luck_allows_whole_years": 2.3300207048173505,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.6071977923961143,
+    "uniform_ground_reads": 42.34554843203286,
+    "moisture_wet": 0.25481363677558244,
+    "moisture_dry": 0.19190085142351998,
+    "windows": 36
+   },
+   "SD_Pierre_24_S": {
+    "wet": 42.12648771290753,
+    "dry": 37.84284203420526,
+    "wet_minus_dry": 4.283645678702271,
+    "luck_allows": 6.623428436068975,
+    "luck_sd": 3.434291931148066,
+    "moves": false,
+    "luck_allows_whole_years": 9.466972443634859,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -1.2861033601202223,
+    "uniform_ground_reads": 42.23105919233928,
+    "moisture_wet": 0.4408310516583155,
+    "moisture_dry": 0.31695401884246005,
+    "windows": 44
+   },
+   "SD_Sioux_Falls_14_NNE": {
+    "wet": 39.548232979946185,
+    "dry": 41.62428769619617,
+    "wet_minus_dry": -2.0760547162499847,
+    "luck_allows": 3.0465933550345534,
+    "luck_sd": 1.5723386968551694,
+    "moves": false,
+    "luck_allows_whole_years": 3.561045945698204,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -0.7062804807704168,
+    "uniform_ground_reads": 44.29982678485857,
+    "moisture_wet": 0.417431510935285,
+    "moisture_dry": 0.2943685728859088,
+    "windows": 32
+   },
+   "TN_Crossville_7_NW": {
+    "wet": 37.724582431330184,
+    "dry": 38.58034428313283,
+    "wet_minus_dry": -0.8557618518026473,
+    "luck_allows": 2.9773872530295495,
+    "luck_sd": 1.551609045087816,
+    "moves": false,
+    "luck_allows_whole_years": 3.3695350431017346,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.014681259844898875,
+    "uniform_ground_reads": 44.51710776705116,
+    "moisture_wet": 0.41764946201277897,
+    "moisture_dry": 0.37964774559895154,
+    "windows": 32
+   },
+   "TX_Bronte_11_NNE": {
+    "wet": 45.44502585614223,
+    "dry": 43.96230548373843,
+    "wet_minus_dry": 1.4827203724037972,
+    "luck_allows": 2.081298623535658,
+    "luck_sd": 1.0762066847829659,
+    "moves": false,
+    "luck_allows_whole_years": 2.13298212784901,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.3639386517596179,
+    "uniform_ground_reads": 43.96299739113687,
+    "moisture_wet": 0.19269392415816813,
+    "moisture_dry": 0.13208446537706456,
+    "windows": 104
+   },
+   "TX_Monahans_6_ENE": {
+    "wet": 40.52229523371459,
+    "dry": 42.66922945218501,
+    "wet_minus_dry": -2.1469342184704203,
+    "luck_allows": 3.7464162733582205,
+    "luck_sd": 1.9548246680888892,
+    "moves": false,
+    "luck_allows_whole_years": 5.131286317298404,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.6861042440354979,
+    "uniform_ground_reads": 44.07167182940985,
+    "moisture_wet": 0.04439595625220755,
+    "moisture_dry": 0.031047402333110485,
+    "windows": 106
+   },
+   "TX_Muleshoe_19_S": {
+    "wet": 39.280053951420754,
+    "dry": 39.218647559204236,
+    "wet_minus_dry": 0.06140639221651867,
+    "luck_allows": 2.20986131806578,
+    "luck_sd": 1.1275689336138919,
+    "moves": false,
+    "luck_allows_whole_years": 2.32683016005884,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -0.28170703928424246,
+    "uniform_ground_reads": 43.068152393357664,
+    "moisture_wet": 0.18602590536265526,
+    "moisture_dry": 0.13153791537776527,
+    "windows": 70
+   },
+   "TX_Palestine_6_WNW": {
+    "wet": 43.64132337130766,
+    "dry": 40.65370801601976,
+    "wet_minus_dry": 2.9876153552878932,
+    "luck_allows": 1.7235565728813402,
+    "luck_sd": 0.8961104585068869,
+    "moves": true,
+    "luck_allows_whole_years": 1.5932345833020136,
+    "moves_whole_years": true,
+    "uniform_ground_wet_minus_dry": 1.8495547173474876,
+    "uniform_ground_reads": 43.63875178304021,
+    "moisture_wet": 0.32169505702779133,
+    "moisture_dry": 0.2632299046523767,
+    "windows": 52
+   },
+   "UT_Brigham_City_28_WNW": {
+    "wet": 38.16534004044197,
+    "dry": 45.46969226483902,
+    "wet_minus_dry": -7.30435222439705,
+    "luck_allows": 7.901320063397409,
+    "luck_sd": 4.152115197468194,
+    "moves": false,
+    "luck_allows_whole_years": 9.369643516061188,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -2.4444166561021845,
+    "uniform_ground_reads": 41.4089524764298,
+    "moisture_wet": 0.3064197828229424,
+    "moisture_dry": 0.27676163335797355,
+    "windows": 26
+   },
+   "VA_Cape_Charles_5_ENE": {
+    "wet": 47.265424364137075,
+    "dry": 47.302975641556664,
+    "wet_minus_dry": -0.0375512774195883,
+    "luck_allows": 1.7479508231907366,
+    "luck_sd": 0.8977536086540302,
+    "moves": false,
+    "luck_allows_whole_years": 1.6170232185023181,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.33748017606330905,
+    "uniform_ground_reads": 43.739897392365336,
+    "moisture_wet": 0.19667715394972596,
+    "moisture_dry": 0.17044848291916442,
+    "windows": 102
+   },
+   "WA_Darrington_21_NNE": {
+    "wet": 46.87511760837248,
+    "dry": 42.0384451649429,
+    "wet_minus_dry": 4.836672443429578,
+    "luck_allows": 9.80750478499682,
+    "luck_sd": 5.1472812879210545,
+    "moves": false,
+    "luck_allows_whole_years": 5.239628621708939,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.09644790444429674,
+    "uniform_ground_reads": 43.61279489873465,
+    "moisture_wet": 0.1638306913601132,
+    "moisture_dry": 0.12177729226286096,
+    "windows": 64
+   },
+   "WA_Spokane_17_SSW": {
+    "wet": 39.30767147437889,
+    "dry": 36.322805323298596,
+    "wet_minus_dry": 2.984866151080297,
+    "luck_allows": 3.5888168595107843,
+    "luck_sd": 1.8737224183042853,
+    "moves": false,
+    "luck_allows_whole_years": 3.5368475071081567,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.16499648538971456,
+    "uniform_ground_reads": 43.33449952000166,
+    "moisture_wet": 0.12026330543613394,
+    "moisture_dry": 0.08219712267235812,
+    "windows": 44
+   },
+   "WI_Necedah_5_WNW": {
+    "wet": 41.37627281592844,
+    "dry": 38.60543919653377,
+    "wet_minus_dry": 2.770833619394665,
+    "luck_allows": 6.076347596255112,
+    "luck_sd": 3.1214914689859428,
+    "moves": false,
+    "luck_allows_whole_years": 8.886161359492824,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.9368414666781248,
+    "uniform_ground_reads": 44.28833824578952,
+    "moisture_wet": 0.05985899625598271,
+    "moisture_dry": 0.05012053713169926,
+    "windows": 34
+   },
+   "WV_Elkins_21_ENE": {
+    "wet": 45.03068802365503,
+    "dry": 43.65421090707989,
+    "wet_minus_dry": 1.3764771165751384,
+    "luck_allows": 2.195198431966421,
+    "luck_sd": 1.1424456262478055,
+    "moves": false,
+    "luck_allows_whole_years": 1.3824000463334591,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.854071327320689,
+    "uniform_ground_reads": 43.374734410505795,
+    "moisture_wet": 0.385673137395754,
+    "moisture_dry": 0.37355527412843775,
+    "windows": 92
+   },
+   "WY_Sundance_8_NNW": {
+    "wet": 40.203940810846866,
+    "dry": 42.07650446365181,
+    "wet_minus_dry": -1.872563652804942,
+    "luck_allows": 3.228861579598671,
+    "luck_sd": 1.6852596328918887,
+    "moves": false,
+    "luck_allows_whole_years": 2.697374769409514,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -0.47623475882563326,
+    "uniform_ground_reads": 42.18026724202585,
+    "moisture_wet": 0.3468583196631671,
+    "moisture_dry": 0.26914109388670165,
+    "windows": 30
+   }
+  }
+ },
+ "angles": {
+  "AK_Kenai_29_ENE": [
+   20.735984237161343,
+   14.858982889599426
+  ],
+  "AL_Gadsden_19_N": [
+   39.75626333328873,
+   36.413803829299475
+  ],
+  "AL_Selma_13_WNW": [
+   41.12966950185325,
+   43.17499662626164
+  ],
+  "AR_Batesville_8_WNW": [
+   42.47001979841342,
+   40.31523991880606
+  ],
+  "AZ_Elgin_5_S": [
+   39.01892462382773,
+   44.58758566230347
+  ],
+  "CA_Bodega_6_WSW": [
+   41.51854535087375,
+   39.690831390846164
+  ],
+  "CA_Santa_Barbara_11_W": [
+   42.715091367250956,
+   36.994149188982355
+  ],
+  "CA_Yosemite_Village_12_W": [
+   40.223690454708745,
+   37.60705134834971
+  ],
+  "CO_Cortez_8_SE": [
+   40.99984405701591,
+   43.062128765590636
+  ],
+  "CO_Dinosaur_2_E": [
+   41.4762369359204,
+   40.22511176060764
+  ],
+  "CO_La_Junta_17_WSW": [
+   42.501060504142025,
+   40.2543132097772
+  ],
+  "CO_Montrose_11_ENE": [
+   33.96805794588919,
+   39.93622972120454
+  ],
+  "CO_Nunn_7_NNE": [
+   42.572207512157945,
+   43.12864300210348
+  ],
+  "GA_Brunswick_23_S": [
+   42.574601279656974,
+   38.662582070382754
+  ],
+  "GA_Newton_11_SW": [
+   44.38454138307152,
+   42.50031762974714
+  ],
+  "GA_Newton_8_W": [
+   42.97022781509479,
+   39.65922837728352
+  ],
+  "IA_Des_Moines_17_E": [
+   42.61015614885592,
+   39.88707807185951
+  ],
+  "IN_Bedford_5_WNW": [
+   41.458513352825676,
+   40.613063960640446
+  ],
+  "KS_Oakley_19_SSW": [
+   43.96444433507078,
+   44.13922445597222
+  ],
+  "KY_Versailles_3_NNW": [
+   41.14452041944486,
+   43.50715299999708
+  ],
+  "LA_Lafayette_13_SE": [
+   35.68637212384312,
+   37.33308956382231
+  ],
+  "ME_Limestone_4_NNW": [
+   40.38071883155179,
+   40.207114982152724
+  ],
+  "MI_Chatham_1_SE": [
+   35.55710751708379,
+   33.02553704520563
+  ],
+  "MI_Gaylord_9_SSW": [
+   42.40935838815098,
+   43.40732761399719
+  ],
+  "MN_Goodridge_12_NNW": [
+   40.5332588802748,
+   39.94206756663938
+  ],
+  "MN_Sandstone_6_W": [
+   40.38034839130848,
+   44.5733738758238
+  ],
+  "MO_Joplin_24_N": [
+   39.75338728070274,
+   40.505492670249524
+  ],
+  "MO_Salem_10_W": [
+   39.182624539668595,
+   40.201195531720394
+  ],
+  "MT_Lewistown_42_WSW": [
+   38.616289470223705,
+   39.14914967671499
+  ],
+  "MT_Wolf_Point_29_ENE": [
+   41.0952892796807,
+   40.002797484160254
+  ],
+  "MT_Wolf_Point_34_NE": [
+   39.36744914876514,
+   42.9054175791966
+  ],
+  "NC_Asheville_13_S": [
+   44.76868495702866,
+   43.366167386583584
+  ],
+  "NC_Asheville_8_SSW": [
+   43.62118300884799,
+   42.5297770163625
+  ],
+  "NC_Durham_11_W": [
+   41.72729740497438,
+   32.66110231040878
+  ],
+  "ND_Northgate_5_ESE": [
+   39.55611153417064,
+   40.85353950334591
+  ],
+  "NE_Lincoln_11_SW": [
+   38.93197890471275,
+   38.67374845619443
+  ],
+  "NE_Whitman_5_ENE": [
+   36.83259057998134,
+   39.97097830982242
+  ],
+  "NM_Las_Cruces_20_N": [
+   42.02160437958554,
+   41.66170676806935
+  ],
+  "NM_Los_Alamos_13_W": [
+   25.092339336418206,
+   28.12616697005577
+  ],
+  "NM_Socorro_20_N": [
+   42.68212688205591,
+   42.18740256750127
+  ],
+  "NV_Mercury_3_SSW": [
+   41.656217775027955,
+   41.018013789187854
+  ],
+  "NY_Ithaca_13_E": [
+   44.15646524432231,
+   44.37601032460735
+  ],
+  "NY_Millbrook_3_W": [
+   46.96016781239502,
+   44.80771515226598
+  ],
+  "OK_Goodwell_2_SE": [
+   45.24687070361327,
+   42.53069097874068
+  ],
+  "OK_Stillwater_2_W": [
+   28.747076256720394,
+   40.92747525164295
+  ],
+  "OK_Stillwater_5_WNW": [
+   41.94129276819135,
+   42.47132596291695
+  ],
+  "OR_Corvallis_10_SSW": [
+   41.349436200389334,
+   41.52733851641802
+  ],
+  "OR_John_Day_35_WNW": [
+   8.173935885003054,
+   13.039943721729294
+  ],
+  "OR_Riley_10_WSW": [
+   37.351822776385724,
+   37.72763531658052
+  ],
+  "PA_Avondale_2_N": [
+   42.831302182058906,
+   45.33129300579164
+  ],
+  "RI_Kingston_1_NW": [
+   42.6274329984588,
+   43.34827384363868
+  ],
+  "RI_Kingston_1_W": [
+   44.780549725217256,
+   41.52873342690679
+  ],
+  "SC_McClellanville_7_NE": [
+   42.85476725988685,
+   41.38920245962326
+  ],
+  "SD_Aberdeen_35_WNW": [
+   39.419049362079285,
+   38.92311715515008
+  ],
+  "SD_Buffalo_13_ESE": [
+   41.73265830498581,
+   41.608930992123355
+  ],
+  "SD_Pierre_24_S": [
+   42.12648771290753,
+   37.84284203420526
+  ],
+  "SD_Sioux_Falls_14_NNE": [
+   39.548232979946185,
+   41.62428769619617
+  ],
+  "TN_Crossville_7_NW": [
+   37.724582431330184,
+   38.58034428313283
+  ],
+  "TX_Bronte_11_NNE": [
+   45.44502585614223,
+   43.96230548373843
+  ],
+  "TX_Monahans_6_ENE": [
+   40.52229523371459,
+   42.66922945218501
+  ],
+  "TX_Muleshoe_19_S": [
+   39.280053951420754,
+   39.218647559204236
+  ],
+  "TX_Palestine_6_WNW": [
+   43.64132337130766,
+   40.65370801601976
+  ],
+  "UT_Brigham_City_28_WNW": [
+   38.16534004044197,
+   45.46969226483902
+  ],
+  "VA_Cape_Charles_5_ENE": [
+   47.265424364137075,
+   47.302975641556664
+  ],
+  "WA_Darrington_21_NNE": [
+   46.87511760837248,
+   42.0384451649429
+  ],
+  "WA_Spokane_17_SSW": [
+   39.30767147437889,
+   36.322805323298596
+  ],
+  "WI_Necedah_5_WNW": [
+   41.37627281592844,
+   38.60543919653377
+  ],
+  "WV_Elkins_21_ENE": [
+   45.03068802365503,
+   43.65421090707989
+  ],
+  "WY_Sundance_8_NNW": [
+   40.203940810846866,
+   42.07650446365181
+  ]
+ },
+ "human_interest": null,
+ "ai_interest": null,
+ "compressibility": {
+  "definition": "stations by name: m the angle moves, . it does not",
+  "n": 69,
+  "phrases": 9,
+  "zlib_ratio": 0.36231884057971014
+ },
+ "nature_match": null,
+ "divergence_note": null
+}

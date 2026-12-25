@@ -1,0 +1,225 @@
+{
+ "params": {
+  "source": "NOAA USCRN daily01, CRND0103, 2014-2023, fetched 2026-12-25; not in this repo",
+  "small": true,
+  "seed": 0
+ },
+ "outputs": {
+  "bound": {
+   "window_days": 128,
+   "every_days": 32,
+   "periods_days": [
+    21.333333333333332,
+    64.0
+   ],
+   "random_splits": 2000,
+   "sampling": "every qualifying window"
+  },
+  "summary": {
+   "places": 9,
+   "moves": 1,
+   "moves_expected_by_luck": 0.45,
+   "as_many_by_luck": 0.3697505902753905,
+   "moves_whole_years": 0,
+   "as_many_by_luck_whole_years": 0.9999999999999996,
+   "wetter_toward_0": 3,
+   "wetter_toward_90": 6,
+   "movers_toward_0": 0,
+   "movers_toward_90": 1,
+   "middle_wet_minus_dry": 1.8842237533243846,
+   "middle_drawn_again_5_95": [
+    -0.0375512774195883,
+    3.310999437811269
+   ],
+   "middle_size_of_change": 1.8842237533243846,
+   "smallest_change_luck_would_not_give_middle": 3.1645387050448286,
+   "uniform_ground_reads_middle": 43.282589067660865,
+   "uniform_ground_largest_wet_minus_dry": 2.377873027383643
+  },
+  "stations": {
+   "AK_Kenai_29_ENE": {
+    "wet": 20.735984237161343,
+    "dry": 14.858982889599426,
+    "wet_minus_dry": 5.877001347561917,
+    "luck_allows": 10.299994034212133,
+    "luck_sd": 5.4023538790011045,
+    "moves": false,
+    "luck_allows_whole_years": 12.36250149679339,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -0.35021599578250573,
+    "uniform_ground_reads": 38.49775345371581,
+    "moisture_wet": 0.23894969622640064,
+    "moisture_dry": 0.21556528871391076,
+    "windows": 16
+   },
+   "GA_Newton_11_SW": {
+    "wet": 44.38454138307152,
+    "dry": 42.50031762974714,
+    "wet_minus_dry": 1.8842237533243846,
+    "luck_allows": 2.0564878510980953,
+    "luck_sd": 1.021627412356565,
+    "moves": false,
+    "luck_allows_whole_years": 1.985613946118969,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.091149603793383,
+    "uniform_ground_reads": 43.878695736024916,
+    "moisture_wet": 0.26092906414041994,
+    "moisture_dry": 0.2151819841937516,
+    "windows": 90
+   },
+   "GA_Newton_8_W": {
+    "wet": 42.97022781509479,
+    "dry": 39.65922837728352,
+    "wet_minus_dry": 3.310999437811269,
+    "luck_allows": 2.9904122604749257,
+    "luck_sd": 1.5138015129255955,
+    "moves": true,
+    "luck_allows_whole_years": 4.193911736909177,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.31167847782514,
+    "uniform_ground_reads": 43.282589067660865,
+    "moisture_wet": 0.1588673586239683,
+    "moisture_dry": 0.14085877274778108,
+    "windows": 60
+   },
+   "KS_Oakley_19_SSW": {
+    "wet": 43.96444433507078,
+    "dry": 44.13922445597222,
+    "wet_minus_dry": -0.17478012090143835,
+    "luck_allows": 3.369822656607332,
+    "luck_sd": 1.9469215669183497,
+    "moves": false,
+    "luck_allows_whole_years": 2.7381751260849256,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": -1.0292381526250765,
+    "uniform_ground_reads": 42.479509846273885,
+    "moisture_wet": 0.2910066956474191,
+    "moisture_dry": 0.2496693480809776,
+    "windows": 30
+   },
+   "MN_Goodridge_12_NNW": {
+    "wet": 40.5332588802748,
+    "dry": 39.94206756663938,
+    "wet_minus_dry": 0.5911913136354201,
+    "luck_allows": 2.9460851635391423,
+    "luck_sd": 1.539329572574347,
+    "moves": false,
+    "luck_allows_whole_years": 2.9894612780227523,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 2.377873027383643,
+    "uniform_ground_reads": 42.90655196246817,
+    "moisture_wet": 0.431852563347126,
+    "moisture_dry": 0.3442375290801718,
+    "windows": 22
+   },
+   "OR_Corvallis_10_SSW": {
+    "wet": 41.349436200389334,
+    "dry": 41.52733851641802,
+    "wet_minus_dry": -0.17790231602868545,
+    "luck_allows": 3.1645387050448286,
+    "luck_sd": 1.626159717345091,
+    "moves": false,
+    "luck_allows_whole_years": 0.8649540507600193,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.07242394635763105,
+    "uniform_ground_reads": 42.30219591157405,
+    "moisture_wet": 0.4144518764148622,
+    "moisture_dry": 0.38804712821061965,
+    "windows": 48
+   },
+   "VA_Cape_Charles_5_ENE": {
+    "wet": 47.265424364137075,
+    "dry": 47.302975641556664,
+    "wet_minus_dry": -0.0375512774195883,
+    "luck_allows": 1.7479508231907366,
+    "luck_sd": 0.8977536086540302,
+    "moves": false,
+    "luck_allows_whole_years": 1.6170232185023181,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.33748017606330905,
+    "uniform_ground_reads": 43.739897392365336,
+    "moisture_wet": 0.19667715394972596,
+    "moisture_dry": 0.17044848291916442,
+    "windows": 102
+   },
+   "WI_Necedah_5_WNW": {
+    "wet": 41.37627281592844,
+    "dry": 38.60543919653377,
+    "wet_minus_dry": 2.770833619394665,
+    "luck_allows": 6.076347596255112,
+    "luck_sd": 3.1214914689859428,
+    "moves": false,
+    "luck_allows_whole_years": 8.886161359492824,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.9368414666781248,
+    "uniform_ground_reads": 44.28833824578952,
+    "moisture_wet": 0.05985899625598271,
+    "moisture_dry": 0.05012053713169926,
+    "windows": 34
+   },
+   "WA_Darrington_21_NNE": {
+    "wet": 46.87511760837248,
+    "dry": 42.0384451649429,
+    "wet_minus_dry": 4.836672443429578,
+    "luck_allows": 9.80750478499682,
+    "luck_sd": 5.1472812879210545,
+    "moves": false,
+    "luck_allows_whole_years": 5.239628621708939,
+    "moves_whole_years": false,
+    "uniform_ground_wet_minus_dry": 0.09644790444429674,
+    "uniform_ground_reads": 43.61279489873465,
+    "moisture_wet": 0.1638306913601132,
+    "moisture_dry": 0.12177729226286096,
+    "windows": 64
+   }
+  }
+ },
+ "angles": {
+  "AK_Kenai_29_ENE": [
+   20.735984237161343,
+   14.858982889599426
+  ],
+  "GA_Newton_11_SW": [
+   44.38454138307152,
+   42.50031762974714
+  ],
+  "GA_Newton_8_W": [
+   42.97022781509479,
+   39.65922837728352
+  ],
+  "KS_Oakley_19_SSW": [
+   43.96444433507078,
+   44.13922445597222
+  ],
+  "MN_Goodridge_12_NNW": [
+   40.5332588802748,
+   39.94206756663938
+  ],
+  "OR_Corvallis_10_SSW": [
+   41.349436200389334,
+   41.52733851641802
+  ],
+  "VA_Cape_Charles_5_ENE": [
+   47.265424364137075,
+   47.302975641556664
+  ],
+  "WI_Necedah_5_WNW": [
+   41.37627281592844,
+   38.60543919653377
+  ],
+  "WA_Darrington_21_NNE": [
+   46.87511760837248,
+   42.0384451649429
+  ]
+ },
+ "human_interest": null,
+ "ai_interest": null,
+ "compressibility": {
+  "definition": "stations by name: m the angle moves, . it does not",
+  "n": 9,
+  "phrases": 4,
+  "zlib_ratio": 1.4444444444444444
+ },
+ "nature_match": null,
+ "divergence_note": null
+}

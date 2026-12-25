@@ -1,0 +1,25 @@
+
+WI_Necedah_5_WNW
+  even   spreads 1.40 mm2/s  miss on unseen years: 50 cm 0.20 C, 100 cm 0.40 C   
+  flow   spreads 1.66 mm2/s  miss on unseen years: 50 cm 0.18 C, 100 cm 0.34 C   heat carried up 5.0 m a year
+  floor  spreads 1.26 mm2/s  miss on unseen years: 50 cm 0.18 C, 100 cm 0.34 C   floor at 423 cm below the surface, grip 2.81
+
+MN_Goodridge_12_NNW
+  even   spreads 1.22 mm2/s  miss on unseen years: 50 cm 0.31 C, 100 cm 0.30 C   
+  flow   spreads 1.17 mm2/s  miss on unseen years: 50 cm 0.31 C, 100 cm 0.30 C   heat carried down 1.0 m a year
+  floor  spreads 1.38 mm2/s  miss on unseen years: 50 cm 0.30 C, 100 cm 0.29 C   floor at 587 cm below the surface, grip 0.26
+
+MN_Sandstone_6_W
+  even   spreads 1.60 mm2/s  miss on unseen years: 50 cm 0.15 C, 100 cm 0.26 C   
+  flow   spreads 1.51 mm2/s  miss on unseen years: 50 cm 0.15 C, 100 cm 0.26 C   heat carried down 1.5 m a year
+  floor  spreads 1.49 mm2/s  miss on unseen years: 50 cm 0.16 C, 100 cm 0.26 C   floor at 181 cm below the surface, grip 0.91
+
+GA_Newton_8_W
+  even   spreads 1.05 mm2/s  miss on unseen years: 50 cm 0.28 C, 100 cm 0.48 C   
+  flow   spreads 1.08 mm2/s  miss on unseen years: 50 cm 0.27 C, 100 cm 0.47 C   heat carried up 0.7 m a year
+  floor  spreads 1.32 mm2/s  miss on unseen years: 50 cm 0.27 C, 100 cm 0.47 C   floor at 100 cm below the surface, grip 1.18
+
+TX_Edinburg_17_NNE
+  even   spreads 1.20 mm2/s  miss on unseen years: 50 cm 0.44 C, 100 cm 0.65 C   
+  flow   spreads 1.31 mm2/s  miss on unseen years: 50 cm 0.43 C, 100 cm 0.63 C   heat carried up 2.4 m a year
+  floor  spreads 1.04 mm2/s  miss on unseen years: 50 cm 0.40 C, 100 cm 0.60 C   floor at 526 cm below the surface, grip 50.00

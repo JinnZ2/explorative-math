@@ -1,0 +1,5 @@
+1. steady 28; dealt at random 6.9, most in 5000 deals 17
+2. steady places, 6 years or more: 25, first half against second half: correlation 0.70, middle difference 1.3 degrees, spread of places 3.0
+2. all others, 6 years or more: 39, first half against second half: correlation 0.48, middle difference 3.0 degrees, spread of places 7.9
+3. middle lean of all places [44.  44.2 42.7 43.3] | drawn again, 5 to 95: [[42.4, 42.8, 42.2, 42.2], [44.9, 45.4, 43.3, 43.7]]
+   below 45 at all four rhythms: 31  above at all four: 12

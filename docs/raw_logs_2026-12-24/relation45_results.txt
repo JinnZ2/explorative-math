@@ -1,0 +1,7 @@
+i^i = 0.20787957635076193  e^(-pi/2) = 0.20787957635076193  a quarter turn late at 45, size left the same
+sizes one half turn apart at 45: 23.140692632779267  one radius of turn apart: 2.718281828459045  one eighth turn apart: 2.1932800507380152
+whole path into the center from size 1, summed: 1.4142135623672025  sqrt 2 = 1.4142135623730951
+square root of a quarter turn: angle 45.0 two of them: 1j
+stepped ground, half a cycle of lateness, ln(size ratio) = 3.14
+real soil, all 78 stations, yearly rhythm only: ln(size ratio) per half cycle 3.25 (drawn again 5 to 95: 3.16 to 3.44)
+real soil, all 78 stations, all four rhythms, middle of each place: ln(size ratio) per half cycle 3.39 (drawn again 5 to 95: 3.29 to 3.43)
