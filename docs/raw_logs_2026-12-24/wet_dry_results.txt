@@ -1,0 +1,77 @@
+69 places with enough thawed wet and dry windows. moisture, middle: wet half 0.247, dry half 0.202
+lean moves at 8 of 69 (luck gives about 3); wetter leans more toward e at 3, more toward pi at 5
+all places, wet minus dry: middle +0.26 degrees (drawn again 5 to 95: -0.22 to +1.09); toward e at 31, toward pi at 38; middle size of change 1.9, luck alone 1.1
+made-up even ground, same windows: middle +0.01, largest 2.80, reads 43.3 where 45 is true
+bigger wet-dry gap, bigger change? correlation 0.03; size of the step wet against dry, middle -2.2%
+across places: wetter places against lean, correlation 0.15 (69 places)
+
+place                         wet   dry   change  luck would allow  moisture wet/dry
+OK_Stillwater_2_W             28.7  40.9  -12.2    12.3   0.425/0.390 
+UT_Brigham_City_28_WNW        38.2  45.5   -7.3     7.8   0.306/0.277 
+CO_Montrose_11_ENE            34.0  39.9   -6.0     4.3   0.227/0.204  MOVES
+AZ_Elgin_5_S                  39.0  44.6   -5.6     8.4   0.160/0.127 
+OR_John_Day_35_WNW             8.2  13.0   -4.9    22.4   0.133/0.104 
+MN_Sandstone_6_W              40.4  44.6   -4.2     3.3   0.259/0.232  MOVES
+MT_Wolf_Point_34_NE           39.4  42.9   -3.5     6.2   0.167/0.128 
+NE_Whitman_5_ENE              36.8  40.0   -3.1     3.8   0.080/0.060 
+NM_Los_Alamos_13_W            25.1  28.1   -3.0     7.1   0.247/0.172 
+PA_Avondale_2_N               42.8  45.3   -2.5     3.2   0.307/0.261 
+KY_Versailles_3_NNW           41.1  43.5   -2.4     3.1   0.325/0.240 
+TX_Monahans_6_ENE             40.5  42.7   -2.1     3.6   0.044/0.031 
+SD_Sioux_Falls_14_NNE         39.5  41.6   -2.1     3.2   0.417/0.294 
+CO_Cortez_8_SE                41.0  43.1   -2.1     2.2   0.185/0.159 
+AL_Selma_13_WNW               41.1  43.2   -2.0     2.0   0.548/0.511  MOVES
+WY_Sundance_8_NNW             40.2  42.1   -1.9     3.2   0.347/0.269 
+LA_Lafayette_13_SE            35.7  37.3   -1.6     3.0   0.393/0.352 
+ND_Northgate_5_ESE            39.6  40.9   -1.3     4.4   0.226/0.169 
+MO_Salem_10_W                 39.2  40.2   -1.0     2.0   0.292/0.245 
+MI_Gaylord_9_SSW              42.4  43.4   -1.0     3.4   0.132/0.106 
+TN_Crossville_7_NW            37.7  38.6   -0.9     3.1   0.418/0.380 
+MO_Joplin_24_N                39.8  40.5   -0.8     1.6   0.470/0.392 
+RI_Kingston_1_NW              42.6  43.3   -0.7     3.4   0.222/0.181 
+CO_Nunn_7_NNE                 42.6  43.1   -0.6     1.9   0.093/0.085 
+MT_Lewistown_42_WSW           38.6  39.1   -0.5     2.6   0.220/0.185 
+OK_Stillwater_5_WNW           41.9  42.5   -0.5     1.9   0.328/0.242 
+OR_Riley_10_WSW               37.4  37.7   -0.4     2.8   0.158/0.128 
+NY_Ithaca_13_E                44.2  44.4   -0.2     2.5   0.312/0.249 
+OR_Corvallis_10_SSW           41.3  41.5   -0.2     3.3   0.414/0.388 
+KS_Oakley_19_SSW              44.0  44.1   -0.2     3.4   0.291/0.250 
+VA_Cape_Charles_5_ENE         47.3  47.3   -0.0     1.7   0.197/0.170 
+TX_Muleshoe_19_S              39.3  39.2   +0.1     2.0   0.186/0.132 
+SD_Buffalo_13_ESE             41.7  41.6   +0.1     2.3   0.255/0.192 
+ME_Limestone_4_NNW            40.4  40.2   +0.2     3.2   0.247/0.202 
+NE_Lincoln_11_SW              38.9  38.7   +0.3     3.3   0.307/0.237 
+NM_Las_Cruces_20_N            42.0  41.7   +0.4     1.4   0.109/0.089 
+NM_Socorro_20_N               42.7  42.2   +0.5     2.2   0.080/0.065 
+SD_Aberdeen_35_WNW            39.4  38.9   +0.5     3.6   0.218/0.173 
+MN_Goodridge_12_NNW           40.5  39.9   +0.6     2.9   0.432/0.344 
+NV_Mercury_3_SSW              41.7  41.0   +0.6     2.7   0.058/0.040 
+IN_Bedford_5_WNW              41.5  40.6   +0.8     3.2   0.409/0.319 
+NC_Asheville_8_SSW            43.6  42.5   +1.1     2.6   0.339/0.283 
+MT_Wolf_Point_29_ENE          41.1  40.0   +1.1     7.7   0.235/0.175 
+CO_Dinosaur_2_E               41.5  40.2   +1.3     2.2   0.251/0.214 
+WV_Elkins_21_ENE              45.0  43.7   +1.4     2.1   0.386/0.374 
+NC_Asheville_13_S             44.8  43.4   +1.4     1.8   0.337/0.300 
+SC_McClellanville_7_NE        42.9  41.4   +1.5     2.1   0.313/0.239 
+TX_Bronte_11_NNE              45.4  44.0   +1.5     2.1   0.193/0.132 
+CA_Bodega_6_WSW               41.5  39.7   +1.8     2.5   0.137/0.111 
+GA_Newton_11_SW               44.4  42.5   +1.9     2.0   0.261/0.215 
+NY_Millbrook_3_W              47.0  44.8   +2.2     3.9   0.175/0.131 
+AR_Batesville_8_WNW           42.5  40.3   +2.2     2.2   0.298/0.248 
+CO_La_Junta_17_WSW            42.5  40.3   +2.2     3.3   0.173/0.146 
+MI_Chatham_1_SE               35.6  33.0   +2.5     2.7   0.170/0.135 
+CA_Yosemite_Village_12_W      40.2  37.6   +2.6     3.1   0.101/0.077 
+OK_Goodwell_2_SE              45.2  42.5   +2.7     2.0   0.276/0.199  MOVES
+IA_Des_Moines_17_E            42.6  39.9   +2.7     3.7   0.435/0.379 
+WI_Necedah_5_WNW              41.4  38.6   +2.8     6.5   0.060/0.050 
+WA_Spokane_17_SSW             39.3  36.3   +3.0     3.6   0.120/0.082 
+TX_Palestine_6_WNW            43.6  40.7   +3.0     1.8   0.322/0.263  MOVES
+RI_Kingston_1_W               44.8  41.5   +3.3     3.6   0.156/0.111 
+GA_Newton_8_W                 43.0  39.7   +3.3     3.0   0.159/0.141  MOVES
+AL_Gadsden_19_N               39.8  36.4   +3.3     3.9   0.270/0.232 
+GA_Brunswick_23_S             42.6  38.7   +3.9     2.5   0.077/0.061  MOVES
+SD_Pierre_24_S                42.1  37.8   +4.3     6.7   0.441/0.317 
+WA_Darrington_21_NNE          46.9  42.0   +4.8     9.3   0.164/0.122 
+CA_Santa_Barbara_11_W         42.7  37.0   +5.7     6.5   0.341/0.319 
+AK_Kenai_29_ENE               20.7  14.9   +5.9    10.7   0.239/0.216 
+NC_Durham_11_W                41.7  32.7   +9.1     5.0   0.366/0.324  MOVES

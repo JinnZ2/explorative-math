@@ -1,0 +1,28 @@
+made-up even ground: the power names 45.2 degrees (10 to 90: 44.9 to 45.4), true 45
+steady 25: lean against power, correlation 0.72, middle lean 43.6, middle from the power 45.2, middle gap 1.1
+others 39: lean against power, correlation 0.64, middle lean 43.1, middle from the power 43.3, middle gap 1.8
+  IL_Shabbona_5_NNE            lean 40.4   from the power 41.8
+  AL_Gadsden_19_N              lean 40.7   from the power 39.8
+  WI_Necedah_5_WNW             lean 41.2   from the power 49.9
+  MO_Chillicothe_22_ENE        lean 42.0   from the power 42.5
+  NE_Whitman_5_ENE             lean 42.0   from the power 40.9
+  CO_Cortez_8_SE               lean 42.2   from the power 42.1
+  IL_Champaign_9_SW            lean 42.6   from the power 42.5
+  AR_Batesville_8_WNW          lean 42.6   from the power 43.6
+  GA_Newton_8_W                lean 42.7   from the power 44.3
+  MO_Joplin_24_N               lean 42.8   from the power 43.1
+  SD_Buffalo_13_ESE            lean 42.9   from the power 45.7
+  IA_Des_Moines_17_E           lean 42.9   from the power 44.9
+  AL_Selma_13_WNW              lean 43.6   from the power 44.7
+  MI_Gaylord_9_SSW             lean 43.8   from the power 45.2
+  OK_Stillwater_5_WNW          lean 44.0   from the power 47.9
+  OR_Corvallis_10_SSW          lean 45.0   from the power 44.3
+  SD_Pierre_24_S               lean 45.2   from the power 48.0
+  WY_Sundance_8_NNW            lean 45.9   from the power 46.7
+  OK_Goodwell_2_SE             lean 46.2   from the power 47.3
+  TX_Bronte_11_NNE             lean 46.3   from the power 46.2
+  MT_Wolf_Point_29_ENE         lean 46.3   from the power 46.5
+  WV_Elkins_21_ENE             lean 46.7   from the power 49.2
+  ID_Murphy_10_W               lean 47.2   from the power 48.2
+  KS_Oakley_19_SSW             lean 48.1   from the power 47.6
+  VA_Cape_Charles_5_ENE        lean 48.8   from the power 49.9

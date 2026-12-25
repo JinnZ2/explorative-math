@@ -1,0 +1,24 @@
+A. lean at the yearly rhythm, then at a rhythm 10 and 100 times faster
+  only leaks, nothing turning                      0.0   0.0   0.0
+  spreads                                         45.0  45.0  45.0
+  spreads, and leaks to its surroundings          22.5  42.1  44.7
+  spreads, and is carried along at 1.6 m a year   47.3  45.7  45.2
+  spreads, and is carried along at 63 m a year    87.2  71.0  54.0
+  only carried along                              90.0  90.0  90.0
+   e^(i pi) with nothing lost = -1.  Spreading ground, half a turn late: -0.04321
+B. measured lean, 20 to 100 cm (years drawn again, 10 to 90)
+  WI_Necedah_5_WNW
+    330-400d  40.0 (together 1.000) floor model 38.8
+    90-190d  41.0 (36 to 46, together 0.986) floor model 45.0
+    40-90d  42.8 (40 to 46, together 0.963) floor model 45.2
+    20-40d  41.3 (40 to 43, together 0.957) floor model 44.8
+  MN_Goodridge_12_NNW
+    330-400d  45.7 (together 1.000)
+    90-190d  45.9 (43 to 50, together 0.995)
+    40-90d  48.7 (46 to 52, together 0.953)
+    20-40d  41.9 (40 to 44, together 0.952)
+  KS_Oakley_19_SSW
+    330-400d  48.1 (together 1.000)
+    90-190d  47.9 (47 to 49, together 0.995)
+    40-90d  47.3 (46 to 48, together 0.991)
+    20-40d  49.0 (48 to 49, together 0.986)

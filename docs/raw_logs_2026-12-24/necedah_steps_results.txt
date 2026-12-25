@@ -1,0 +1,12 @@
+stability number, must be under .5: 0.25
+measured, same six years                 ratio 1.26, swing kept 0.806
+  plain even sand                        ratio 1.00, swing kept 0.806
+  freezing, 5% water                     ratio 0.99, swing kept 0.805
+  freezing, 10% water                    ratio 0.98, swing kept 0.805
+  drier with depth, as its sensors say   ratio 0.98, swing kept 0.815
+  rain sinking .3 m a year               ratio 0.96, swing kept 0.812
+  water rising .3 m a year               ratio 1.03, swing kept 0.799
+  wet ground from 2 m down               ratio 1.34, swing kept 0.749
+  wet ground from 3 m down               ratio 1.27, swing kept 0.779
+  wet ground from 4 m down               ratio 1.15, swing kept 0.797
+  wet ground from 6 m down               ratio 1.01, swing kept 0.809

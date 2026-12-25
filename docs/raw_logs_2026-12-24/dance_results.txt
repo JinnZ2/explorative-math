@@ -1,0 +1,7 @@
+A. ground: where the season arrives exactly half a year late: depth 7.04 m, swing left 0.04322 of the surface | e^-pi = 0.04321
+   shrink per meter 0.4463, turn per meter 0.4465, ratio 0.9995
+B. heat carried down at 0.32 m a year: shrink/turn ratio 0.977
+B. heat carried down at 0.95 m a year: shrink/turn ratio 0.935
+B. heat carried down at 3.15 m a year: shrink/turn ratio 0.798
+B. heat carried up at 0.95 m a year: shrink/turn ratio 1.069
+C. sea under wind: where the water runs exactly backwards: depth 99.3 m, speed left 0.04321

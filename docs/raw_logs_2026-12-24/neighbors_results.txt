@@ -1,0 +1,7 @@
+  GA_Newton_11_SW          48.2   GA_Newton_8_W            42.7   apart 5.5
+  MT_Wolf_Point_29_ENE     46.3   MT_Wolf_Point_34_NE      45.2   apart 1.1
+  NC_Asheville_13_S        48.1   NC_Asheville_8_SSW       47.3   apart 0.9
+  NE_Lincoln_11_SW         41.8   NE_Lincoln_8_ENE         42.9   apart 1.1
+  OK_Stillwater_2_W        42.4   OK_Stillwater_5_WNW      44.0   apart 1.6
+  RI_Kingston_1_NW         45.0   RI_Kingston_1_W          45.1   apart 0.0
+6 pairs, middle distance 1.1; strangers 3.6; strangers this close or closer in 1.7% of draws

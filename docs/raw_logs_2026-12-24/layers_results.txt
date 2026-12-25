@@ -1,0 +1,9 @@
+wetter below than above, 100 against 20 cm    all     76 places  rank correlation with lean +0.09  as strong by luck 0.446
+wetter below than above, 100 against 20 cm    steady  28 places  rank correlation with lean -0.05  as strong by luck 0.773
+100 against 50 cm                             all     76 places  rank correlation with lean +0.17  as strong by luck 0.129
+100 against 50 cm                             steady  28 places  rank correlation with lean -0.05  as strong by luck 0.797
+plain moisture                                all     76 places  rank correlation with lean +0.19  as strong by luck 0.102
+plain moisture                                steady  28 places  rank correlation with lean +0.07  as strong by luck 0.738
+driest below   middle lean 43.1  (100 cm is 0.80 times as wet as 20 cm)
+middle         middle lean 42.9  (100 cm is 1.09 times as wet as 20 cm)
+wettest below  middle lean 43.2  (100 cm is 1.40 times as wet as 20 cm)

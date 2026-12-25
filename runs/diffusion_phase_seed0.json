@@ -1,0 +1,198 @@
+{
+ "params": {
+  "small": false,
+  "seed": 0
+ },
+ "outputs": {
+  "bound": {
+   "layer_m": 0.1,
+   "years_stepped": 8,
+   "last_year_read": true,
+   "slopes_read_between_m": [
+    0.5,
+    6
+   ],
+   "small": false
+  },
+  "e_to_minus_pi": 0.04321391826377226,
+  "A_ground": {
+   "carried_m_per_year": 0.0,
+   "attenuation_per_m": 0.44627141938927306,
+   "phase_lag_per_m": 0.4464830884277771,
+   "ratio": 0.9995259192475813,
+   "angle": 45.01358463298301,
+   "half_period_late": {
+    "depth_m": 7.039615503048878,
+    "amplitude_left": 0.04321944390453819
+   }
+  },
+  "B_carried": [
+   {
+    "carried_m_per_year": 0.31536000000000003,
+    "attenuation_per_m": 0.43632733004563606,
+    "phase_lag_per_m": 0.4464269553449388,
+    "ratio": 0.9773767574328053,
+    "angle": 45.65549458922113
+   },
+   {
+    "carried_m_per_year": 0.9460799999999999,
+    "attenuation_per_m": 0.4167756544115925,
+    "phase_lag_per_m": 0.44597907442605245,
+    "ratio": 0.9345184075014216,
+    "angle": 46.938666990214536
+   },
+   {
+    "carried_m_per_year": 3.1536,
+    "attenuation_per_m": 0.3519063522402817,
+    "phase_lag_per_m": 0.4409183658369703,
+    "ratio": 0.798121329267557,
+    "angle": 51.405886008840056
+   },
+   {
+    "carried_m_per_year": -0.9460799999999999,
+    "attenuation_per_m": 0.4767765452853885,
+    "phase_lag_per_m": 0.4459798619736353,
+    "ratio": 1.069053977404867,
+    "angle": 43.08848223333767
+   }
+  ],
+  "C_ekman": {
+   "depth_m": 99.34596547513213,
+   "speed_left": 0.04321369172264393
+  },
+  "D_angle_by_makeup": [
+   {
+    "kind": "only loss, nothing carried or stored",
+    "angle_at_1_10_100_a_year": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "kind": "diffusion",
+    "angle_at_1_10_100_a_year": [
+     44.99999999999999,
+     45.00000000000001,
+     45.0
+    ]
+   },
+   {
+    "kind": "diffusion with loss to the sides (loss rate = one year's turning)",
+    "angle_at_1_10_100_a_year": [
+     22.5,
+     42.14470343125018,
+     44.71353065115826
+    ]
+   },
+   {
+    "kind": "diffusion, carried along at 1.6 m a year",
+    "angle_at_1_10_100_a_year": [
+     47.26870298934211,
+     45.717765382780115,
+     45.226988033064174
+    ]
+   },
+   {
+    "kind": "diffusion, carried along at 63 m a year",
+    "angle_at_1_10_100_a_year": [
+     87.17113728172875,
+     70.95876546061848,
+     54.001901404227304
+    ]
+   },
+   {
+    "kind": "only carried along",
+    "angle_at_1_10_100_a_year": [
+     90.0,
+     90.0,
+     90.0
+    ]
+   }
+  ],
+  "E_relation": {
+   "rule": "phase lag = tan(angle) * ln(amplitude above / amplitude below)",
+   "at_45": {
+    "amplitude_ratio_half_turn": 23.140692632779267,
+    "amplitude_ratio_one_radian": 2.718281828459045,
+    "left_after_quarter_turn": 0.20787957635076193,
+    "i_to_the_i": 0.20787957635076193,
+    "path_into_centre_from_1_summed": 1.4142135600156798,
+    "sqrt_2": 1.4142135623730951
+   },
+   "half_turn_nothing_lost": -1.0,
+   "half_turn_diffusion": -0.04321391826377226,
+   "left_after_half_turn_by_angle": {
+    "40.4": 0.024938091122608794,
+    "45": 0.04321391826377224,
+    "48.8": 0.06391146793508042
+   }
+  },
+  "F_reader_control": [
+   {
+    "true_angle": 41.0,
+    "read_at_four_bands": [
+     40.98897860529017,
+     41.10805039851149,
+     40.906977037414876,
+     40.71997066402623
+    ],
+    "read_from_power": 40.979167642231936
+   },
+   {
+    "true_angle": 45.0,
+    "read_at_four_bands": [
+     44.96019988644452,
+     44.801905062950134,
+     44.7847252284875,
+     44.803722768025345
+    ],
+    "read_from_power": 45.088013214710905
+   },
+   {
+    "true_angle": 48.0,
+    "read_at_four_bands": [
+     47.95117479852193,
+     47.80158874801302,
+     47.81013807187924,
+     47.75865431467011
+    ],
+    "read_from_power": 48.04943768738464
+   }
+  ]
+ },
+ "angles": {
+  "stepped_ground": 45.01358463298301,
+  "carried": [
+   45.65549458922113,
+   46.938666990214536,
+   51.405886008840056,
+   43.08848223333767
+  ],
+  "reader_control": [
+   [
+    40.98897860529017,
+    41.10805039851149,
+    40.906977037414876,
+    40.71997066402623
+   ],
+   [
+    44.96019988644452,
+    44.801905062950134,
+    44.7847252284875,
+    44.803722768025345
+   ],
+   [
+    47.95117479852193,
+    47.80158874801302,
+    47.81013807187924,
+    47.75865431467011
+   ]
+  ]
+ },
+ "human_interest": null,
+ "ai_interest": null,
+ "compressibility": null,
+ "nature_match": null,
+ "divergence_note": null
+}

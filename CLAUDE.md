@@ -131,6 +131,11 @@ toolkit/
                        (readings, not proofs); widen_to retries with more shells
   generator.py         seed -> random pipeline (shape / cut / orbit) -> probes -> log
                        cut_weighted: asked for by name, never drawn, own run files
+  spectrum.py          Fourier transform of any length (Bluestein), Hann window, small least
+                       squares, percentile, rank correlation
+  uscrn.py             reads NOAA USCRN daily files (not in the repo, never fetched by code);
+                       transfer function between two soil depths, its angle
+                       atan2(phase lag, attenuation), 45 = REFERENCE for uniform ground
   loghook.py           log_run() and @logged: every run writes the schema,
                        interest slots void
 nature_catalog.py      entries a run can match against (all CARRIED, not verified)
@@ -271,6 +276,21 @@ experiments/
                              coverage; the multivector as container. Pre-registered in
                              docs/prereg/prereg_number_shape_2026-12-21.json; --small;
                              report docs/number_shape_2026-12-21.md
+  growth_in_place.py      bf one growth rule in four surroundings (CONSTRUCTED): what is left of the
+                             surroundings in the equation; naming a change of rate from size
+                             alone or with the surroundings read beside it; --small
+  diffusion_phase.py      bg periodic forcing at the edge of a diffusing medium (CONSTRUCTED):
+                             attenuation = phase lag, e^-pi half a turn late; carried heat,
+                             Ekman layer, angle by makeup, the relation at 45, control for the
+                             station reader; --small
+  station_phase_angle.py  bh the angle between 20 and 100 cm at every NOAA USCRN station
+                             (--data DIR; files not in the repo), steady places, halves of the
+                             years, gain-phase check, towns with two stations, moisture; --small
+  station_wet_dry.py      bi the same angle, wetter years against drier years in one season,
+                             luck dealt by window and by whole years (--data DIR); --small
+  necedah_suspects.py     bj one station's 1.26: suspects stepped one at a time, learned on five
+                             years and judged on five unseen (--data DIR); --small; report for
+                             bf-bj docs/ground_phase_angle_2026-12-25.md
   exact_inflation.py      s  Fibonacci / pentagon / Penrose inflation in exact forms:
                              two constructions per level must be EQUAL; --small
   field_response.py       t  hexagonal sheet under a gradient field + uniform control;
@@ -322,7 +342,9 @@ python3 experiments/layered_pursuit.py --small # phone bound -> runs/<name>_smal
                                                # complement_fit, complement_fit_v2, sphere_compounds,
                                                # dual_partner, corkscrew, corkscrew6, ancestry,
                                                # exact_inflation,
-                                               # field_response, field_adaptation
+                                               # field_response, field_adaptation,
+                                               # growth_in_place, diffusion_phase; with --data DIR:
+                                               # station_phase_angle, station_wet_dry, necedah_suspects
 python3 -m toolkit.generator 0 1 2             # writes runs/generated_seed<k>.json
 python3 -m toolkit.generator --pipeline cut_weighted 0 1 2   # runs/generated_cut_weighted_seed<k>.json
 python3 -m compare                             # cross-build comparison -> compare/runs/*.jsonl

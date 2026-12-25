@@ -1,0 +1,337 @@
+{
+ "params": {
+  "trials": 60,
+  "small": true,
+  "seed": 0
+ },
+ "outputs": {
+  "bound": {
+   "dt": 0.001,
+   "t_end": 30.0,
+   "trials": 60,
+   "noise": 0.01,
+   "window": "2 time units, about 7 times bigger over it",
+   "sampling": "looks drawn evenly at random over the window, seeded"
+  },
+  "growth": [
+   {
+    "place": "open",
+    "growth_rate_at_size": {
+     "0.003": 1.0,
+     "0.01": 1.0,
+     "0.03": 1.0,
+     "0.1": 1.0,
+     "0.3": 1.0,
+     "1": 1.0,
+     "3": 1.0,
+     "10": 1.0
+    },
+    "largest": 999374.7644157733
+   },
+   {
+    "place": "closed",
+    "growth_rate_at_size": {
+     "0.003": 0.9979971946827618,
+     "0.01": 0.9909946805792004,
+     "0.03": 0.9709966399740715,
+     "0.1": 0.9009969025475851,
+     "0.3": 0.7009265731330407,
+     "1": 0.0009997080928885664,
+     "3": null,
+     "10": null
+    },
+    "largest": 1.0009999999097334
+   },
+   {
+    "place": "fed",
+    "growth_rate_at_size": {
+     "0.003": 0.998245636522502,
+     "0.01": 0.992694637333255,
+     "0.03": 0.9772617845786922,
+     "0.1": 0.9240166619585148,
+     "0.3": 0.7771604661413116,
+     "1": 0.3550170099317262,
+     "3": 0.09345067648186757,
+     "10": null
+    },
+    "largest": 7.291667227595725
+   },
+   {
+    "place": "opening",
+    "growth_rate_at_size": {
+     "0.003": 1.0751815714023294,
+     "0.01": 1.3036251805235426,
+     "0.03": 1.7998116853560728,
+     "0.1": 2.9180845993189304,
+     "0.3": 4.79103404575176,
+     "1": 8.353413229612162,
+     "3": 13.651763013730834,
+     "10": 22.124553759413228
+    },
+    "largest": 61.38596490012978
+   }
+  ],
+  "closed_ceiling": {
+   "largest": 1.0009999999097334,
+   "start_plus_stock": 1.001
+  },
+  "finite_time_singularity": {
+   "exponent_a": 1.5026731973502596,
+   "derived": 1.5,
+   "time_reached_1e6": 4.047
+  },
+  "detection": [
+   {
+    "looks": "size x24",
+    "rows": [
+     {
+      "place": "closed",
+      "rate_changed": 0.03,
+      "right": 0.11666666666666667,
+      "wrong": 0.0,
+      "no_answer": 0.8833333333333333
+     },
+     {
+      "place": "closed",
+      "rate_changed": 0.1,
+      "right": 0.6833333333333333,
+      "wrong": 0.0,
+      "no_answer": 0.31666666666666665
+     },
+     {
+      "place": "closed",
+      "rate_changed": 0.3,
+      "right": 1.0,
+      "wrong": 0.0,
+      "no_answer": 0.0
+     },
+     {
+      "place": "opening",
+      "rate_changed": 0.03,
+      "right": 0.0,
+      "wrong": 0.0,
+      "no_answer": 1.0
+     },
+     {
+      "place": "opening",
+      "rate_changed": 0.1,
+      "right": 0.45,
+      "wrong": 0.0,
+      "no_answer": 0.55
+     },
+     {
+      "place": "opening",
+      "rate_changed": 0.3,
+      "right": 1.0,
+      "wrong": 0.0,
+      "no_answer": 0.0
+     }
+    ],
+    "false_alarm_open": 0.050000000000000044
+   },
+   {
+    "looks": "size x48",
+    "rows": [
+     {
+      "place": "closed",
+      "rate_changed": 0.03,
+      "right": 0.23333333333333334,
+      "wrong": 0.0,
+      "no_answer": 0.7666666666666667
+     },
+     {
+      "place": "closed",
+      "rate_changed": 0.1,
+      "right": 0.9666666666666667,
+      "wrong": 0.0,
+      "no_answer": 0.03333333333333333
+     },
+     {
+      "place": "closed",
+      "rate_changed": 0.3,
+      "right": 1.0,
+      "wrong": 0.0,
+      "no_answer": 0.0
+     },
+     {
+      "place": "opening",
+      "rate_changed": 0.03,
+      "right": 0.05,
+      "wrong": 0.0,
+      "no_answer": 0.95
+     },
+     {
+      "place": "opening",
+      "rate_changed": 0.1,
+      "right": 0.8,
+      "wrong": 0.0,
+      "no_answer": 0.2
+     },
+     {
+      "place": "opening",
+      "rate_changed": 0.3,
+      "right": 1.0,
+      "wrong": 0.0,
+      "no_answer": 0.0
+     }
+    ],
+    "false_alarm_open": 0.033333333333333326
+   },
+   {
+    "looks": "size x12 + surroundings x12",
+    "rows": [
+     {
+      "place": "closed",
+      "rate_changed": 0.03,
+      "right": 0.6,
+      "wrong": 0.0,
+      "no_answer": 0.4
+     },
+     {
+      "place": "closed",
+      "rate_changed": 0.1,
+      "right": 1.0,
+      "wrong": 0.0,
+      "no_answer": 0.0
+     },
+     {
+      "place": "closed",
+      "rate_changed": 0.3,
+      "right": 1.0,
+      "wrong": 0.0,
+      "no_answer": 0.0
+     },
+     {
+      "place": "opening",
+      "rate_changed": 0.03,
+      "right": 0.7666666666666667,
+      "wrong": 0.0,
+      "no_answer": 0.23333333333333334
+     },
+     {
+      "place": "opening",
+      "rate_changed": 0.1,
+      "right": 1.0,
+      "wrong": 0.0,
+      "no_answer": 0.0
+     },
+     {
+      "place": "opening",
+      "rate_changed": 0.3,
+      "right": 1.0,
+      "wrong": 0.0,
+      "no_answer": 0.0
+     }
+    ],
+    "false_alarm_open": 0.033333333333333326
+   },
+   {
+    "looks": "size x12 + surroundings felt at a tenth x12",
+    "rows": [
+     {
+      "place": "closed",
+      "rate_changed": 0.03,
+      "right": 0.11666666666666667,
+      "wrong": 0.0,
+      "no_answer": 0.8833333333333333
+     },
+     {
+      "place": "closed",
+      "rate_changed": 0.1,
+      "right": 0.23333333333333334,
+      "wrong": 0.0,
+      "no_answer": 0.7666666666666667
+     },
+     {
+      "place": "closed",
+      "rate_changed": 0.3,
+      "right": 0.95,
+      "wrong": 0.0,
+      "no_answer": 0.05
+     },
+     {
+      "place": "opening",
+      "rate_changed": 0.03,
+      "right": 0.05,
+      "wrong": 0.0,
+      "no_answer": 0.95
+     },
+     {
+      "place": "opening",
+      "rate_changed": 0.1,
+      "right": 0.23333333333333334,
+      "wrong": 0.0,
+      "no_answer": 0.7666666666666667
+     },
+     {
+      "place": "opening",
+      "rate_changed": 0.3,
+      "right": 0.9,
+      "wrong": 0.0,
+      "no_answer": 0.1
+     }
+    ],
+    "false_alarm_open": 0.033333333333333326
+   },
+   {
+    "looks": "size x12 + some other place's surroundings x12",
+    "rows": [
+     {
+      "place": "closed",
+      "rate_changed": 0.03,
+      "right": 0.03333333333333333,
+      "wrong": 0.05,
+      "no_answer": 0.9166666666666666
+     },
+     {
+      "place": "closed",
+      "rate_changed": 0.1,
+      "right": 0.08333333333333333,
+      "wrong": 0.03333333333333333,
+      "no_answer": 0.8833333333333333
+     },
+     {
+      "place": "closed",
+      "rate_changed": 0.3,
+      "right": 0.43333333333333335,
+      "wrong": 0.0,
+      "no_answer": 0.5666666666666667
+     },
+     {
+      "place": "opening",
+      "rate_changed": 0.03,
+      "right": 0.0,
+      "wrong": 0.016666666666666666,
+      "no_answer": 0.9833333333333333
+     },
+     {
+      "place": "opening",
+      "rate_changed": 0.1,
+      "right": 0.08333333333333333,
+      "wrong": 0.0,
+      "no_answer": 0.9166666666666666
+     },
+     {
+      "place": "opening",
+      "rate_changed": 0.3,
+      "right": 0.21666666666666667,
+      "wrong": 0.0,
+      "no_answer": 0.7833333333333333
+     }
+    ],
+    "false_alarm_open": 0.09999999999999998
+   }
+  ]
+ },
+ "angles": null,
+ "human_interest": null,
+ "ai_interest": null,
+ "compressibility": {
+  "definition": "share named right, in tenths (9 = .9 and up), per looks plan, place, change",
+  "n": 30,
+  "phrases": 15,
+  "zlib_ratio": 1.1666666666666667
+ },
+ "nature_match": null,
+ "divergence_note": null
+}
