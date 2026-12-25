@@ -272,16 +272,24 @@ def cmp_angle_measure():
 
 
 def cmp_phi_scale_vs_phi_scale_rotate():
-    """A's own projection pipeline (composition=phi); B's phi_stack on A's projected points.
+    """A's own projection pipeline (composition=phi); B's scale_stack on A's projected points.
 
     A's frames come from A's seeded tour. Each frame's projected points (before
-    composition) are handed to B's phi_stack, so both compositions start from
+    composition) are handed to B's scale_stack, so both compositions start from
     identical 2D points and differ only in what "phi composition" means.
 
-    "phi composition" is a welded term: one label, two operations. In this
+    "phi composition" was a welded term: one label, two operations. In this
     comparison's output the two are named phi_scale (B: scale only) and
-    phi_scale_rotate (A: scale and rotate by the golden angle). Neither
-    build's own code or naming is changed (docs/two_builds.md)."""
+    phi_scale_rotate (A: scale and rotate by the golden angle).
+
+    Note 2026-12-23 (repair after the Vibe explorative-math audit, owner
+    directed): Build B's phi_stack now scales AND rotates by the golden angle,
+    matching A, and the old scale-only behaviour moved to scale_stack under an
+    explicit name. This row keeps comparing the scale-only operation against
+    A's scale-and-rotate, now via scale_stack; the convergence of the repaired
+    phi_stack with A is measured by cmp_phi_stack_vs_phi_scale_rotate below.
+    The comparison is retained unchanged in meaning: it is the record of the
+    divergence of the two operations, which is data, not an error."""
     recs = []
     for name in ("simplex", "crosspolytope"):
         n = 4
@@ -290,7 +298,7 @@ def cmp_phi_scale_vs_phi_scale_rotate():
         for frame in [o for o in run["outputs"] if o["kind"] == "projection_frame"]:
             pts = frame["projected_points"]
             a_union = frame["composed_points"]
-            b_union = [r["point"] for r in B_comp.phi_stack(pts, (0, 1))]
+            b_union = [r["point"] for r in B_comp.scale_stack(pts, (0, 1))]
             a_ang = B_probe.polar_angles(a_union)
             b_ang = B_probe.polar_angles(b_union)
             fields = [field("point_count", len(a_union), len(b_union)),
@@ -310,7 +318,53 @@ def cmp_phi_scale_vs_phi_scale_rotate():
                                 "A_operation": "phi_scale_rotate",
                                 "A_phi": "copy scaled by phi AND rotated in-plane by the golden angle",
                                 "B_operation": "phi_scale",
-                                "B_phi": "copy scaled by phi, not rotated (phi_stack ks 0, 1)"},
+                                "B_phi": "copy scaled by phi, not rotated (scale_stack ks 0, 1; the former phi_stack behaviour)"},
+                               fields,
+                               extra={"bounds": {
+                                   "rotational_symmetry_k": {
+                                       "a": B_probe.rotational_symmetry_bound(a_union),
+                                       "b": B_probe.rotational_symmetry_bound(b_union)},
+                                   "distinct_directions": {"rounding_decimals": 9}}}))
+    return recs
+
+
+def cmp_phi_stack_vs_phi_scale_rotate():
+    """B's repaired phi_stack (scale AND golden-angle rotation) against A's phi composition.
+
+    Added 2026-12-23 with the phi_stack repair. A's composed points and B's
+    phi_stack on the same projected points should now agree in structure: the
+    same number of points, the same set of directions up to the rotation's
+    placement, and the same rotational symmetry. A disagreement here is a
+    real finding about the two implementations of the same operation; an
+    agreement is evidence the welded term is closed, not proof of identity
+    (A normalises to unit circumradius, B does not)."""
+    recs = []
+    for name in ("simplex", "crosspolytope"):
+        n = 4
+        run = next(A_proj.iter_projection_runs(
+            {"dimension": n, "shape": name, "frames": 4, "seed": 0, "composition": "phi"}))
+        for frame in [o for o in run["outputs"] if o["kind"] == "projection_frame"]:
+            pts = frame["projected_points"]
+            a_union = frame["composed_points"]
+            b_union = [r["point"] for r in B_comp.phi_stack(pts, (0, 1))]
+            a_ang = B_probe.polar_angles(a_union)
+            b_ang = B_probe.polar_angles(b_union)
+            fields = [field("point_count", len(a_union), len(b_union)),
+                      field("distinct_directions", len({round(x, 9) for x in a_ang}),
+                            len({round(x, 9) for x in b_ang})),
+                      field("rotational_symmetry_k", B_probe.rotational_symmetry(a_union),
+                            B_probe.rotational_symmetry(b_union),
+                            note="B's probe applied to both unions; A has no symmetry probe"),
+                      field("sorted_polar_angle_deg_a_count", len(a_ang), len(b_ang))]
+            fields += vector_fields("sorted_polar_angle_deg", a_ang, b_ang)
+            recs.append(record(f"phi_stack_vs_phi_scale_rotate_{name}_n{n}_frame{frame['frame_index']}",
+                               {"shape": name, "dimension": n, "frame": frame["frame_index"],
+                                "A_source": "explorative_math.projections.iter_projection_runs",
+                                "what": "phi composition after the 2026-12-23 phi_stack repair",
+                                "A_operation": "phi_scale_rotate",
+                                "A_phi": "copy scaled by phi AND rotated in-plane by the golden angle",
+                                "B_operation": "phi_stack (repaired)",
+                                "B_phi": "copy scaled by phi AND rotated in-plane by the golden angle (GOLDEN_ANGLE_DEG = 360/phi^2)"},
                                fields,
                                extra={"bounds": {
                                    "rotational_symmetry_k": {
@@ -358,7 +412,8 @@ def cmp_schema():
 
 COMPARISONS = (cmp_constants, cmp_shell_formula, cmp_seed_alignment, cmp_shared_stream_sampler,
                cmp_orthogonality_stats, cmp_polytopes, cmp_rotate_project, cmp_angle_measure,
-               cmp_phi_scale_vs_phi_scale_rotate, cmp_capabilities, cmp_schema)
+               cmp_phi_scale_vs_phi_scale_rotate, cmp_phi_stack_vs_phi_scale_rotate,
+               cmp_capabilities, cmp_schema)
 
 
 def run_all():

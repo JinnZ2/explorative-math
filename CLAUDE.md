@@ -105,7 +105,10 @@ toolkit/
                        Gram-Schmidt, polytopes (simplex, hypercube, cross-polytope,
                        24-cell, icosahedron, regular polygon), lattices (Z^n, hex),
                        reflect, coxeter_plane (from simple roots and Coxeter number)
-  composers.py         rotate_project, phi_scale / phi_stack, cut_and_project
+  composers.py         rotate_project, phi_scale / phi_stack (repaired
+                       2026-12-23: k > 0 copies also rotated in-plane by the
+                       golden angle) / scale_stack (the former phi_stack
+                       scale-only behaviour), cut_and_project
                        (hard window and/or weight function; gaussian_weight),
                        iterate, overlay
   probes.py            rotational / mirror symmetry (grid, and from pairs), smallest period, period
