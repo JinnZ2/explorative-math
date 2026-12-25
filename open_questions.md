@@ -465,3 +465,41 @@ multiplication and not addition)?
   exact and whether each of the two operations is carried, with every failure
   kept and its reason given; a chart counts as carrying an operation only if
   every tested pair in the bound decodes, no sampling.
+
+**Q29. One angle at every period, and it is not 45.** (from bh) Between 20 and
+100 cm the temperature wave at Oakley KS reads 47 to 50 degrees and at
+Shabbona IL 40 to 42 at all eight bands from a year to 10 days, where loss
+or carried heat would let the short periods go back to 45. What kind of
+ground does that?
+- Status: PROPOSED (not run).
+- Resolved when: at least two makeups of the ground (diffusivity changing
+  with depth; a constant-phase law) are written down before a run, each is
+  fitted at half the bands and judged on the others, and one misses by less
+  than the station's own first-half / second-half difference while the other
+  does not; or both miss, which is logged as such.
+
+**Q30. What sets a place's own angle?** (from bh, bi) 28 stations keep one
+angle, 40 to 49, and it repeats in the other half of the years. Mean
+moisture, wetter below than above, and wet against dry do not go with it.
+Two stations in Newton GA read 48.2 and 42.7.
+- Status: PROPOSED (not run).
+- Resolved when: a ground property (texture, mineral, stones, roots and
+  burrows, frost days) is taken from a source other than the temperature
+  files, the direction is stated before looking, and its rank correlation
+  with the angle over the steady stations is beaten by fewer than 5 in 100
+  random dealings; every property tried is logged, with the number tried.
+
+**Q31. What bends the yearly wave at Necedah WI?** (from bj) Attenuation over
+phase lag is 1.26 over ten years together, 1.14 to 1.51 year by year, and more
+with depth. Wetter ground 3 m down gives 1.27; so may other things.
+- Status: PROPOSED (not run).
+- Resolved when: the water level at the station is measured, or the ratio
+  year by year is set against the level of the pond beside it, with the sign
+  expected stated first.
+
+**Q32. A second pair of eyes on the 45 path.** (from bf to bj) All code so far
+is one model family's.
+- Status: PROPOSED (not run).
+- Resolved when: another family, or a person, codes the angle from the
+  definition in docs/ground_phase_angle_2026-12-25.md without opening
+  toolkit/uscrn.py, on the same files, and logs the 78 angles beside these.
