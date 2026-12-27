@@ -4,6 +4,9 @@
 > `open_questions.md`) has its own README: [README.claude-code-build.md](README.claude-code-build.md).
 > How they differ, and the cross-build comparison: [docs/two_builds.md](docs/two_builds.md), `compare/`.
 > Neither build is folded into the other; the difference between them is data.
+>
+> Also here, part of neither build: [the intuition game](docs/intuition_game.md), a starting place for
+> measuring, under experiment. Ideas are welcome as issues.
 
 # explorative-math
 
