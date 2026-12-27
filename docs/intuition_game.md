@@ -33,6 +33,25 @@ To send one, open an issue on the repo this page is in. (PROPOSED)
 The first few games, the number is a guess. Getting to know what a
 probability is comes from playing it over and over. (OWNER)
 
+### What this intuition is, and where it stays an inference
+
+(OWNER's meaning, December 2026; wording by Claude)
+
+This intuition adds up small patterns "that alone might be missed" until
+they lead to another pattern. What the game gives back is added to your
+intuition "as a probability factor, not a truth". (quoted words: OWNER)
+
+```text
+ how someone feels
+
+   what they show or say     can be observed
+   what they feel inside     can't be checked by someone who isn't them
+```
+
+You can still have an intuition about it, and it stays an inference. There
+is nothing to measure it against, so it gets no score here: VOID, not zero.
+(VOID: PROPOSED)
+
 ## The rules (OWNER, June 2025, word for word)
 
 ```text
@@ -81,7 +100,8 @@ Going off of keywords alone is not the point of this game.
                                          │
                                          ▼
                               compare, then one number
-                              per theme: percent of what?
+                              per theme: percent of what,
+                              as of what date?
                                          │
                                          ▼
                               LOCK the numbers           (PROPOSED)
@@ -110,24 +130,30 @@ as a high one.
 
 ## Percent of what? (OWNER's meaning, December 2026; wording by Claude)
 
-Before you give a number, name what it is a percent of.
+It is one number: how likely you are to be right, measured against what is
+known today in that field. Before you give it, name what you are measuring
+against, and write the date beside it.
 
 ```text
- the whole      what is written in the field
- the part       how much of it fits the theme
- what's left    where the scope is: the missing variables,
-                and the next things to be curious about
+ measured against   what is written in the field
+ as of              the date, because what is known moves
+ the part           how much of it fits the theme
+ what's left        where the scope is: the missing variables,
+                    and the next things to be curious about
 
  one way to say it:
-   of everything written in this field, about ___ fits,
+   as of ______, of everything written in this field, about ___ fits,
    and the ___ left over is where the scope is
 ```
 
-The last June rule says "probability of theme correctness". That is not a
-yes or no on the theme. Look hard enough and every field has something
-that doesn't fit, so for and against can go back and forth without end.
-The number is a guess at a share. Say it for all six fields together, and
-again inside each field.
+The last June rule says "probability of theme correctness". That is this
+same number, with what it is measured against now named. It is not a yes
+or no on the theme. Look hard enough and every field has something that
+doesn't fit, so for and against can go back and forth without end. Say the
+number for all six fields together, and again inside each field.
+
+A later number can differ because the record moved, and not because the
+guess was a bad one.
 
 It is a share of what is written because that is the one record both
 players and the scorer can check. (OWNER)
@@ -161,6 +187,11 @@ land within 13 points of the real share, and 10 papers within 31.
 
 That is what sharpens the intuition, and the critical thinking and
 reasoning with it. (OWNER)
+
+Step 5 is the one to steer by. What is written drifts, and "the thing that
+is most reliable is the physics". (OWNER) A theme can fit much of what is
+written and still have no physics under it, so the log has a line for how
+far down it gets. (PROPOSED)
 
 The guess is written down before the search starts, so it can't move to
 match what turns up. (PROPOSED)
@@ -272,7 +303,8 @@ AI family (Claude).
  one block for each study or theme
 
    what I placed, and how sure (0 to 100):
-   for a theme: percent of what, and the share I said:
+   for a theme: my number, measured against what, as of what date:
+   how far down to physics it gets, and which physics (or not yet):
    experiments, and the aperture of each:
    closeness (0 to 10), and who scored it:
    where it holds, and where the scope ends:
