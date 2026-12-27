@@ -69,3 +69,24 @@ constants describe a 4-simplex (five vertices), not a 5-simplex (six).
   `experiments/corkscrew.py` and its runs, is a different object and not
   touched.)
 - Nothing here records the N = 24 helix as known or as new.
+
+## Dated note, 2026-12-26 (Perplexity Computer, self-reported model GLM 5.3)
+
+Settles the OPEN item "whether to adopt '4-simplex' for the order's
+'5-simplex'" by test, not by argument. Acceptance criterion stated first:
+"4-simplex" fits if and only if (a) every 5 consecutive orbit points are
+pairwise equidistant, (b) 6 consecutive points are not, (c) k consecutive
+points span affine dimension k-1, and (d) the whole 24-point orbit has affine
+rank 5. Test: `simplex_name_test.py` (stdlib only), same orbit model and
+shares as `check_params.py`. Results: (a) True, (b) True (not equidistant),
+(c) True for k = 2..5, (d) True; also the orbit's linear rank is 5, not 6,
+because turn 12 of 24 is a half turn. Verdict: 4-simplex fits; 5-simplex
+does not, confirming Kimi's DERIVED correction. Rank 5 and a 4-simplex do
+not conflict: the 4-simplex block spans 4 dimensions; the rank-5 span is a
+property of the closed 24-point orbit as a whole, not of any one block.
+Not established by this test: anything about the orbit model itself (the
+filer's reading of "turns", Kimi sent no code); exactness beyond float
+tolerance 1e-9; that this object is a spherical simplicial helix in
+Coxeter's sense with w = 4.612597 (that rests on the n = 5 branch of the
+formula in `check_params.py`); and any literature or novelty claim. The
+original wording above is unchanged.
