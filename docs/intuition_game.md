@@ -81,7 +81,7 @@ Going off of keywords alone is not the point of this game.
                                          │
                                          ▼
                               compare, then one number
-                              per theme, 0 to 100
+                              per theme: percent of what?
                                          │
                                          ▼
                               LOCK the numbers           (PROPOSED)
@@ -107,6 +107,43 @@ Going off of keywords alone is not the point of this game.
 Both sides get the same check. Neither the first hunch nor the doubt is
 favored. There is no expected score, and a low number is as good a play
 as a high one.
+
+## Percent of what? (OWNER's meaning, December 2026; wording by Claude)
+
+Before you give a number, name what it is a percent of.
+
+```text
+ the whole      what is written in the field
+ the part       how much of it fits the theme
+ what's left    where the scope is: the missing variables,
+                and the next things to be curious about
+
+ one way to say it:
+   of everything written in this field, about ___ fits,
+   and the ___ left over is where the scope is
+```
+
+The last June rule says "probability of theme correctness". That is not a
+yes or no on the theme. Look hard enough and every field has something
+that doesn't fit, so for and against can go back and forth without end.
+The number is a guess at a share. Say it for all six fields together, and
+again inside each field.
+
+It is a share of what is written because that is the one record both
+players and the scorer can check. (OWNER)
+
+```text
+ to check a share (PROPOSED, not tested)
+
+   draw papers by chance, not picked for the theme
+   give each one a closeness, 0 to 10
+   compare the spread with the share you said
+   then look at what the leftover papers have in common
+```
+
+A small draw gives a rough answer. In about 95 draws of 100, 60 papers
+land within 13 points of the real share, and 10 papers within 31.
+(PROPOSED)
 
 ## How the odds get weighed (OWNER, December 2026)
 
@@ -235,6 +272,7 @@ AI family (Claude).
  one block for each study or theme
 
    what I placed, and how sure (0 to 100):
+   for a theme: percent of what, and the share I said:
    experiments, and the aperture of each:
    closeness (0 to 10), and who scored it:
    where it holds, and where the scope ends:
