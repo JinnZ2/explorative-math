@@ -1,0 +1,24 @@
+{
+  "prereg_version": "1",
+  "written": "2026-12-26, before any angle was compared with any soil value",
+  "writer": "Perplexity (self-reported model: GLM 5.3, Computer orchestrator)",
+  "question": "docs/ground_phase_angle_2026-12-25.md gap G3: does measured soil texture or bulk density line up with each USCRN station's phase angle?",
+  "angle_source": "runs/station_phase_angle_seed0.json (experiment bh, seed 0), year band 330-400 days, 78 kept stations, angle in degrees. Not recomputed here; bh's reader is one model family (Claude), so gap G5 stays open.",
+  "soil_source": "Wilson et al. 2024, Vadose Zone Journal 4(4), vzj2.20336, Table 1: per-station sand %, silt %, clay % and bulk density (Mg m-3 = g cm-3), ranges across depths 0.05-1 m, taken from the same cores as Wilson et al. 2016 (vzj2016.05.0047). The 2016 supplementary XLS with all 70 stations is on a dead NOAA ATDD FTP server (ftp://ftp.atdd.noaa.gov), and no mirror was found on 2026-12-26 (Internet Archive offline, no web or code mirror). The 2024 Table 1 republishes 23 of the 70. Range -> midpoint; single values as printed; NA dropped per variable.",
+  "match": "21 of the 23 stations in Wilson 2024 Table 1 are among the 78 kept stations. Bowling Green KY and Sebring FL are not. Lincoln NE resolved by coordinates to NE_Lincoln_8_ENE (40.85, -96.57 against the paper's 40.84, -96.56). The 2024 Table 2 depth profiles (5 stations) are carried, not tested: too few.",
+  "test": {
+    "statistic": "Spearman rank correlation rho between each soil variable (sand, silt, clay, BD) and the station's year-band angle, over the matched stations",
+    "null": "angle values permuted across the matched stations, 100000 shuffles, two-sided p",
+    "counts_as_a_result": "|rho| >= 0.45 AND permutation two-sided p <= 0.0125 (0.05 / 4 soil variables, Bonferroni). Only then is a direction claimed.",
+    "otherwise": "no direction found at this coverage; stated as such, not as evidence of no relation",
+    "all_four": "all four variables reported regardless of outcome"
+  },
+  "what_it_does_not_establish": [
+    "21 of 78 stations; the other 57 have no recoverable per-station values from the 2016 table",
+    "range midpoints stand for depth structure the angle may actually respond to",
+    "cores taken at sensor installation (before 2016) against angles read 2014-2023; soil is assumed unchanged",
+    "the 2024 paper's 23 stations were chosen for a conductivity study, not at random",
+    "the angle reader is one model family; only the matching is a second family",
+    "a rank correlation cannot say texture or density causes the angle"
+  ]
+}
