@@ -1,0 +1,6 @@
+WO-K3: literature check, non-integer-w spherical simplicial helix
+Source of eq 5.1: see explorative-math REFERENCES/related_studies.md:125-136 (the "R5" paper).
+1 Identify the R5 paper (authors, year, DOI). Quote what it says about which w are allowed.
+2 Is a closed spherical simplicial helix with non-Coxeter (non-integer) w known? Specifically
+  1+sec d = 3+2√2, cos(pairwise) = (1+2√2)/7, 24 points, 5-simplex, turns (1,7,12) in 6D.
+3 Return: quotes with page, read depth, NONE FOUND if nothing (≠ unknown to mathematics).
