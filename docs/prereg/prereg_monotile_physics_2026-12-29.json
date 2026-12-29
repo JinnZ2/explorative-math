@@ -1,0 +1,179 @@
+{
+ "prereg_version": 1,
+ "date": "2026-12-29",
+ "co_authored": "JinnZ2, Claude",
+ "status": "EXPERIMENTAL. Second list, written and committed before experiments/monotile_physics.py was run. The first list (prereg_monotile_2026-12-29.json) and its runs came earlier.",
+ "written_before_running": true,
+ "question": "Owner's questions, 2026-12-29: where does the shape hold up in magnetics, sound, optics, color, polarity and gravity; what does it give that others do not; how does it react; what is its natural environment; and is a frustrated magnet on it a keener sensor than one on a repeating floor?",
+ "already_seen_before_writing": [
+  "runs of the first list: stiffness isotropy (F11), seam length per area, strongest peaks at tile centres, and the angles of the strongest hat peaks (15.54 degrees off the axis), which match the published 15.52",
+  "papers found by search the same hour: arXiv:2609.04854 (nanomagnets on hat edges, built and imaged), 2612.06383 (its exact entropy), 2307.11054 (electrons on hat and spectre in a magnetic field), 2506.07561 (light diffraction off a hat array, measured), 2408.16476 (receiver arrays, computed), 2604.21165 (percolation), PMC11696205 (a chiral aperiodic pattern of molecules on silver; triangles, not this tile). Read as text extracts, not line by line. A prediction that restates one of them is marked CARRIED"
+ ],
+ "controls": {
+  "spectre_shape_periodic": "same Tile(1,1), both handednesses, repeats",
+  "hexagon": "repeats",
+  "kite": "repeats",
+  "penrose": "points only",
+  "random": "points only"
+ },
+ "magnetics": {
+  "M1": {
+   "test": "electrons hopping along tile edges, half a flux quantum through every tile: number of states at exactly zero energy = nullity of the signed adjacency matrix, over two large primes. Straight vertices that no other tile touches are merged",
+   "expect": {
+    "hat": "one per reflected tile: 22 on the 169-tile patch, and 8 with no field (CARRIED)",
+    "spectre": "one per odd-turned tile (CARRIED)",
+    "spectre_shape_periodic": "none per tile in the bulk: the count does not grow with area (not found in print)",
+    "hexagon": "none per tile in the bulk"
+   }
+  },
+  "M2": {
+   "test": "one magnet on each tile edge (two on a long hat edge), nearest neighbours, point dipoles: at each vertex list the lowest states, keep the pairs of edges whose relation is the same in all of them, and look for closed loops of such pairs that contradict themselves",
+   "expect": {
+    "hat": "one contradicting tile boundary per reflected tile, none on the others (CARRIED)",
+    "spectre": "the odd-turned tiles, not found in print",
+    "spectre_shape_periodic": "none",
+    "hexagon": "none"
+   }
+  },
+  "M3": {
+   "test": "one up/down spin per tile, touching tiles want to be opposite (antiferromagnet on the contact graph), single-spin Monte Carlo, same window for all: lowest energy, entropy left at low temperature",
+   "expect": {
+    "hexagon": "entropy near 0.323 per tile plus an edge excess (known)",
+    "hat": "some entropy left, less than the hexagon",
+    "spectre": "as the hat",
+    "spectre_shape_periodic": "same graph as the hexagon"
+   }
+  },
+  "M4_sensor": {
+   "test": "at T = 0.3 J with no field: a) answer to a tiny even field, chi*T = <M^2>/N; b) share of spins with no net pull from their neighbours, which any push can flip; c) how many tiles feel one pinned spin, sum over j of <s_i s_j>^2",
+   "line": "a floor is the keener sensor if a and b are both larger than the hexagon's by 10%",
+   "expect": {
+    "hat": "BREAKS: less keen than the hexagon, because most tiles have an odd number of neighbours and an odd number cannot cancel",
+    "spectre": "BREAKS, same reason"
+   }
+  },
+  "M5": {
+   "test": "magnetisation against field, T = 0.3 J, field 0 to 8 J",
+   "expect": {
+    "hexagon": "flat step at 1/3 (known)",
+    "hat": "no flat step at 1/3; more than one smaller step or a slope"
+   }
+  },
+  "M6": {
+   "derived": "every tile has the same area, so one flux quantum per tile brings the whole spectrum back; with two tile areas in the golden ratio (Penrose) it never comes back. CARRIED for the hat"
+  },
+  "not_tested": [
+   "real dipolar long-range forces",
+   "superconducting networks and vortex pinning",
+   "magnonics",
+   "any measurement: nothing here is a material"
+  ]
+ },
+ "sound": {
+  "A1": {
+   "test": "receivers at the tile corners, density matched: strongest false peak of the array response for |k| up to 11 (same search as F01)",
+   "expect": {
+    "hat": "over 0.5, aliases like the grid it sits on (CARRIED in kind)",
+    "spectre": "under 0.35 (CARRIED in kind)",
+    "hexagon": "over 0.9",
+    "kite": "over 0.5"
+   }
+  },
+  "A2": {
+   "derived_from_first_run": "sound speed is the same in every direction for hat and spectre, not for the same tile repeating"
+  },
+  "not_tested": [
+   "sound band gaps",
+   "damping",
+   "bending beams, the case in which others report zero sideways bulge"
+  ]
+ },
+ "optics": {
+  "O1": {
+   "test": "handedness of the spot pattern: overlap of the 24 strongest spots with their mirror image, best over all mirror lines",
+   "expect": {
+    "hexagon": "over 0.95",
+    "penrose": "over 0.85",
+    "kite": "over 0.95",
+    "hat": "under 0.6",
+    "spectre": "under 0.8",
+    "spectre_shape_periodic": "over 0.95"
+   }
+  },
+  "O2": {
+   "test": "color: number of different spot distances with intensity over 1% of N^2 and |k| < 11; each distance sends another color to the same eye",
+   "expect": {
+    "hat": "at least 3 times the hexagon",
+    "spectre": "at least 3 times the hexagon"
+   }
+  },
+  "not_tested": [
+   "polarised light: this is scalar. A measured dependence on left or right circular light is published for the hat, 2506.07561 and Nature Communications 17, 6085"
+  ]
+ },
+ "polarity": {
+  "O3": {
+   "test": "give each tile an arrow fixed in it: size of the mean arrow, of the mean axis (double angle), and share of one hand minus the other",
+   "expect": {
+    "hat": "mean arrow and mean axis under 0.05; handedness 0.745",
+    "spectre": "under 0.05, under 0.05, 1",
+    "spectre_shape_periodic": "mean arrow 0 or not, unknown; mean axis over 0.2; handedness 0"
+   }
+  }
+ },
+ "gravity": {
+  "G1": {
+   "test": "a wall built of the tiles, standing: sideways lean per unit of sag from the full stiffness table, worst over all directions",
+   "expect": {
+    "hat": "under 0.05",
+    "spectre": "under 0.05",
+    "hexagon": "under 0.01",
+    "spectre_shape_periodic": "over 0.2"
+   }
+  },
+  "G2": {
+   "test": "pouring on the kite grid, sides joined: a piece falls straight down, slides down left or right when blocked, stops when nothing is lower. a) poured: one random orientation. b) settled: of all orientations and columns take the lowest resting place. Filling of the middle of the pile, share of pieces with no gap beside them. A model on a grid: no friction, no tilting, no bounce",
+   "expect": {
+    "hat": "a) 0.6 to 0.85; b) under 0.97, gaps remain, the order is lost",
+    "hexagon": "1.00 in both",
+    "rhombus": "b) 1.00",
+    "chevron": "b) over the hat"
+   }
+  },
+  "G3": {
+   "test": "on how many sides does one tile stand: hull sides with the centre of mass above them",
+   "expect": {
+    "hexagon": "6",
+    "hat": "3 to 5",
+    "spectre": "4 to 8"
+   }
+  },
+  "not_tested": [
+   "real grains with friction",
+   "three dimensions",
+   "shaking over time"
+  ]
+ },
+ "natural_environment": {
+  "N1": {
+   "derived_from_first_run": "seam per area: hexagon 1.86, spectre 2.45, hat 2.47. Anything that saves seam (soap film, comb) picks the hexagon, not this"
+  },
+  "N2": {
+   "derived": "a complete floor of a given tile always has the same seam per tile, so seam energy cannot choose between the repeating and the non-repeating floor of Tile(1,1); only the ban on the mirrored tile does"
+  },
+  "N3": {
+   "test": "growth from one tile on the kite grid, always filling the empty kite with the fewest ways to fill it, at random among those: number of tiles at the first kite that nothing fits, 200 growths",
+   "expect": {
+    "hat": "median under 60",
+    "hexagon": "never stuck",
+    "rhombus": "median larger than the hat",
+    "chevron": "median larger than the hat"
+   }
+  }
+ },
+ "encoders": {
+  "magnetic": "geometric mode needs field lines in tesla; magnonic mode takes a material name and no shape, so it cannot see the tile",
+  "light": "fed the color sent to one angle; its left/right bit cannot be set from a scalar run",
+  "gravity": "fed the standing heights"
+ }
+}
