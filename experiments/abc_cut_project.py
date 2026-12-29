@@ -22,6 +22,7 @@ small measurements test three links between the two routes:
 
 The seed is logged for the schema; no step here draws random numbers.
 """
+import bisect
 import math
 import sys
 from pathlib import Path
@@ -94,26 +95,44 @@ def part_A(cfg):
 
 
 # ------------------------------------------------------ B: 7-smooth on log n
-def smooth_integers(xmax):
-    """Every n = 2^a 3^b 5^c 7^d with log n <= xmax, as (n, (a, b, c, d))."""
+def smooth_integers(xmax, primes=SMOOTH_PRIMES):
+    """Every n built from `primes` with log n <= xmax, as (n, exponent tuple).
+    The loop bounds carry a 1e-12 slack for pruning only; membership is decided
+    by math.log(n) <= xmax on the exact integer."""
+    lp = [math.log(p) for p in primes]
     out = []
-    lp = [math.log(p) for p in SMOOTH_PRIMES]
-    a = 0
-    while a * lp[0] <= xmax + 1e-12:
-        b = 0
-        while a * lp[0] + b * lp[1] <= xmax + 1e-12:
-            c = 0
-            while a * lp[0] + b * lp[1] + c * lp[2] <= xmax + 1e-12:
-                d = 0
-                while a * lp[0] + b * lp[1] + c * lp[2] + d * lp[3] <= xmax + 1e-12:
-                    n = 2 ** a * 3 ** b * 5 ** c * 7 ** d
-                    if math.log(n) <= xmax:
-                        out.append((n, (a, b, c, d)))
-                    d += 1
-                c += 1
-            b += 1
-        a += 1
+
+    def walk(i, partial_log, n, exps):
+        if i == len(primes):
+            if math.log(n) <= xmax:
+                out.append((n, tuple(exps)))
+            return
+        e, pl, nn = 0, partial_log, n
+        while pl <= xmax + 1e-12:
+            walk(i + 1, pl, nn, exps + [e])
+            e += 1
+            pl += lp[i]
+            nn *= primes[i]
+
+    walk(0, 0.0, 1, [])
     return out
+
+
+_SORTED = {}
+
+
+def sorted_smooth(xmax, primes=SMOOTH_PRIMES):
+    """Sorted exact integers and their float logs, computed once per (xmax, primes)."""
+    key = (xmax, tuple(primes))
+    if key not in _SORTED:
+        ns = sorted(n for n, _ in smooth_integers(xmax, primes))
+        _SORTED[key] = (ns, [math.log(n) for n in ns])
+    return _SORTED[key]
+
+
+def window(ns, logs, X):
+    """The exact integers whose log lies in (X - 1, X]."""
+    return ns[bisect.bisect_right(logs, X - 1):bisect.bisect_right(logs, X)]
 
 
 def log_gap(n1, n2):
@@ -127,18 +146,15 @@ def lsq_slope(xs, ys):
     return sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sxx
 
 
-def part_B(cfg):
+def part_B(cfg, primes=SMOOTH_PRIMES):
     Xs = cfg["smooth_X"]
-    pts = smooth_integers(max(Xs))
-    ns = sorted(n for n, _ in pts)
-    exact_distinct = len(set(ns)) == len(ns)          # injective on Z^4_{>=0}
-    float_logs = [math.log(n) for n in ns]
-    float_collisions = len(float_logs) - len(set(float_logs))
-    logs = float_logs
+    ns, logs = sorted_smooth(max(Xs), primes)
+    exact_distinct = len(set(ns)) == len(ns)          # injective on Z^k_{>=0}
+    float_collisions = len(logs) - len(set(logs))
     rows = []
     for X in Xs:
-        N = sum(1 for v in logs if v <= X)
-        inside = [n for n, v in zip(ns, logs) if X - 1 < v <= X]
+        N = bisect.bisect_right(logs, X)
+        inside = window(ns, logs, X)
         mg = (min(log_gap(a, b) for a, b in zip(inside, inside[1:]))
               if len(inside) > 1 else None)
         rows.append({"X": X, "N": N, "N_over_X": N / X, "min_gap": mg,
@@ -146,21 +162,21 @@ def part_B(cfg):
     sel = [r for r in rows if r["X"] >= cfg["slope_from"]]
     slope = lsq_slope([math.log(r["X"]) for r in sel], [math.log(r["N"]) for r in sel])
     leading = 1.0
-    for p in SMOOTH_PRIMES:
+    for p in primes:
         leading *= math.log(p)
-    leading = 1.0 / (math.factorial(len(SMOOTH_PRIMES)) * leading)
+    leading = 1.0 / (math.factorial(len(primes)) * leading)
     rising = all(b["N_over_X"] > a["N_over_X"] for a, b in zip(rows, rows[1:]))
     gaps = [r["min_gap"] for r in rows if r["min_gap"] is not None]
     p2 = exact_distinct and gaps[-1] < 1e-3 and gaps[-1] < gaps[0]
     p3 = rising and 3.0 <= slope <= 4.0
-    return {"primes": list(SMOOTH_PRIMES), "lattice": "Z^4 exponent vectors",
+    return {"primes": list(primes), "lattice": "Z^%d exponent vectors" % len(primes),
             "map": "log n = sum of e_p log p (linear in the exponents)",
             "selection": "all exponents >= 0 (a cone in Z^4), not a strip over a compact window",
             "points_enumerated": len(ns), "exact_integers_distinct": exact_distinct,
             "float_log_collisions": float_collisions,
             "rows": rows, "slope_fit_from_X": cfg["slope_from"], "slope": slope,
             "leading_term_coefficient": leading,
-            "leading_term_at_largest_X": leading * max(Xs) ** len(SMOOTH_PRIMES),
+            "leading_term_at_largest_X": leading * max(Xs) ** len(primes),
             "N_over_X_rising_every_step": rising,
             "P2": "HOLDS" if p2 else "FAILS", "P3": "HOLDS" if p3 else "FAILS",
             "bound": ("min_gap from exact integers (log1p of the exact difference); "
@@ -261,23 +277,26 @@ def abc_of_pair(n1, n2):
             "q_above_1": c > r}
 
 
-def part_D(cfg):
+def part_D(cfg, primes=SMOOTH_PRIMES):
     """Where the two routes touch. In the log picture of B, the closest pairs of
     points are lattice vectors whose projection is nearly 0. Each such pair is an
-    abc triple whose two outer terms are 7-smooth (rad at most 210)."""
+    abc triple whose two outer terms are smooth (rad at most the product of
+    the primes: 210 for 2..7, 510510 for 2..17)."""
     xmax = max(cfg["smooth_X"])
-    ns = sorted(n for n, _ in smooth_integers(xmax))
-    logs = [math.log(n) for n in ns]
+    ns, logs = sorted_smooth(xmax, primes)
+    prod = 1
+    for p in primes:
+        prod *= p
     consecutive = [(a, b) for a, b in zip(ns, ns[1:]) if b - a == 1]
     rows = []
     for X in cfg["smooth_X"]:
-        inside = [n for n, v in zip(ns, logs) if X - 1 < v <= X]
+        inside = window(ns, logs, X)
         g, n1, n2 = min((log_gap(a, b), a, b) for a, b in zip(inside, inside[1:]))
         t = abc_of_pair(n1, n2)
         rows.append(dict(X=X, n1=n1, n2=n2, log_gap=g, **t))
     # sufficient condition (DERIVED): rad(a c) <= 210 and rad(b) <= b, so
     # 210 * b < c gives q > 1; b / c = 1 - n1/n2, so log_gap < -log(1 - 1/210)
-    cut = -math.log(1 - 1 / 210)
+    cut = -math.log(1 - 1 / prod)
     below = [r for r in rows if r["log_gap"] < cut]
     return {"label": "EXPLORE: not in the pre-registration",
             "consecutive_7_smooth_pairs": len(consecutive),
@@ -293,6 +312,57 @@ def part_D(cfg):
             "bound": ("smooth set enumerated to log n <= " + str(xmax)
                       + "; consecutive pairs are complete there only because the largest "
                       "is far below that bound (Stormer's theorem, carried, not run)")}
+
+
+# ------------------------------------------------ 7D addendum (Q1-Q6)
+PRIMES_7D = (2, 3, 5, 7, 11, 13, 17)
+
+
+def lattice_share(tmax, prime_sets):
+    """Of the q > 1 shadows with t <= tmax, how many have every prime of
+    (t-1) t (t+1) inside each prime set (= fit in that k-direction lattice)."""
+    spf = spf_sieve(tmax + 1)
+    hits, held, support = [], {len(ps): [] for ps in prime_sets}, set()
+    for t in range(2, tmax + 1):
+        a, b, c, r, ps = shadow(t, spf)
+        if c > r:
+            hits.append(t)
+            support |= ps
+            for pset in prime_sets:
+                if ps <= set(pset):
+                    held[len(pset)].append(t)
+    return {"tmax": tmax, "q_above_1": len(hits), "distinct_primes_used": len(support),
+            "held_by_lattice": {str(k): {"count": len(v), "t": v} for k, v in held.items()}}
+
+
+def run7(cfg):
+    B = part_B(cfg, PRIMES_7D)
+    D = part_D(cfg, PRIMES_7D)
+    tmax = 10000 if 10000 in cfg["abc_T"] else max(cfg["abc_T"])
+    E = lattice_share(tmax, (SMOOTH_PRIMES, PRIMES_7D))
+    gaps = [r["min_gap"] for r in B["rows"] if r["min_gap"] is not None]
+    slope = B["slope"]
+    top7 = max(r["q"] for r in D["closest_pair_per_window"])
+    full = 40 in cfg["smooth_X"] and tmax == 10000
+    v = {
+        "Q1": "HOLDS" if (B["exact_integers_distinct"] and (not full or gaps[-1] < 1e-7))
+              else "FAILS",
+        "Q2": "HOLDS" if (B["N_over_X_rising_every_step"]
+                          and (not full or 4.5 <= slope <= 7.0)) else "FAILS",
+        "Q3": ("HOLDS" if (D["consecutive_7_smooth_pairs"] == 108
+                           and D["largest_consecutive_pair"] == [11859210, 11859211])
+               else "FAILS") if full else None,
+        "Q4": "HOLDS" if (D["windows_below_cut_all_q_above_1"]
+                          and (not full or D["windows_below_cut"] >= 10)) else "FAILS",
+        "Q5": "HOLDS" if top7 < 1.5679 else "FAILS",
+        "Q6": ("HOLDS" if (E["held_by_lattice"]["4"]["count"] <= 15
+                           and E["held_by_lattice"]["7"]["count"] <= 30) else "FAILS")
+              if tmax == 10000 else None,
+    }
+    D["note"] = ("key names say 7_smooth because the 4D run named them; here the set "
+                 "is the 17-smooth integers (primes 2..17)")
+    return {"B_smooth_7d": B, "D_touch_point_7d": D, "E_lattice_share": E,
+            "top_q_closest_pairs_7d": top7, "predictions": v}
 
 
 def run(cfg):
@@ -318,6 +388,16 @@ def main(argv):
         None, None, strict_json=True)
     print(path)
     for k, v in verdicts.items():
+        print(k, v)
+    out7 = run7(cfg)
+    prm7 = dict(prm, primes=list(PRIMES_7D),
+                prereg="docs/prereg/prereg_abc_cut_project_7d_2026-12-29.json",
+                prereg_commit="fb6b2a02cc24ebab95b3102c9656aa455f5132c3")
+    path7 = emlib.write_run(
+        NAME + "_7d" + ("_small" if small else ""), seed, prm7, out7, None, None,
+        None, None, strict_json=True)
+    print(path7)
+    for k, v in out7["predictions"].items():
         print(k, v)
     return out
 

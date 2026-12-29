@@ -79,5 +79,37 @@ class TestTouchPoint(unittest.TestCase):
         self.assertTrue(out["D_explore_touch_point"]["windows_below_cut_all_q_above_1"])
 
 
+class TestSevenD(unittest.TestCase):
+    def test_consecutive_17_smooth_pairs(self):
+        ns, _ = acp.sorted_smooth(math.log(400000), acp.PRIMES_7D)
+        pairs = [(a, b) for a, b in zip(ns, ns[1:]) if b - a == 1]
+        self.assertEqual(len(pairs), 108)            # OEIS A002071, 7th term
+        self.assertEqual(pairs[-1], (336140, 336141))  # OEIS A002072, 7th term
+
+    def test_consecutive_7_smooth_pairs(self):
+        ns, _ = acp.sorted_smooth(math.log(10000))
+        pairs = [(a, b) for a, b in zip(ns, ns[1:]) if b - a == 1]
+        self.assertEqual(len(pairs), 23)             # OEIS A002071, 4th term
+        self.assertEqual(pairs[-1], (4374, 4375))    # OEIS A002072, 4th term
+
+    def test_new_top_triple(self):
+        t = acp.abc_of_pair(5 ** 11 * 13 ** 2, 2 ** 8 * 3 ** 8 * 17 ** 3)
+        self.assertEqual(t["b"], 283)
+        self.assertEqual(t["rad"], 2 * 3 * 5 * 13 * 17 * 283)
+        self.assertGreater(t["q"], 1.58)
+
+    def test_lattice_share(self):
+        e = acp.lattice_share(10000, (acp.SMOOTH_PRIMES, acp.PRIMES_7D))
+        self.assertEqual(e["q_above_1"], 78)
+        self.assertEqual(e["held_by_lattice"]["4"]["t"], [2, 8, 49])
+        self.assertEqual(e["held_by_lattice"]["7"]["count"], 7)
+
+    def test_small_7d_verdicts(self):
+        out = acp.run7(acp.SMALL)
+        self.assertEqual(out["predictions"]["Q1"], "HOLDS")
+        self.assertEqual(out["predictions"]["Q2"], "HOLDS")
+        self.assertTrue(out["D_touch_point_7d"]["windows_below_cut_all_q_above_1"])
+
+
 if __name__ == "__main__":
     unittest.main()
