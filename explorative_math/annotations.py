@@ -18,7 +18,10 @@ from .storage import (DatasetError, append_jsonl, dataset_lock, decode_json,
                       find_record, load_manifest, read_jsonl)
 
 INTEREST_SLOTS = ("human_interest", "ai_interest")
+INTEREST_SCALE = (1, 2, 3, 4, 5)          # 5 = most curious; 1 = least
+GRADED_GAP = 2                            # PROPOSED, see docs/schema.md
 DIVERGENCE_RULE = "explicit_nonnull_boolean_disagreement:v1"
+GRADED_DIVERGENCE_RULE = "explicit_nonnull_graded_disagreement:v1"
 ANNOTATION_FIELDS = frozenset({"id", "entry_id", "slot", "value", "observer", "reason",
                               "method", "status", "timestamp"})
 NOTE_FIELDS = frozenset({"id", "status", "text", "references", "timestamp"})
@@ -52,8 +55,13 @@ def check_observer_value(slot: str, value: Any, method: str | None = None) -> No
     if method is not None:
         nonblank("method", method)
     if slot in INTEREST_SLOTS:
-        if value is not None and type(value) is not bool:
-            raise ValidationError("interest value must be true, false, or null")
+        if value is None or type(value) is bool:
+            pass                          # the original two-valued report
+        elif type(value) is int and value in INTEREST_SCALE:
+            pass                          # the graded report, 1 to 5, 5 = most curious
+        else:
+            raise ValidationError("interest value must be true, false, an integer "
+                                  "1 to 5 (5 = most curious), or null")
     elif slot == "compressibility":
         if value is not None:
             if isinstance(value, bool) or not isinstance(value, (int, float)):
@@ -94,9 +102,45 @@ def check_annotation(row: Mapping[str, Any], sequence: int | None = None) -> Non
     check_observer_value(row["slot"], row["value"], row["method"])
 
 
+def interest_pair_kind(values: Mapping[str, Any]) -> str:
+    """Which scale both reports are on: 'boolean', 'graded', or 'not_comparable'.
+
+    A pair with one boolean and one graded value is not comparable: the two
+    scales are not the same instrument, and nothing here maps one onto the
+    other. See the anchor point in docs/schema.md.
+    """
+    human, ai = values["human_interest"], values["ai_interest"]
+    if type(human) is bool and type(ai) is bool:
+        return "boolean"
+    if type(human) is int and type(ai) is int:
+        return "graded"
+    return "not_comparable"
+
+
 def is_divergent(values: Mapping[str, Any]) -> bool:
+    """The original two-valued rule, unchanged: explicit_nonnull_boolean_disagreement:v1."""
     human, ai = values["human_interest"], values["ai_interest"]
     return type(human) is bool and type(ai) is bool and human != ai
+
+
+def is_graded_divergent(values: Mapping[str, Any]) -> bool:
+    """explicit_nonnull_graded_disagreement:v1 (PROPOSED): both reports are on the
+    1 to 5 scale and they are at least GRADED_GAP apart."""
+    human, ai = values["human_interest"], values["ai_interest"]
+    if interest_pair_kind(values) != "graded":
+        return False
+    return abs(human - ai) >= GRADED_GAP
+
+
+def divergence_state(values: Mapping[str, Any]) -> tuple[bool, str | None]:
+    """(is a disagreement open, which rule says so). The rule id for a boolean
+    pair is the one it has always been."""
+    kind = interest_pair_kind(values)
+    if kind == "boolean":
+        return is_divergent(values), DIVERGENCE_RULE
+    if kind == "graded":
+        return is_graded_divergent(values), GRADED_DIVERGENCE_RULE
+    return False, None
 
 
 def derive_divergence(annotation: Mapping[str, Any], previous: Mapping[str, Any],
@@ -107,16 +151,18 @@ def derive_divergence(annotation: Mapping[str, Any], previous: Mapping[str, Any]
     after = {slot: current[slot] for slot in INTEREST_SLOTS}
     if before == after:
         return None
-    was_open, now_open = is_divergent(before), is_divergent(after)
+    (was_open, rule_before) = divergence_state(before)
+    (now_open, rule_after) = divergence_state(after)
     if not was_open and not now_open:
         return None
     event = "opened" if not was_open else ("changed" if now_open else "resolved")
+    rule = rule_after if now_open else rule_before
     return {"id": f"divergence-{sequence:012d}", "entry_id": annotation["entry_id"],
             "status": "DERIVED", "event": event, "values": after,
             "previous_values": before,
             "annotation_ids": {slot: annotation_ids[slot] for slot in INTEREST_SLOTS},
             "cause_event": "explicit_annotation", "cause_annotation_id": annotation["id"],
-            "derivation_rule": DIVERGENCE_RULE, "timestamp": annotation["timestamp"]}
+            "derivation_rule": rule, "timestamp": annotation["timestamp"]}
 
 
 def iter_expected_divergence(annotations: Iterable[Mapping[str, Any]]) -> Iterator[dict[str, Any]]:

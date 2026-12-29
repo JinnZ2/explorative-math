@@ -72,7 +72,9 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual(show_record(self.path,self.entry)['divergence_note'],'my note')
 
     def test_bad_interest_and_unknown_reference(self):
-        for value in (0,1,'true'):
+        # 1 is now a legal graded report (1 to 5); 0, 6, text and non-integers are not.
+        # Changed 2026-12-29 with the graded interest scale; see docs/schema.md.
+        for value in (0,6,'true',2.5):
             with self.assertRaises(ValueError):
                 observe(self.path,self.entry,'human_interest',value,'test','reason')
         with self.assertRaises(ValueError):
