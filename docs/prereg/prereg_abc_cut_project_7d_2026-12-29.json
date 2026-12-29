@@ -1,0 +1,29 @@
+{
+  "prereg_version": "1",
+  "mode": "CONFIRM for Q1-Q6; anything else observed is EXPLORE",
+  "repo": "https://github.com/JinnZ2/explorative-math",
+  "repo_commit": "3e796eb6308d08358afa8fb47938194a34e5e9a3 (PR 46 head, before the 7D run)",
+  "written_before_running": true,
+  "date": "2026-12-29",
+  "co_authored": "JinnZ2, Claude",
+  "status": "EXPERIMENTAL addendum to docs/prereg/prereg_abc_cut_project_2026-12-29.json. No claim about the abc conjecture.",
+  "request": "Owner, voice transcript 2026-12-29, on adding a run with the primes 2 through 17: 'It would be interesting to see.'",
+  "what_changes": "The log lattice goes from 4 directions (primes 2, 3, 5, 7) to 7 directions (2, 3, 5, 7, 11, 13, 17). Same tests, same X grid (10..40 step 2), same abc line. The 4D run file runs/abc_cut_project_seed0.json must come out byte-identical; the 7D results go to their own run file.",
+  "definitions": {
+    "smooth7": "the 17-smooth integers n = 2^a 3^b 5^c 7^d 11^e 13^f 17^g, read on the line log n. Lattice Z^7, linear map, selection all exponents >= 0.",
+    "cut7": "-log(1 - 1/510510): rad(a c) <= 2*3*5*7*11*13*17 = 510510 and rad(b) <= b, so a pair n1 < n2 with log(n2/n1) below cut7 gives an abc triple with q > 1 (DERIVED, same step as the 4D cut 0.00477).",
+    "lattice_share": "of the q > 1 shadows of (t-1)^2 + 4t = (t+1)^2 with t <= 10000, how many have every prime of (t-1) t (t+1) inside the prime set: these are the shadows a k-direction lattice can hold."
+  },
+  "expectations_before_any_run": {
+    "Q1_injective_dense": "exponent vectors to integers stay one-to-one (0 repeats among exact integers); min gap in (X-1, X] at X = 40 is below 1e-7 (4D gave 7.05e-6).",
+    "Q2_not_a_model_set": "N(X)/X rises at every step over X = 10..40; least-squares slope of log N against log X over X = 20..40 lies between 4.5 and 7.0 (leading term X^7, lower terms pull it down more than in 4D, where it was 3.66 against 4).",
+    "Q3_consecutive_pairs": "the number of consecutive pairs (n, n+1) both 17-smooth is 108, the largest is (11859210, 11859211). Written from memory of OEIS A002071 / A002072 before checking; 4D gave 23, which is A002071's entry for 4 primes as remembered.",
+    "Q4_meeting_point": "in every window whose closest pair has log gap below cut7, that pair is an abc triple with q > 1 (forced by the DERIVED cut; a failure means a code error). Additionally expected: at least 10 of the 16 windows have their closest pair below cut7.",
+    "Q5_meeting_point_quality": "the highest q among the 7D closest pairs is lower than the 4D top (1.5679): radicals up to 510510 dilute q faster than the closer gaps raise it.",
+    "Q6_backward_still_short": "lattice_share at t <= 10000: 4 directions hold at most 15 of the 78 hits; 7 directions hold at most 30 of 78 (under 40 percent). The 78 hits use 69 distinct primes, so no 7-direction lattice holds them all."
+  },
+  "what_would_change_the_reading": {
+    "Q2": "slope near 1 would mean the 7D selection behaves like a compact window; link L4 would flip to HOLDS.",
+    "Q6": "a share near 78 of 78 would mean the line's high-quality shadows live in a small lattice after all; link L5 would be reopened."
+  }
+}
