@@ -439,12 +439,18 @@ count under it still meet the rank in rank 3?
 (-0.232), and the q > 1 points sit on few-run words. Is there a reading of
 the path (run count, longest run, run lengths' square content, Berggren word)
 that ranks with q, and does it hold as the bound grows?
-- Status: PROPOSED (not run).
+- Status: RUN 2026-12-29, answered NO for the declared readings (was PROPOSED).
 - Resolved when: the readings are declared before a run, and a logged run at
   reduced y >= 300 gives the rank correlation of q with each, every point in
   the bound (no sampling), beside the y <= 100 values of
   runs/abc_shadow_surface_seed0.json.gz; a reading counts only if its sign and
   size hold at both bounds.
+- RUN 2026-12-29 (experiments/q27_path_rank.py, runs/q27_path_rank_seed0.json.gz,
+  readings declared first in docs/prereg/prereg_q27_q28_2026-12-29.json):
+  ANSWERED NO for the five declared readings at y <= 100 and y <= 300 (3,043 and
+  27,397 points, no sampling). Only the run count, already in this entry, is at or
+  above the pre-registered cut, and it falls from -0.232 to -0.202 as the bound
+  triples. Report: docs/q27_q28_sweeps_2026-12-29.md.
 
 **Q28. One form instead of a square root, and addition beside multiplication.**
 (from be) In Cl(3,0) the charts that can carry integer multiplication are the
@@ -459,12 +465,21 @@ the same time, so that the sum of two shapes decodes to the sum of the two
 numbers and the product to the product (in be, the digit spread carries a
 restricted addition and no multiplication; the four-dimensional chart carries
 multiplication and not addition)?
-- Status: PROPOSED (not run).
+- Status: RUN 2026-12-29, both halves answered NO (was PROPOSED).
 - Resolved when: the algebra and the decode are declared before a run, and a
   logged run gives, for every n in a stated range, whether the walk back is
   exact and whether each of the two operations is carried, with every failure
   kept and its reason given; a chart counts as carrying an operation only if
   every tested pair in the bound decodes, no sampling.
+- RUN 2026-12-29 (experiments/q28_charts.py, runs/q28_charts_seed0.json, charts and
+  decodes declared first in docs/prereg/prereg_q27_q28_2026-12-29.json): BOTH HALVES
+  ANSWERED NO. No quadratic form <M s(M)>_0 on any of the three dimension-4 charts is
+  scalar-valued, so the square root is not removable by a degree-2 form of this
+  family; the eight scalar-valued forms are the two the repo already had and each
+  misses infinitely many integers. No chart carries both operations: the
+  four-dimensional chart carries multiplication on every pair and addition on none,
+  the digit spread the reverse, and the digit spread's product decodes correctly only
+  below 100 (first failure 10 x 10). Report: docs/q27_q28_sweeps_2026-12-29.md.
 
 **Q29. One angle at every period, and it is not 45.** (from bh) Between 20 and
 100 cm the temperature wave at Oakley KS reads 47 to 50 degrees and at
