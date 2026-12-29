@@ -658,16 +658,15 @@ Where no physics anchor exists or is unknown, the anchor is marked `VOID`.
   for exact decimal arithmetic rather than float money; currency tagging is
   absent / left to user code).
 
-#### B4. Base 10 assumed for human-facing values (the owner's culture counts base 12)
+#### B4. Base 10 assumed for human-facing values (other bases are in use)
 - convention:
   Default integer/decimal formatting, `POW10_U64` / `swar4_dec` decimal
   parsers, and `pkg/decimal` (`10^(-scale)`) assume base 10 as the default
   human-facing numeral system, even though `std/parse.blood` includes a
   general `DIGIT_LUT` / `RADIX_SAFE_DIGITS` table for bases 2..36.
 - where it breaks:
-  Human-facing displays, inputs, and counting systems in base 12 (duodecimal,
-  the owner's cultural counting base) or other non-decimal bases (base 20
-  Maya vigesimal, base 60 sexagesimal).
+  Human-facing displays, inputs, and counting systems in non-decimal bases
+  (e.g. base 12 duodecimal, base 20 Maya vigesimal, base 60 sexagesimal).
 - physics anchor:
   VOID — numeral radix (base 2, 10, 12, 20, 60) is a human/machine
   representation convention; physical quantities themselves are radix-invariant
