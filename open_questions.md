@@ -503,3 +503,15 @@ is one model family's.
 - Resolved when: another family, or a person, codes the angle from the
   definition in docs/ground_phase_angle_2026-12-25.md without opening
   toolkit/uscrn.py, on the same files, and logs the 78 angles beside these.
+
+**Q33. Two starts, one net: exactly, or only to 50 digits?** (from irreversible.py) At step
+0.1, two starts 2.00 apart in one weight train to nets 3e-44 apart.
+- Status: PROPOSED (not run).
+- Resolved when: arithmetic with proven error bounds shows a true pair near
+  this one, or shows that there is none.
+
+**Q34. How often do steps merge in a real small model?** (from irreversible.py) One step is
+one-to-one below 1 / (steepest curvature). Trained models are often past that.
+- Status: PROPOSED (not run).
+- Resolved when: the share of merged pasts is counted against step size in a
+  model someone trains for its own sake, with the way of drawing starts logged.
