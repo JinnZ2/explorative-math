@@ -291,6 +291,18 @@ experiments/
   necedah_suspects.py     bj one station's 1.26: suspects stepped one at a time, learned on five
                              years and judged on five unseen (--data DIR); --small; report for
                              bf-bj docs/ground_phase_angle_2026-12-25.md
+  monotile_*.py           -- EXPERIMENTAL (letter left void, others are open in pull requests).
+                             The hat and the spectre from exact addresses (exact/monotile.py,
+                             readings in toolkit/tilings.py), five control floors:
+                             monotile_battery (20 families, 12 principles of
+                             Rosetta-Shape-Core), monotile_lift (4D address, 3D block in
+                             exact/biprism.py), monotile_physics (magnetics, sound, optics,
+                             gravity, growth), monotile_bridge (--bridge PATH --rosetta PATH,
+                             reads the sister repos' own code; one reading needs numpy),
+                             monotile_pictures. Pre-registered in
+                             docs/prereg/prereg_monotile_2026-12-29.json and
+                             prereg_monotile_physics_2026-12-29.json; --small;
+                             report docs/monotile_2026-12-29.md
   exact_inflation.py      s  Fibonacci / pentagon / Penrose inflation in exact forms:
                              two constructions per level must be EQUAL; --small
   field_response.py       t  hexagonal sheet under a gradient field + uniform control;
