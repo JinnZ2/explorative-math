@@ -80,7 +80,7 @@ G4  Mirror test covers wiring-preserving relabellings only; unlabelled symmetrie
 
 ## Provenance
 ```text
-asked for: Kavik, voice, 2026-12-12 ("Yes, please" to the run; "Merge, please" to the commit)
+asked for: the owner, voice, 2026-12-12 ("Yes, please" to the run; "Merge, please" to the commit)
 background carried (her words, voice): "time is kind of an aspect of these shapes, but in relation to what?";
   axes added per what the problem needs (thermodynamics, electromagnetism, strong force)
 V1-V5: reasoning from a voice assistant on the same call, put to test here, not taken as given
