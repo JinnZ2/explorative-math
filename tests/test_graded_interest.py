@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT))
 from explorative_math.annotations import (  # noqa: E402
     DIVERGENCE_RULE, GRADED_DIVERGENCE_RULE, GRADED_GAP, INTEREST_SCALE,
     divergence_state, interest_pair_kind, is_divergent, is_graded_divergent,
-    observe, parse_observer_value)
+    observe, parse_observer_value, same_pair, same_report)
 from explorative_math.core import ValidationError  # noqa: E402
 from explorative_math.geometry import (  # noqa: E402
     count_geometry, iter_geometry_runs, validate_geometry_config)
@@ -31,6 +31,28 @@ class TestValues(unittest.TestCase):
         self.assertEqual(parse_observer_value("human_interest", "4"), 4)
         self.assertIs(parse_observer_value("human_interest", "false"), False)
         self.assertIsNone(parse_observer_value("human_interest", "null"))
+
+
+class TestSameReport(unittest.TestCase):
+    """True == 1 in Python, so the scale change has to be compared by type too.
+    GPT's WO-GRADEINT1 review found this as a REVIEW_FAIL, 2026-12-29."""
+
+    def test_a_boolean_and_an_integer_are_not_the_same_report(self):
+        self.assertFalse(same_report(True, 1))
+        self.assertFalse(same_report(1, True))
+        self.assertFalse(same_report(False, 0))
+        self.assertFalse(same_report(None, False))
+
+    def test_the_same_value_on_the_same_scale_is(self):
+        self.assertTrue(same_report(True, True))
+        self.assertTrue(same_report(3, 3))
+        self.assertTrue(same_report(None, None))
+        self.assertFalse(same_report(3, 4))
+
+    def test_same_pair_reads_both_slots(self):
+        self.assertTrue(same_pair(pair(True, False), pair(True, False)))
+        self.assertFalse(same_pair(pair(True, False), pair(1, False)))
+        self.assertFalse(same_pair(pair(1, 5), pair(1, True)))
 
 
 class TestRules(unittest.TestCase):
@@ -128,6 +150,49 @@ class TestArchive(unittest.TestCase):
         self.assertEqual(rows[1]["derivation_rule"], DIVERGENCE_RULE)
         self.assertEqual(rows[1]["values"], {"human_interest": 5, "ai_interest": False})
         self.assertTrue(validate_dataset(self.path)["valid"])
+
+    def _events(self):
+        text = (self.path / "divergence.jsonl").read_text()
+        return [json.loads(line) for line in text.splitlines()]
+
+    def _observe_in_order(self, order):
+        for slot, value in order:
+            observe(self.path, self.entry, slot, value, "o", "r")
+        self.assertTrue(validate_dataset(self.path)["valid"])
+        return self._events()
+
+    def test_true_to_one_closes_an_open_boolean_event(self):
+        rows = self._observe_in_order([("human_interest", True), ("ai_interest", False),
+                                       ("human_interest", 1)])
+        self.assertEqual([r["event"] for r in rows], ["opened", "resolved"])
+        self.assertEqual(rows[1]["derivation_rule"], DIVERGENCE_RULE)
+
+    def test_one_to_true_closes_an_open_graded_event(self):
+        rows = self._observe_in_order([("human_interest", 1), ("ai_interest", 5),
+                                       ("human_interest", True)])
+        self.assertEqual([r["event"] for r in rows], ["opened", "resolved"])
+        self.assertEqual(rows[1]["derivation_rule"], GRADED_DIVERGENCE_RULE)
+
+    def test_true_then_one_against_a_graded_value_opens_an_event(self):
+        rows = self._observe_in_order([("human_interest", True), ("ai_interest", 5),
+                                       ("human_interest", 1)])
+        self.assertEqual([r["event"] for r in rows], ["opened"])
+        self.assertEqual(rows[0]["derivation_rule"], GRADED_DIVERGENCE_RULE)
+        self.assertEqual(rows[0]["values"], {"human_interest": 1, "ai_interest": 5})
+
+    def test_one_then_true_against_a_boolean_opens_an_event(self):
+        rows = self._observe_in_order([("human_interest", 1), ("ai_interest", False),
+                                       ("human_interest", True)])
+        self.assertEqual([r["event"] for r in rows], ["opened"])
+        self.assertEqual(rows[0]["derivation_rule"], DIVERGENCE_RULE)
+
+    def test_a_repeat_of_the_same_report_still_opens_nothing(self):
+        self.assertEqual(self._observe_in_order([("human_interest", True),
+                                                 ("human_interest", True)]), [])
+
+    def test_a_repeat_of_the_same_graded_report_opens_nothing(self):
+        self.assertEqual(self._observe_in_order([("human_interest", 3),
+                                                 ("human_interest", 3)]), [])
 
     def test_history_keeps_every_report(self):
         observe(self.path, self.entry, "human_interest", False, "the owner", "first")

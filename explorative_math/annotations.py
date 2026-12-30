@@ -13,7 +13,7 @@ import os
 from pathlib import Path
 from typing import Any, Iterable, Iterator, Mapping
 
-from .core import OBSERVER_SLOTS, STATUSES, ValidationError
+from .core import OBSERVER_SLOTS, STATUSES, ValidationError, canonical_json
 from .storage import (DatasetError, append_jsonl, dataset_lock, decode_json,
                       find_record, load_manifest, read_jsonl)
 
@@ -102,6 +102,24 @@ def check_annotation(row: Mapping[str, Any], sequence: int | None = None) -> Non
     check_observer_value(row["slot"], row["value"], row["method"])
 
 
+def same_report(left: Any, right: Any) -> bool:
+    """Two reported values are the same report only when their types match too.
+
+    Python treats True == 1 and False == 0, so a slot moving between the
+    boolean and the graded scale would otherwise read as no change at all.
+    Found by GPT's WO-GRADEINT1 review, 2026-12-29 (REVIEW_FAIL), reproduced
+    on four orderings; see tests/test_graded_interest.py.
+    """
+    if type(left) is not type(right):
+        return False
+    return left == right
+
+
+def same_pair(before: Mapping[str, Any], after: Mapping[str, Any]) -> bool:
+    """Type-strict comparison of the two interest slots."""
+    return all(same_report(before[slot], after[slot]) for slot in INTEREST_SLOTS)
+
+
 def interest_pair_kind(values: Mapping[str, Any]) -> str:
     """Which scale both reports are on: 'boolean', 'graded', or 'not_comparable'.
 
@@ -149,7 +167,7 @@ def derive_divergence(annotation: Mapping[str, Any], previous: Mapping[str, Any]
     """Derive an event only when effective disagreement or its values change."""
     before = {slot: previous[slot] for slot in INTEREST_SLOTS}
     after = {slot: current[slot] for slot in INTEREST_SLOTS}
-    if before == after:
+    if same_pair(before, after):
         return None
     (was_open, rule_before) = divergence_state(before)
     (now_open, rule_after) = divergence_state(after)
@@ -189,7 +207,8 @@ def _annotation_snapshot(path: Path) -> tuple[list[dict[str, Any]], list[dict[st
         check_annotation(row, sequence)
     expected = list(iter_expected_divergence(annotations))
     actual = list(read_jsonl(path / "divergence.jsonl"))
-    if actual != expected:
+    if ([canonical_json(row) for row in actual]
+            != [canonical_json(row) for row in expected]):
         raise DatasetError("divergence log does not match explicit annotations; run validate")
     return annotations, actual
 
