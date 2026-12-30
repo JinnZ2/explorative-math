@@ -1,0 +1,114 @@
+== e1
+recovery time (own units) at distance d from the edge
+                                                    d=0.1      d=0.01     d=0.001    d=0.0001   slope
+  free: transcritical        x' = r x - x^2         10         100        1000       1e+04      -1.00
+  hysteresis: fold           x' = r + x - x^3       1.068      3.645      11.85      37.83      -0.51
+  hysteresis: sub. pitchfork x' = r x + x^3 - x^5   10.1       101        1010       1.01e+04   -1.00
+  merge: dry friction        v' = -sign(v), kick = d0.06321    0.006321   0.0006321  6.321e-05  no edge, stops for good at t = kick
+  dry friction, exact: start (place 3/2, speed 1) stops at 2; start (0, 2) stops at 2; same = True
+loop left by a slow there-and-back sweep, area
+  fold                    speed 0.01: 1.810  speed 0.003: 1.640  speed 0.001: 1.567  speed 0.0003: 1.530
+  free edge, floor 1e-6   speed 0.01: 0.138  speed 0.003: 0.041  speed 0.001: 0.014  speed 0.0003: 0.004
+  free edge, no floor     speed 0.01: 0.532  speed 0.003: 0.511  speed 0.001: 0.504
+
+== e2
+held down at r = -1 for a time, then let go at r = +1. x' = r x - x^3. Start on the + side
+  pause = time after release to get halfway back. never = a twin started at 0, never on either side
+  noise 0   hold     0.5     2       4       8       12      16      never: stays at 0
+             pause    0.10    1.84    3.90    7.98    12.06   16.14   
+             came back100%    100%    100%    100%    100%    100%    
+             same side100%    100%    100%    100%    100%    100%    
+  noise 0.0001   hold     0.5     2       4       8       12      16      never
+             pause    0.10    1.84    3.89    8.16    9.49    9.39    9.41
+             came back100%    100%    100%    100%    100%    100%    
+             same side100%    100%    100%    98%     52%     48%     
+             on paper 100%    100%    100%    100%    52%     50%     
+  noise 0.01   hold     0.5     2       4       8       12      16      never
+             pause    0.10    1.85    4.12    4.74    4.72    4.74    4.82
+             came back100%    100%    100%    100%    100%    100%    
+             same side100%    100%    88%     49%     46%     53%     
+             on paper 100%    100%    97%     51%     50%     50%     
+
+== e3
+x' = 0.40 + x - x^3, past the fold (0.3849). Start -0.9, tips over, then the same steps undone
+   16 digits carried: start recovered to 0.001 for runs up to T = 26
+   32 digits carried: start recovered to 0.001 for runs up to T = 38
+   64 digits carried: start recovered to 0.001 for runs up to T = 62
+  digits per time unit, measured 1.33; on paper 1.34 (shrink rate 3.03 at the new rest)
+  two starts (-0.9, -0.8) after T = 20: 1.157286556065836 and 1.159350425964589, the same to 15 places, still different at 40
+
+== e4
+one fall from the edge: heat 0.7502, drop in potential 0.7503, on paper 0.75 at the edge itself
+full slow loop, r from -0.8 to 0.8 and back:  heat (friction)   work put in by the knob
+  speed 0.01                         1.8097             1.8097   energy left over +0.0000
+  speed 0.003                        1.6397             1.6397   energy left over +0.0000
+  speed 0.001                        1.5674             1.5674   energy left over +0.0000
+  speed 0.0003                       1.5302             1.5303   energy left over +0.0000
+no edge at all, one well (x' = r - x), same sweep:
+  speed 0.01                         0.0316
+  speed 0.001                        0.0032
+
+== e5
+reset to the right-hand well, bit unknown at the start. Heat in units of kT; kT ln 2 = 0.6931
+  time     heat    heat-ln2   x time   ended right   entropy made   bits left of 1
+  1       4.9265    4.2333      4.23      98.70%         4.2807          0.00030
+  4       1.8844    1.1912      4.76      99.90%         1.1925          0.00000
+  16      1.0345    0.3413      5.46      99.85%         0.3505         -0.00000
+  64      0.8078    0.1146      7.34      99.41%         0.1498          0.00000
+  256     0.7250    0.0318      8.14      97.77%         0.1385         -0.00000
+moving a bit whose value is known (one well, slid from -1 to +1; nothing merges):
+  1       4.0341
+  4       1.1064
+  16      0.3577
+  64      0.1695
+  256     0.1224
+
+== e6
+a known bit, left alone at temperature kT in two wells. Barrier in kT
+  barrier   time to lose half a bit   at the end: bits left   heat given off   entropy gained (ln 2 = 0.693)
+  2                        0.59                    0.00010           -0.0035              0.6990
+  4                        2.18                    0.00010           -0.0017              0.6952
+  6                       10.76                    0.00010           -0.0004              0.6936
+
+== e7
+  wash-out s   clear   tips at load   comes back at load   after load is cut to 0
+  0.7          0.00    no jump        None                 0.00
+  0.6          0.00    0.103          0.089                0.00
+  0.45         0.00    0.054          None                 1.60
+  s = 0.45 again, load 0, stuck at 1.60. The other rest is 0; the ridge between them is at 0.63
+    wash-out raised to 0.60 for a while, then put back to 0.45: ends at 0.00
+    phosphorus taken out by hand to 0.61: ends at 0.00; only to 0.65: ends at 1.60
+
+== e8
+one weight, loss w^4/4 - w^2/2, step 1/6, exact fractions: from 1 -> 1, from 2 -> 1
+  on -2..2 the step is one-to-one down from 1/11 (slope 3w^2 - 1 is at most 11, so the bound says 1/11)
+small net, 120 weights. Learns 8 old facts, then only 8 new ones. Then the new steps are undone one by one,
+from the final weights, the new facts in order and the step size. Old facts are never shown again
+  arm                                       old before  after new  undone    runs back   largest weight error
+  step 0.1, 1,000 steps                     1.00        0.55       0.67      0 of 5      7.3e+00   (2 no answer)
+  step 0.1, 4,000 steps                     1.00        0.45       0.42      0 of 5      4.2e+00   (2 no answer)
+  step 0.1, weights rounded to 2^-12        1.00        0.55       0.38      0 of 5      1.5e+01   (4 no answer)
+    the same, rounding remainders kept      1.00        0.55       0.67      0 of 5      7.8e+00   (2 no answer)
+  step 0.5, same path (200 steps)           1.00        0.42       none      0 of 5      -   (5 no answer)
+  step 2, same path (50 steps)              1.00        0.23       none      0 of 5      -   (5 no answer)
+  step 8, same path (12 steps)              1.00        0.25       none      0 of 5      -   (5 no answer)
+
+== e9
+ring of 20,000, markers on 5% of the gaps, all one color at the start. Color balance (1 = all the same, 0 = mixed)
+  forward   step 10: +0.363  step 30: +0.069  step 100: +0.010   on paper at 100: 0.00003
+  then 100 steps back, with part of the marker record missing:
+    missing 0%    balance +1.000   right color 100.0%   on paper 1.000
+    missing 1%    balance +0.839   right color 92.0%   on paper 0.905
+    missing 3%    balance +0.677   right color 83.8%   on paper 0.740
+    missing 10%   balance +0.336   right color 66.8%   on paper 0.366
+    missing 30%   balance +0.008   right color 50.4%   on paper 0.048
+    missing 100%  balance +0.010   right color 50.5%   on paper 0.000
+
+== e10
+same net, same number of steps. forgets = new facts only. keeps = old and new mixed. idle = old facts again
+  stored bits flipped, weights as 32-bit numbers, 120 weights x 32 bits x 600 steps = 2,304,000 bit writes
+  forgets  bits flipped    576,747  (462,884 to 632,888)   old facts lost 4.00 of 8   weights moved 6.17
+  keeps    bits flipped    601,137  (507,853 to 664,208)   old facts lost 0.00 of 8   weights moved 5.54
+  idle     bits flipped    443,953  (409,420 to 467,937)   old facts lost 0.00 of 8   weights moved 0.17
+  told apart by total flips: 0.34   by flips in the first quarter: 0.70   by how far the weights moved: 0.66   (0.5 = coin, 0 or 1 = always)
+

@@ -293,6 +293,11 @@ experiments/
                              bf-bj docs/ground_phase_angle_2026-12-25.md
   exact_inflation.py      s  Fibonacci / pentagon / Penrose inflation in exact forms:
                              two constructions per level must be EQUAL; --small
+  irreversible.py         -- (letter left void, others are open in pull requests)
+                             which "irreversible" an equation holds: recovery time near an edge,
+                             the tipping equation run backwards, heat of blanking a bit, a small
+                             net's training undone, two pasts that end in one net; --small;
+                             report docs/irreversible_2026-12-27.md
   field_response.py       t  hexagonal sheet under a gradient field + uniform control;
                              per-cell field value and response; --small
   field_adaptation.py     v  inverse readout of the field from offsets; ideal reference
