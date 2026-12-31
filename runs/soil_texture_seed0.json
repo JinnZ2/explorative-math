@@ -1,0 +1,198 @@
+{
+ "params": {
+  "source": "Wilson et al. 2024 VZJ 4(4) vzj2.20336 Table 1 (same cores as Wilson et al. 2016); angles from runs/station_phase_angle_seed0.json (bh, seed 0)",
+  "shuffles": 100000,
+  "seed": 0
+ },
+ "outputs": {
+  "stations_matched": 21,
+  "stations_with_soil_values": 23,
+  "stations_of_the_78_without_values": 57,
+  "unmatched": {
+   "KY_Bowling_Green_6_ENE": "not among the 78 kept stations (soil values held)",
+   "FL_Sebring_3_ESE": "not among the 78 kept stations (soil values held)"
+  },
+  "criterion": "|rho| >= 0.45 and permutation two-sided p <= 0.0125 (0.05 / 4 soil variables, Bonferroni); prereg docs/prereg/prereg_soil_texture_2026-12-26.json",
+  "variables": {
+   "sand": {
+    "n": 21,
+    "rho": -0.1,
+    "perm_p_two_sided": 0.66436,
+    "counts_as_a_result": false
+   },
+   "silt": {
+    "n": 21,
+    "rho": 0.2273,
+    "perm_p_two_sided": 0.31986,
+    "counts_as_a_result": false
+   },
+   "clay": {
+    "n": 21,
+    "rho": -0.0968,
+    "perm_p_two_sided": 0.67342,
+    "counts_as_a_result": false
+   },
+   "BD": {
+    "n": 19,
+    "rho": 0.297,
+    "perm_p_two_sided": 0.21803,
+    "counts_as_a_result": false
+   }
+  },
+  "verdict": "no direction found at this coverage; not evidence of no relation"
+ },
+ "angles": {
+  "AL_Selma_13_WNW": {
+   "sand": 4.5,
+   "silt": 36.0,
+   "clay": 59.0,
+   "BD": 1.2999999999999998,
+   "angle_deg": 43.58522750613952
+  },
+  "AZ_Elgin_5_S": {
+   "sand": 42.5,
+   "silt": 18.5,
+   "clay": 38.5,
+   "BD": 0.99,
+   "angle_deg": 41.84245852247588
+  },
+  "CA_Bodega_6_WSW": {
+   "sand": 98.0,
+   "silt": 1.33,
+   "clay": 0.67,
+   "BD": 1.65,
+   "angle_deg": 45.218754134600516
+  },
+  "CA_Santa_Barbara_11_W": {
+   "sand": 42.7,
+   "silt": 26.0,
+   "clay": 31.3,
+   "BD": 1.47,
+   "angle_deg": 45.204578921620076
+  },
+  "CO_Cortez_8_SE": {
+   "sand": 41.0,
+   "silt": 27.5,
+   "clay": 31.0,
+   "BD": 1.2349999999999999,
+   "angle_deg": 42.17128253202515
+  },
+  "GA_Brunswick_23_S": {
+   "sand": 96.75,
+   "silt": 2.15,
+   "clay": 1.1,
+   "BD": 1.75,
+   "angle_deg": 41.957077132326596
+  },
+  "IL_Champaign_9_SW": {
+   "sand": 9.0,
+   "silt": 56.5,
+   "clay": 33.0,
+   "BD": 1.33,
+   "angle_deg": 42.604714056679526
+  },
+  "KS_Oakley_19_SSW": {
+   "sand": 11.5,
+   "silt": 61.5,
+   "clay": 27.0,
+   "BD": 1.26,
+   "angle_deg": 48.06837602016453
+  },
+  "LA_Lafayette_13_SE": {
+   "sand": 1.2,
+   "silt": 78.5,
+   "clay": 22.0,
+   "BD": 1.335,
+   "angle_deg": 42.156546528377234
+  },
+  "MN_Goodridge_12_NNW": {
+   "sand": 37.5,
+   "silt": 34.0,
+   "clay": 31.5,
+   "BD": 1.0899999999999999,
+   "angle_deg": 43.561606266948175
+  },
+  "NE_Lincoln_8_ENE": {
+   "sand": 3.0,
+   "silt": 57.0,
+   "clay": 40.5,
+   "BD": 1.485,
+   "angle_deg": 42.892631666801805
+  },
+  "NM_Los_Alamos_13_W": {
+   "sand": 44.5,
+   "silt": 36.0,
+   "clay": 19.5,
+   "BD": 1.145,
+   "angle_deg": 31.01125321817704
+  },
+  "NY_Millbrook_3_W": {
+   "sand": 61.1,
+   "silt": 26.2,
+   "clay": 12.7,
+   "BD": 1.4,
+   "angle_deg": 47.55912061185148
+  },
+  "OK_Goodwell_2_SE": {
+   "sand": 35.5,
+   "silt": 40.0,
+   "clay": 28.0,
+   "BD": null,
+   "angle_deg": 46.17123718381151
+  },
+  "PA_Avondale_2_N": {
+   "sand": 42.0,
+   "silt": 41.1,
+   "clay": 16.9,
+   "BD": 1.43,
+   "angle_deg": 49.14108257623389
+  },
+  "SC_McClellanville_7_NE": {
+   "sand": 91.5,
+   "silt": 4.0,
+   "clay": 5.5,
+   "BD": null,
+   "angle_deg": 45.86945662793144
+  },
+  "SD_Pierre_24_S": {
+   "sand": 6.0,
+   "silt": 34.5,
+   "clay": 60.5,
+   "BD": 1.3050000000000002,
+   "angle_deg": 45.212201729365795
+  },
+  "TX_Bronte_11_NNE": {
+   "sand": 67.5,
+   "silt": 11.0,
+   "clay": 21.0,
+   "BD": 1.51,
+   "angle_deg": 46.283822164758305
+  },
+  "TX_Muleshoe_19_S": {
+   "sand": 55.75,
+   "silt": 21.25,
+   "clay": 23.0,
+   "BD": 1.365,
+   "angle_deg": 41.55012672240901
+  },
+  "VA_Cape_Charles_5_ENE": {
+   "sand": 28.6,
+   "silt": 50.4,
+   "clay": 21.0,
+   "BD": 1.4,
+   "angle_deg": 48.84199544463257
+  },
+  "WI_Necedah_5_WNW": {
+   "sand": 96.5,
+   "silt": 1.7,
+   "clay": 1.9,
+   "BD": 1.4,
+   "angle_deg": 41.23528922239887
+  }
+ },
+ "human_interest": null,
+ "ai_interest": "the angle's hold on a place survives knowing what the ground is made of: 21 stations from sand to clay read no differently than chance",
+ "compressibility": null,
+ "nature_match": null,
+ "divergence_note": null
+}

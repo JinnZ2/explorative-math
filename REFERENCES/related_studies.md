@@ -331,3 +331,35 @@ carried   real part = attenuation constant, imaginary part = phase constant; the
           Warburg element models diffusion and is "a constant phase element (CPE),
           with a constant phase of 45 degrees"
 ```
+
+## R20. Site-specific soil properties of the USCRN soil moisture (Wilson et al. 2016)
+
+```text
+where     Vadose Zone Journal 15(11), vzj2016.05.0047, doi 10.2136/vzj2016.05.0047.
+          Read at https://repository.library.noaa.gov/view/noaa/45305
+status    BODY READ 2026-12-26 by PDF text extraction (network-wide statistics only);
+          the per-station supplementary table NOT FETCHED: ftp.atdd.noaa.gov is dead,
+          no mirror found (Internet Archive offline, none on the web or in code)
+carried   70 of 114 USCRN sites; sand, silt, clay, bulk density, field capacity,
+          wilting point at 5, 10, 20, 50, 100 cm, three pits per station; texture
+          varied more with depth than between pits; bulk density less consistent
+          between pits (slope 0.6, R2 0.4) than field capacity and wilting point
+used by   docs/g3_soil_texture_2026-12-26.md (the table gap G3 wanted; only its
+          2024 republication, R21, could be used)
+```
+
+## R21. USCRN soil water content and bulk electrical conductivity (Wilson et al. 2024)
+
+```text
+where     Vadose Zone Journal 4(4), vzj2.20336, doi 10.1002/vzj2.20336.
+          Read at https://repository.library.noaa.gov/view/noaa/66597
+status    TABLES 1 AND 2 READ 2026-12-26 by PDF text extraction; body skimmed
+carried   Table 1: per-station sand, silt, clay, bulk density (ranges across depths
+          0.05-1 m) for 23 stations, from the same cores as R20. Table 2: depth
+          profiles for 5 of them (Champaign IL, McClellanville SC, Selma AL,
+          Goodridge MN, Elgin AZ). Table 2's Champaign rows carry Elgin's
+          latitude and longitude (40.84, -96.56 does not appear; 31.59, -110.5
+          does, on both blocks): a copy error in the paper, carried as read
+used by   experiments/bk_soil_texture.py, runs/soil_texture_seed0.json,
+          docs/g3_soil_texture_2026-12-26.md
+```
