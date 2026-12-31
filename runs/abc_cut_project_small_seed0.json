@@ -1,0 +1,428 @@
+{
+ "params": {
+  "config": {
+   "fib_X": [
+    250,
+    500
+   ],
+   "smooth_X": [
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24
+   ],
+   "slope_from": 16,
+   "abc_T": [
+    100,
+    1000,
+    3000
+   ]
+  },
+  "small": true,
+  "prereg": "docs/prereg/prereg_abc_cut_project_2026-12-29.json",
+  "prereg_commit": "824d2f11d6ae23b06cf055f89f53acb7d33966bc",
+  "seed": 0
+ },
+ "outputs": {
+  "A_control": {
+   "window": "[-1, tau - 1)",
+   "lattice": "Z^2 via (m + n tau, m + n tau')",
+   "density_expected": 0.7236067977499789,
+   "rows": [
+    {
+     "X": 250,
+     "N": 181,
+     "N_over_X": 0.724,
+     "gap_lengths": [
+      {
+       "length": 1.0,
+       "count": 69
+      },
+      {
+       "length": 1.618033988749895,
+       "count": 111
+      }
+     ],
+     "min_gap": 1.0
+    },
+    {
+     "X": 500,
+     "N": 362,
+     "N_over_X": 0.724,
+     "gap_lengths": [
+      {
+       "length": 1.0,
+       "count": 138
+      },
+      {
+       "length": 1.618033988749895,
+       "count": 223
+      }
+     ],
+     "min_gap": 1.0
+    }
+   ],
+   "gap_ratio_at_largest_X": 1.618033988749895,
+   "P1": "HOLDS",
+   "bound": "float64; gap lengths closer than 1e-9 are one length"
+  },
+  "B_smooth": {
+   "primes": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "lattice": "Z^4 exponent vectors",
+   "map": "log n = sum of e_p log p (linear in the exponents)",
+   "selection": "all exponents >= 0 (a cone in Z^4), not a strip over a compact window",
+   "points_enumerated": 8796,
+   "exact_integers_distinct": true,
+   "float_log_collisions": 0,
+   "rows": [
+    {
+     "X": 10,
+     "N": 441,
+     "N_over_X": 44.1,
+     "min_gap": 0.00022859755500165431,
+     "points_in_window": 125
+    },
+    {
+     "X": 12,
+     "N": 794,
+     "N_over_X": 66.16666666666667,
+     "min_gap": 0.00022859755500165431,
+     "points_in_window": 198
+    },
+    {
+     "X": 14,
+     "N": 1331,
+     "N_over_X": 95.07142857142857,
+     "min_gap": 0.0001879823302145784,
+     "points_in_window": 293
+    },
+    {
+     "X": 16,
+     "N": 2101,
+     "N_over_X": 131.3125,
+     "min_gap": 0.0001879823302145784,
+     "points_in_window": 418
+    },
+    {
+     "X": 18,
+     "N": 3161,
+     "N_over_X": 175.61111111111111,
+     "min_gap": 0.0001879823302145784,
+     "points_in_window": 572
+    },
+    {
+     "X": 20,
+     "N": 4583,
+     "N_over_X": 229.15,
+     "min_gap": 4.061522478707591e-05,
+     "points_in_window": 761
+    },
+    {
+     "X": 22,
+     "N": 6430,
+     "N_over_X": 292.27272727272725,
+     "min_gap": 4.061522478707591e-05,
+     "points_in_window": 981
+    },
+    {
+     "X": 24,
+     "N": 8796,
+     "N_over_X": 366.5,
+     "min_gap": 4.061522478707591e-05,
+     "points_in_window": 1254
+    }
+   ],
+   "slope_fit_from_X": 16,
+   "slope": 3.5313740428217715,
+   "leading_term_coefficient": 0.01747116374249906,
+   "leading_term_at_largest_X": 5796.5128218313685,
+   "N_over_X_rising_every_step": true,
+   "P2": "HOLDS",
+   "P3": "HOLDS",
+   "bound": "min_gap from exact integers (log1p of the exact difference); float_log_collisions counts how many logs float64 cannot tell apart, an instrument bound, not a collision of the map"
+  },
+  "C_abc_line": {
+   "identity": "(t-1)^2 + 4t = (t+1)^2",
+   "rows": [
+    {
+     "T": 100,
+     "shadows": 99,
+     "q_above_1": 9,
+     "support_rank_hits": 9,
+     "support_rank_all_shadows": 26,
+     "primes_up_to_T_plus_1": 26
+    },
+    {
+     "T": 1000,
+     "shadows": 999,
+     "q_above_1": 25,
+     "support_rank_hits": 25,
+     "support_rank_all_shadows": 168,
+     "primes_up_to_T_plus_1": 168
+    },
+    {
+     "T": 3000,
+     "shadows": 2999,
+     "q_above_1": 41,
+     "support_rank_hits": 33,
+     "support_rank_all_shadows": 431,
+     "primes_up_to_T_plus_1": 431
+    }
+   ],
+   "hit_t_first_20": [
+    2,
+    8,
+    26,
+    48,
+    49,
+    64,
+    80,
+    81,
+    99,
+    161,
+    224,
+    242,
+    243,
+    244,
+    288,
+    289,
+    351,
+    485,
+    512,
+    513
+   ],
+   "support_rank_grows_every_step": true,
+   "P4": null,
+   "P5": null,
+   "bound": "every t in 2..T, exact integers; q > 1 read as c > rad(abc)"
+  },
+  "D_explore_touch_point": {
+   "label": "EXPLORE: not in the pre-registration",
+   "consecutive_7_smooth_pairs": 23,
+   "largest_consecutive_pair": [
+    4374,
+    4375
+   ],
+   "consecutive_pairs": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     15,
+     16
+    ],
+    [
+     20,
+     21
+    ],
+    [
+     24,
+     25
+    ],
+    [
+     27,
+     28
+    ],
+    [
+     35,
+     36
+    ],
+    [
+     48,
+     49
+    ],
+    [
+     49,
+     50
+    ],
+    [
+     63,
+     64
+    ],
+    [
+     80,
+     81
+    ],
+    [
+     125,
+     126
+    ],
+    [
+     224,
+     225
+    ],
+    [
+     2400,
+     2401
+    ],
+    [
+     4374,
+     4375
+    ]
+   ],
+   "consecutive_pairs_q_above_1": 7,
+   "closest_pair_per_window": [
+    {
+     "X": 10,
+     "n1": 8748,
+     "n2": 8750,
+     "log_gap": 0.00022859755500165431,
+     "a": 4374,
+     "b": 1,
+     "c": 4375,
+     "rad": 210,
+     "q": 1.567887264400461,
+     "q_above_1": true
+    },
+    {
+     "X": 12,
+     "n1": 61236,
+     "n2": 61250,
+     "log_gap": 0.00022859755500165431,
+     "a": 4374,
+     "b": 1,
+     "c": 4375,
+     "rad": 210,
+     "q": 1.567887264400461,
+     "q_above_1": true
+    },
+    {
+     "X": 14,
+     "n1": 500000,
+     "n2": 500094,
+     "log_gap": 0.0001879823302145784,
+     "a": 250000,
+     "b": 47,
+     "c": 250047,
+     "rad": 9870,
+     "q": 1.3514253981441937,
+     "q_above_1": true
+    },
+    {
+     "X": 16,
+     "n1": 3500000,
+     "n2": 3500658,
+     "log_gap": 0.0001879823302145784,
+     "a": 250000,
+     "b": 47,
+     "c": 250047,
+     "rad": 9870,
+     "q": 1.3514253981441937,
+     "q_above_1": true
+    },
+    {
+     "X": 18,
+     "n1": 24500000,
+     "n2": 24504606,
+     "log_gap": 0.0001879823302145784,
+     "a": 250000,
+     "b": 47,
+     "c": 250047,
+     "rad": 9870,
+     "q": 1.3514253981441937,
+     "q_above_1": true
+    },
+    {
+     "X": 20,
+     "n1": 234365481,
+     "n2": 234375000,
+     "log_gap": 4.061522478707591e-05,
+     "a": 78121827,
+     "b": 3173,
+     "c": 78125000,
+     "rad": 666330,
+     "q": 1.3552903551657893,
+     "q_above_1": true
+    },
+    {
+     "X": 22,
+     "n1": 1406192886,
+     "n2": 1406250000,
+     "log_gap": 4.061522478707591e-05,
+     "a": 78121827,
+     "b": 3173,
+     "c": 78125000,
+     "rad": 666330,
+     "q": 1.3552903551657893,
+     "q_above_1": true
+    },
+    {
+     "X": 24,
+     "n1": 9765228375,
+     "n2": 9765625000,
+     "log_gap": 4.061522478707591e-05,
+     "a": 78121827,
+     "b": 3173,
+     "c": 78125000,
+     "rad": 666330,
+     "q": 1.3552903551657893,
+     "q_above_1": true
+    }
+   ],
+   "sufficient_log_gap_for_q_above_1": 0.00477327875265766,
+   "windows_below_cut": 8,
+   "windows_below_cut_all_q_above_1": true,
+   "repeated_reduced_ratios": 3,
+   "bound": "smooth set enumerated to log n <= 24; consecutive pairs are complete there only because the largest is far below that bound (Stormer's theorem, carried, not run)"
+  },
+  "predictions": {
+   "P1": "HOLDS",
+   "P2": "HOLDS",
+   "P3": "HOLDS",
+   "P4": null,
+   "P5": null
+  }
+ },
+ "angles": null,
+ "human_interest": null,
+ "ai_interest": null,
+ "compressibility": null,
+ "nature_match": null,
+ "divergence_note": null
+}

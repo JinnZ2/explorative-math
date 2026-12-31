@@ -276,6 +276,15 @@ experiments/
                              coverage; the multivector as container. Pre-registered in
                              docs/prereg/prereg_number_shape_2026-12-21.json; --small;
                              report docs/number_shape_2026-12-21.md
+  abc_cut_project.py      -- EXPERIMENTAL (letter left void, see the report). bd and be set beside
+                             cut-and-project: Fibonacci model-set control; the 7-smooth
+                             integers on log n (a linear injective map of Z^4, selected by a
+                             cone, not a compact window); finite-rank lift of bd's q > 1 set;
+                             EXPLORE: closest smooth pairs read as abc triples. Pre-registered
+                             in docs/prereg/prereg_abc_cut_project_2026-12-29.json; 7D addendum
+                             (primes 2..17, own run file) pre-registered in
+                             docs/prereg/prereg_abc_cut_project_7d_2026-12-29.json; --small;
+                             report docs/abc_cut_project_2026-12-29.md
   growth_in_place.py      bf one growth rule in four surroundings (CONSTRUCTED): what is left of the
                              surroundings in the equation; naming a change of rate from size
                              alone or with the surroundings read beside it; --small

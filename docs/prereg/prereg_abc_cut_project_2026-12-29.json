@@ -1,0 +1,34 @@
+{
+  "prereg_version": "1",
+  "mode": "CONFIRM for P1-P5; anything else observed is EXPLORE",
+  "repo": "https://github.com/JinnZ2/explorative-math",
+  "repo_commit": "c0adbc35ad87fe8d28e8241f2bd2fb749b6fa2fa (main)",
+  "written_before_running": true,
+  "date": "2026-12-29",
+  "co_authored": "JinnZ2, Claude",
+  "status": "EXPERIMENTAL. A comparison of two routes, not a result about the abc conjecture. Nothing here claims abc is proved or disproved.",
+  "experiment": "experiments/abc_cut_project.py (letter left void: bk and the next letters are in open PRs 34 and 43)",
+  "question": "The owner's abc pieces go forward from a higher object (a polynomial identity; the additive plane with prime-exponent coordinates) to whole numbers. Cut-and-project goes backward from a flat point pattern to the lattice and window it came from. Is each a projection of the same kind; what does each keep and lose; where do the two routes meet and where do they fail to?",
+  "definitions": {
+    "model_set": "Cut-and-project scheme (R^d, H, L): L a lattice in R^d x H, the projection pi to R^d injective on L, the projection pi* to H with dense image. For a window W in H (compact, nonempty interior), the model set is { pi(x) : x in L, pi*(x) in W }. Standard reference: Baake and Grimm, Aperiodic Order vol. 1 (2013), ch. 7 (pointer, not opened in this run).",
+    "control": "Fibonacci model set: L = {(m + n*tau, m + n*tau')}, tau = (1 + sqrt 5)/2, tau' = (1 - sqrt 5)/2, window W = [-1, tau - 1). Physical points x = m + n*tau with internal coordinate m + n*tau' in W.",
+    "smooth_set": "The 7-smooth integers n = 2^a 3^b 5^c 7^d (a, b, c, d >= 0), read on the physical line as log n = a log 2 + b log 3 + c log 5 + d log 7. The lattice is Z^4 (the exponent vectors); the map to the line is linear.",
+    "N_of_X": "number of points of a set at or below X on its physical line (X = log n for the smooth set).",
+    "slope": "least-squares slope of log N(X) against log X over the X values run.",
+    "min_gap": "smallest distance between consecutive points of the set inside (X - 1, X].",
+    "abc_line": "the shadows of (t - 1)^2 + 4t = (t + 1)^2, reduced by their gcd as in experiments/abc_shadow.py (bd); q = log c / log rad(abc).",
+    "support_rank": "number of distinct primes dividing any term of a set of triples = rank of the Z-span of the logs of those terms (logs of distinct primes are linearly independent over Q, by unique factorization)."
+  },
+  "expectations_before_any_run": {
+    "P1_control_holds": "The Fibonacci control behaves as a model set: exactly 2 gap lengths, ratio tau (to 1e-9); N(X)/X tends to the density vol(W)/|det| = tau/sqrt(5) = 0.7236 (within 0.01 at X = 2000); min_gap constant (= 1) at every X.",
+    "P2_smooth_is_lattice_projection": "The map from Z^4 exponent vectors to log n is injective on every vector enumerated (0 collisions after rounding to 1e-12, checked against exact integers), and its image has no smallest gap: min_gap falls as X grows and is below 1e-3 by X = 40.",
+    "P3_smooth_is_not_a_model_set": "N(X) for the 7-smooth set grows like X^4, not like X: N(X)/X rises steadily over X = 10..40 (never flat), and slope over X = 20..40 lies between 3.0 and 4.0 (leading term X^4 / (4! * log2 log3 log5 log7), lower terms pull the fitted slope below 4). Reading: the selection is a cone (all exponents >= 0) in the lattice, not a strip over a compact window. Cut is BREAKS for 'same kind of selection'.",
+    "P4_abc_line_matches_bd": "Recomputed here from scratch: 78 shadows with q > 1 on t = 2..10000 (matches docs/abc_shadow_2026-12-17.md). Disagreement stops the run's readings.",
+    "P5_no_finite_lift": "support_rank of the q > 1 shadows keeps growing with the bound: at least doubling from t <= 1000 to t <= 10000, and growing again to t <= 30000; no plateau. Reading: the hit set does not sit in the image of one finite-rank lattice, so the model-set backward route (recover a finite-rank lattice from the pattern) has nothing finite to recover. It HOLDS only after a prime bound is fixed, where the lattice is the exponent lattice and is recovered by factoring (trivially)."
+  },
+  "what_would_change_the_reading": {
+    "P3": "slope near 1 or a flat N(X)/X would mean the smooth set behaves like a model set; the comparison table would then mark that link HOLDS.",
+    "P5": "a plateau in support_rank would mean a finite lift exists for the hit set on this line; that link would then be marked HOLDS and opened as a question."
+  },
+  "not_run_here": "pure point diffraction of any abc set; any statement about the abc conjecture itself; hat and spectre tilings (another task holds them)."
+}
