@@ -1,0 +1,552 @@
+{
+ "params": {
+  "prereg": "docs/prereg/prereg_monotile_2026-12-29.json",
+  "seed": 0
+ },
+ "outputs": {
+  "commits": {
+   "bridge": "230d2ca508a64890a312d7fe39f783a8a4ce7efa",
+   "rosetta": "8306c186277cc5a122bd1e5f2fe0946ccd21cd27"
+  },
+  "B1": {
+   "corner_ring": [
+    5,
+    4,
+    6,
+    2,
+    3,
+    1
+   ],
+   "steps_deg": [
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0
+   ],
+   "on_the_axis": [
+    0,
+    7
+   ],
+   "neighbours_on_the_ring_differ_in_one_bit": true,
+   "hat": {
+    "directions_deg": [
+     0,
+     60,
+     120,
+     180,
+     240,
+     300
+    ],
+    "count": 6,
+    "fit": true
+   },
+   "spectre": {
+    "directions_deg": [
+     0,
+     30,
+     60,
+     90,
+     120,
+     150,
+     180,
+     210,
+     240,
+     270,
+     300,
+     330
+    ],
+    "count": 12,
+    "fit": false
+   }
+  },
+  "B2": {
+   "tiles": 7921,
+   "bits": 55447,
+   "bits_per_tile": 7.0,
+   "rotation_handedness_kind_recovered": true,
+   "distinct_tokens_used": 30,
+   "tokens_available": 128,
+   "lost": "position: the tokens carry which way, which hand and which metatile, not where",
+   "spectre": {
+    "directions": 12,
+    "labels": 10,
+    "label_names": [
+     "Delta",
+     "Gamma1",
+     "Gamma2",
+     "Lambda",
+     "Phi",
+     "Pi",
+     "Psi",
+     "Sigma",
+     "Theta",
+     "Xi"
+    ],
+    "fits": false,
+    "why": "12 directions into 8 vertex values and more than 4 labels into 4 symbols"
+   }
+  },
+  "B3": {
+   "tiles": 4080,
+   "bytes_per_tile_rows": 0.31691176470588234,
+   "bytes_per_tile_build_order": 0.0838235294117647,
+   "bytes_per_tile_hexagon": 0.006862745098039216,
+   "bytes_per_tile_shuffled": {
+    "mean": 0.6217892156862745,
+    "min": 0.6196078431372549,
+    "max": 0.6227941176470588
+   },
+   "entropy_bits_per_tile_one_at_a_time": 4.5551054465919405
+  },
+  "B4": {
+   "hat": {
+    "tiles": 116,
+    "found": [
+     "reflective z"
+    ],
+    "in_plane": []
+   },
+   "spectre": {
+    "tiles": 111,
+    "found": [
+     "reflective z"
+    ],
+    "in_plane": []
+   },
+   "spectre_shape_periodic": {
+    "tiles": 115,
+    "found": [
+     "reflective z"
+    ],
+    "in_plane": []
+   },
+   "hexagon": {
+    "tiles": 121,
+    "found": [
+     "reflective x",
+     "reflective y",
+     "reflective z",
+     "rotational x 2",
+     "rotational y 2",
+     "rotational z 2"
+    ],
+    "in_plane": [
+     "reflective x",
+     "reflective y",
+     "rotational x 2",
+     "rotational y 2",
+     "rotational z 2"
+    ]
+   }
+  },
+  "B5": {
+   "declared": {
+    "tile_area_m2": 1.0,
+    "sound_speed_m_s": 343.0,
+    "strain": 0.001,
+    "Pa_per_unit_stiffness": 1000000000.0,
+    "S_per_unit_conductivity": 1.0
+   },
+   "hat": {
+    "fed": {
+     "frequency_hz": [
+      344.2154697386265,
+      344.3248472621841,
+      344.2656905542766,
+      425.7562912534271,
+      425.77314849534787,
+      425.648292204355
+     ],
+     "amplitude": [
+      0.4916145514358198,
+      0.49058240185435076,
+      0.4900222343473578,
+      0.3402213246647883,
+      0.33719544388278905,
+      0.3332476145698724
+     ],
+     "phase_radians": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "stiffness": [
+      1.0052742571112154,
+      1.0100925518245096,
+      0.34225761451894365,
+      0.32910953764997486
+     ],
+     "seam_conductivity": [
+      0.799696006862903,
+      0.7994557887022762
+     ],
+     "color_nm": [
+      285,
+      276,
+      249,
+      246,
+      242,
+      230
+     ],
+     "standing_energy_J": [
+      4.564616833753777,
+      5.705771042006711,
+      5.705771042298736,
+      5.929611204606388,
+      5.9296112050437815,
+      7.988079460453822
+     ]
+    },
+    "sound": "1000010010000100100001001000010010000100100001000001000100010000000000001010001",
+    "wave": "0010100000101000001010000011100000111000001110000000000",
+    "pressure": "0000011000000110000000100000001000010001000100010000100",
+    "electric": "111111110000000",
+    "light": "1001110110001101100011011000110110001101100011011111000",
+    "gravity": "0000000000000000000000000000000"
+   },
+   "spectre": {
+    "fed": {
+     "frequency_hz": [
+      347.1303881444546,
+      347.07162502130797,
+      347.1194238068084,
+      601.2629830656872,
+      601.1894852618585,
+      413.5594333329577
+     ],
+     "amplitude": [
+      0.5855313324535828,
+      0.5849547798105074,
+      0.5823502888238544,
+      0.33839077956574287,
+      0.3331734614319448,
+      0.2436175647996702
+     ],
+     "phase_radians": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "stiffness": [
+      1.0693928596479931,
+      1.0750087776112442,
+      0.3775415546589779,
+      0.34542205998152226
+     ],
+     "seam_conductivity": [
+      0.7942503184953461,
+      0.7964413141925626
+     ],
+     "color_nm": [
+      295,
+      263,
+      257,
+      251,
+      247,
+      234
+     ],
+     "standing_energy_J": [
+      4.45128995598095,
+      4.521333561522426,
+      5.537480090974049,
+      5.851639359872473,
+      5.93505327374211,
+      5.935053274615934,
+      7.418816592987185
+     ]
+    },
+    "sound": "1000010110000101100001011000110010001100100001000011001100110000000000001110010",
+    "wave": "1110100011101000111010000011100000111000000110000000000",
+    "pressure": "0000011000000110000000100000001000010001000100010000100",
+    "electric": "111111110000000",
+    "light": "1001110110001101100011011000110110001101100011011111000",
+    "gravity": "00000000000000000000000000000000000"
+   },
+   "spectre_shape_periodic": {
+    "fed": {
+     "frequency_hz": [
+      586.9400821000825,
+      293.459930174665,
+      496.82765995700316,
+      400.87436803020637,
+      496.8257862661942,
+      595.400690281555
+     ],
+     "amplitude": [
+      0.9999982392487983,
+      0.9999956087180141,
+      0.9127221657267558,
+      0.9127221009239526,
+      0.9127220238678518,
+      0.408595832927967
+     ],
+     "phase_radians": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "stiffness": [
+      1.6162743037988394,
+      0.7412913332362429,
+      0.20456840180505925,
+      0.36046832861414524
+     ],
+     "seam_conductivity": [
+      1.0340180237547143,
+      0.6119639467073263
+     ],
+     "color_nm": [
+      308,
+      292,
+      278,
+      224,
+      219,
+      214
+     ],
+     "standing_energy_J": [
+      4.45128995598095,
+      4.521333561522426,
+      5.537480090974049,
+      5.851639359872473,
+      5.93505327374211,
+      5.935053274615934,
+      7.418816592987185
+     ]
+    },
+    "sound": "1000110110000101100011011000010110001101100011001100110011011101110100011110010",
+    "wave": "1100100011001000110010001100100011001000001010001000000",
+    "pressure": "0000011000000010000000100000001000010001000100010000100",
+    "electric": "110111110000000",
+    "light": "1001110110011101100011011000110110001101100011011111000",
+    "gravity": "00000000000000000000000000000000000"
+   },
+   "hexagon": {
+    "fed": {
+     "frequency_hz": [
+      368.5782312529947,
+      368.5782312529947,
+      368.5826416015625,
+      368.5826416015625,
+      453.7886666653742,
+      453.7886666653742
+     ],
+     "amplitude": [
+      0.9999997332112708,
+      0.9999997332112702,
+      0.9999989926987526,
+      0.9999989926987526,
+      0.007516145212732499,
+      0.0075161452127322035
+     ],
+     "phase_radians": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "stiffness": [
+      1.2533670736751794,
+      1.2533670736751672,
+      0.4177890245583833,
+      0.41778902455839056
+     ],
+     "seam_conductivity": [
+      0.904036958555355,
+      0.9040369585553434
+     ],
+     "color_nm": [
+      245,
+      239,
+      233,
+      227,
+      221
+     ],
+     "standing_energy_J": [
+      5.270765515922459,
+      5.270765515922459,
+      5.270765515922459,
+      5.270765515922459,
+      5.2707655169064145,
+      5.270765516906415
+     ]
+    },
+    "sound": "1000010110000101100001011000010110001100100011001100110011001100000000001010001",
+    "wave": "1100100011001000110010001100100000001000000010001000000",
+    "pressure": "0000011000000110000000100000001000010001000100010000100",
+    "electric": "111111110000000",
+    "light": "10001101100011011000110110001101100011011101000",
+    "gravity": "0000000000000000000000000000000"
+   },
+   "differs_from_hexagon": {
+    "hat": {
+     "sound": 17,
+     "wave": 18,
+     "pressure": 0,
+     "electric": 0,
+     "light": null,
+     "gravity": 0
+    },
+    "spectre": {
+     "sound": 20,
+     "wave": 11,
+     "pressure": 0,
+     "electric": 0,
+     "light": null,
+     "gravity": null
+    },
+    "spectre_shape_periodic": {
+     "sound": 12,
+     "wave": 3,
+     "pressure": 1,
+     "electric": 1,
+     "light": null,
+     "gravity": null
+    }
+   }
+  },
+  "rosetta": {
+   "shape_read": {
+    "record": {
+     "id": "SHAPE_READ.ONE_TILE_NEVER_REPEATING",
+     "geometry": "floor of one tile shape that has no repeat",
+     "solving_for": "cover a plane without gap or overlap, one tile shape, and leave no shift that lands the floor on itself",
+     "constraints": [
+      {
+       "name": "whole seams meet: every edge is shared by two tiles",
+       "sits": "internal_uniform",
+       "ratio": "edge / edge",
+       "note": "exact, checked by cancelling edges"
+      },
+      {
+       "name": "one handedness only (spectre)",
+       "sits": "internal_uniform",
+       "ratio": "mirrored / drawn",
+       "note": "the rule that forbids the mirrored tile beside the drawn one"
+      }
+     ],
+     "why_not_the_other_geometry": {
+      "other_geometry": "hexagon",
+      "recovered_term": "a repeat",
+      "note": "the hexagon covers with less seam per area and repeats; nothing in minimal seam asks for no repeat"
+     },
+     "removal_test": {
+      "constraint": "one handedness only",
+      "absent_in": "the same Tile(1,1) with the mirrored tile allowed (control A)",
+      "observed_form": "a floor that repeats by two shifts, one neighbourhood type",
+      "result": "differs"
+     },
+     "scale_index": {
+      "characteristic_scale": "one tile",
+      "across_levels": "tile counts grow by 6.854 (hat) and 7.873 (spectre) a step"
+     },
+     "independent_recurrence": [],
+     "status": "tested",
+     "note": "record made for a test of the validator, not proposed for the shapes folder",
+     "provenance": {
+      "concept": "PUBLIC",
+      "record": "MODEL",
+      "note": "arXiv:2303.10798 and arXiv:2305.17743"
+     }
+    },
+    "errors": [],
+    "class": "shape_entry",
+    "class_without_removal_test": "geometry_note",
+    "class_of_shapes_folder": {
+     "geometry_note": 6
+    }
+   },
+   "operator": {
+    "forcing": [
+     "STRAIN"
+    ],
+    "matches": [
+     {
+      "entry": "ENTRY.HONEYCOMB_PARTITION",
+      "licensing": "SHARED_DOMINANT",
+      "shape_token": "HEXAGON"
+     },
+     {
+      "entry": "ENTRY.SOAP_FILM_SPAN",
+      "licensing": "SHARED_DOMINANT",
+      "shape_token": null
+     },
+     {
+      "entry": "ENTRY.TRABECULAR_ALIGNMENT",
+      "licensing": "SHARED_DOMINANT",
+      "shape_token": null
+     },
+     {
+      "entry": "ENTRY.GRASS_RECONFIGURATION",
+      "licensing": "SHARED_FORCING",
+      "shape_token": null
+     }
+    ]
+   },
+   "seam_length_per_area": {
+    "hat": 2.470477220476695,
+    "spectre": 2.445079738675032,
+    "spectre_shape_periodic": 2.4450797386750325,
+    "hexagon": 1.861209718204199
+   },
+   "scope": {
+    "hat": {
+     "status": "BOUNDED",
+     "reading": "real where it holds; the boundary is by condition rather than by scale \u2014 the failing conditions name what the token does not cover"
+    },
+    "spectre": {
+     "status": "BOUNDED",
+     "reading": "real where it holds; the boundary is by condition rather than by scale \u2014 the failing conditions name what the token does not cover"
+    }
+   }
+  },
+  "not_applicable": {
+   "chemical, biomachine, community, coop, cyclic, consciousness, emotion": "a floor of tiles supplies no quantity they take",
+   "thermal": "takes temperatures; none is set",
+   "light, left or right bit": "set to one constant: a scalar run cannot know it",
+   "magnetic": "geometric mode takes field lines in tesla, which no run here makes; magnonic mode takes a material name and no shape, so it cannot tell one floor from another"
+  },
+  "verdicts": {
+   "B1": {
+    "hat": "HOLDS",
+    "spectre": "BREAKS"
+   },
+   "B2": {
+    "hat": "HOLDS",
+    "spectre": "BREAKS"
+   },
+   "B3": {
+    "hat": "HOLDS",
+    "spectre": "NOT_APPLICABLE"
+   },
+   "B4": {
+    "hat": "HOLDS",
+    "spectre": "HOLDS"
+   },
+   "B5": {
+    "hat": "HOLDS",
+    "spectre": "HOLDS"
+   },
+   "shape_read": "HOLDS",
+   "operator": "HOLDS"
+  }
+ },
+ "angles": null,
+ "human_interest": null,
+ "ai_interest": null,
+ "compressibility": null,
+ "nature_match": null,
+ "divergence_note": null
+}

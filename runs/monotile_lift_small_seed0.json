@@ -1,0 +1,1124 @@
+{
+ "params": {
+  "prereg": "docs/prereg/prereg_monotile_2026-12-29.json",
+  "hat_level": 3,
+  "spectre_level": 4,
+  "seed": 0
+ },
+ "outputs": {
+  "hidden_ratio": {
+   "hat": {
+    "c": [
+     1.118033988749895,
+     -0.8660254037844386
+    ],
+    "exact": "phi - xi"
+   },
+   "spectre": {
+    "c": [
+     -1.0442107170444466,
+     -0.7783087153817267
+    ],
+    "exact": "-(1 + r xi)/(1 - 2 r xi), r = 1 - sqrt(15)/5, seen in the mirror (-conj c) at odd levels"
+   }
+  },
+  "L2": {
+   "hat": [
+    {
+     "tiles": 169,
+     "seen_radius": 37.18983739522335,
+     "hidden_radius": 3.9708274796185776
+    },
+    {
+     "tiles": 1156,
+     "seen_radius": 101.06949376963237,
+     "hidden_radius": 4.054027891928682
+    }
+   ],
+   "spectre": [
+    {
+     "tiles": 71,
+     "seen_radius": 19.766669709128458,
+     "hidden_radius": 3.624690274495406
+    },
+    {
+     "tiles": 4401,
+     "seen_radius": 170.73466640438184,
+     "hidden_radius": 3.871451247226288
+    }
+   ]
+  },
+  "L2_wrong_ratio": {
+   "hat": [
+    {
+     "tiles": 169,
+     "seen_radius": 37.18983739522335,
+     "hidden_radius": 30.41133262631682
+    },
+    {
+     "tiles": 1156,
+     "seen_radius": 101.06949376963237,
+     "hidden_radius": 81.14864350955399
+    }
+   ]
+  },
+  "L4": {
+   "hat": {
+    "recurrence": "v(n+2) = 3 v(n+1) - v(n)",
+    "left_over": [
+     [
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    ],
+    "holds": true,
+    "offsets": [
+     [
+      [
+       4,
+       1,
+       0,
+       -3
+      ]
+     ],
+     [
+      [
+       9,
+       3,
+       -1,
+       -7
+      ]
+     ],
+     [
+      [
+       23,
+       8,
+       -3,
+       -18
+      ]
+     ]
+    ],
+    "matrix_over_Z[xi]": [
+     [
+      2,
+      -1
+     ],
+     [
+      -2,
+      0
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "matrix_rounding": 1.1102230246251565e-16,
+    "stretch": 2.618033988749895,
+    "matrix_moves_offsets": [
+     true,
+     true
+    ]
+   },
+   "spectre": {
+    "recurrence": "v(n+4) = 8 v(n+2) - v(n)",
+    "left_over": [
+     [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    ],
+    "holds": true,
+    "matrix_over_Z[xi]_two_steps": [
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      -1
+     ],
+     [
+      5,
+      -1
+     ],
+     [
+      4,
+      -3
+     ]
+    ],
+    "extra_turn_deg": 0,
+    "matrix_rounding": 1.7763568394002505e-15,
+    "stretch_two_steps": 7.872983346207417,
+    "matrix_moves_offsets": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "first_offsets": [
+     [
+      1,
+      0,
+      1,
+      0
+     ],
+     [
+      1,
+      3,
+      1,
+      -3
+     ],
+     [
+      9,
+      2,
+      9,
+      -4
+     ],
+     [
+      9,
+      23,
+      9,
+      -25
+     ],
+     [
+      71,
+      16,
+      71,
+      -32
+     ],
+     [
+      71,
+      181,
+      71,
+      -197
+     ],
+     [
+      559,
+      126,
+      559,
+      -252
+     ],
+     [
+      559,
+      1425,
+      559,
+      -1551
+     ]
+    ]
+   }
+  },
+  "hat_rank": {
+   "vertex_address_rank": 4,
+   "reach_in_edges": 49.0400791854611
+  },
+  "hat_L3": {
+   "counts": {
+    "hit": 0
+   },
+   "precision": 0.0,
+   "recall": 0.0,
+   "windows": {},
+   "L3b": {
+    "status": "EXPLORE, added after L3 was read: no window shape assumed, each lattice point is called by its nearest already-seen neighbour in the hidden view",
+    "counts": {},
+    "precision": 0.0,
+    "recall": 0.0,
+    "base_rate": 0.0
+   }
+  },
+  "hat_L5": {
+   "shifts": 64,
+   "tiles": 170,
+   "rank_corr_overlap_hidden_length": -0.9541666666666665,
+   "rank_corr_overlap_visible_length": 0.2107142857142857,
+   "smallest_hidden": [
+    {
+     "hidden": 0.35737573716363236,
+     "overlap": 0.5588235294117647,
+     "visible": 21.633307652783934
+    },
+    {
+     "hidden": 0.35737573716363236,
+     "overlap": 0.5705882352941176,
+     "visible": 21.633307652783934
+    },
+    {
+     "hidden": 0.35737573716363263,
+     "overlap": 0.5470588235294118,
+     "visible": 21.633307652783934
+    },
+    {
+     "hidden": 0.35737573716363263,
+     "overlap": 0.6176470588235294,
+     "visible": 21.633307652783934
+    },
+    {
+     "hidden": 0.3573757371636327,
+     "overlap": 0.5117647058823529,
+     "visible": 21.633307652783934
+    },
+    {
+     "hidden": 0.3573757371636327,
+     "overlap": 0.5647058823529412,
+     "visible": 21.633307652783934
+    }
+   ],
+   "largest_hidden": [
+    {
+     "hidden": 2.449489742783178,
+     "overlap": 0.041176470588235294,
+     "visible": 6.0
+    },
+    {
+     "hidden": 2.449489742783178,
+     "overlap": 0.047058823529411764,
+     "visible": 6.0
+    },
+    {
+     "hidden": 2.4494897427831783,
+     "overlap": 0.03529411764705882,
+     "visible": 6.0
+    }
+   ]
+  },
+  "hat_L6": {
+   "predicted": [
+    {
+     "n": [
+      0,
+      0,
+      0,
+      -1
+     ],
+     "hidden_k": 2.5650996603237277,
+     "abs_k": 9.548376831913624,
+     "I_over_N2": 0.020842122483635022,
+     "at_half_window": 0.022734835214142032
+    },
+    {
+     "n": [
+      0,
+      0,
+      1,
+      0
+     ],
+     "hidden_k": 2.5650996603237277,
+     "abs_k": 9.548376831913624,
+     "I_over_N2": 0.018381374312932526,
+     "at_half_window": 0.020160659269564205
+    },
+    {
+     "n": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "hidden_k": 2.5650996603237277,
+     "abs_k": 9.548376831913624,
+     "I_over_N2": 0.019425816323833337,
+     "at_half_window": 0.016088928425583345
+    },
+    {
+     "n": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "hidden_k": 5.1301993206474545,
+     "abs_k": 8.345587366044251,
+     "I_over_N2": 0.0003948561568718218,
+     "at_half_window": 0.0006995587676825461
+    },
+    {
+     "n": [
+      -1,
+      0,
+      -1,
+      0
+     ],
+     "hidden_k": 5.130199320647455,
+     "abs_k": 8.34558736604425,
+     "I_over_N2": 0.00014597611355588667,
+     "at_half_window": 4.909371783026614e-05
+    },
+    {
+     "n": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hidden_k": 5.130199320647455,
+     "abs_k": 8.345587366044247,
+     "I_over_N2": 0.00016501315130423874,
+     "at_half_window": 0.000675826450316038
+    },
+    {
+     "n": [
+      -1,
+      -1,
+      0,
+      -1
+     ],
+     "hidden_k": 6.786615789312838,
+     "abs_k": 5.901221419514666,
+     "I_over_N2": 0.002308079890014692,
+     "at_half_window": 0.0025501360975451848
+    },
+    {
+     "n": [
+      -1,
+      0,
+      -1,
+      -1
+     ],
+     "hidden_k": 6.7866157893128385,
+     "abs_k": 5.901221419514662,
+     "I_over_N2": 0.002633542812032929,
+     "at_half_window": 0.004088865613170505
+    },
+    {
+     "n": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "hidden_k": 6.7866157893128385,
+     "abs_k": 11.802442839029327,
+     "I_over_N2": 0.0002660782877874622,
+     "at_half_window": 0.00128470717338691
+    },
+    {
+     "n": [
+      1,
+      1,
+      2,
+      2
+     ],
+     "hidden_k": 6.7866157893128385,
+     "abs_k": 11.802442839029325,
+     "I_over_N2": 0.00015339537406929628,
+     "at_half_window": 0.0010585022194137814
+    }
+   ],
+   "random_k_median": 0.00016377926648731344,
+   "random_k_max": 0.017724653687742658,
+   "N": 545
+  },
+  "hat_L6b": {
+   "status": "EXPLORE, after L6",
+   "N": 17,
+   "predicted": [
+    {
+     "hidden_k": 4.446439748506845e-15,
+     "abs_k": 7.796217036666981,
+     "I_over_N2": 1.0,
+     "at_half_window": 1.0
+    },
+    {
+     "hidden_k": 4.446439748506845e-15,
+     "abs_k": 7.796217036666979,
+     "I_over_N2": 1.0,
+     "at_half_window": 1.0
+    },
+    {
+     "hidden_k": 8.881784197001252e-15,
+     "abs_k": 7.7962170366670005,
+     "I_over_N2": 1.0,
+     "at_half_window": 1.0
+    },
+    {
+     "hidden_k": 1.480960979386112,
+     "abs_k": 9.663770342086476,
+     "I_over_N2": 0.872192371470362,
+     "at_half_window": 0.9233585574348844
+    },
+    {
+     "hidden_k": 1.4809609793861143,
+     "abs_k": 10.138029305784132,
+     "I_over_N2": 0.9475030292015217,
+     "at_half_window": 0.9911135436362686
+    },
+    {
+     "hidden_k": 1.4809609793861163,
+     "abs_k": 7.562664090307401,
+     "I_over_N2": 0.8721923714703159,
+     "at_half_window": 0.9233585574349331
+    },
+    {
+     "hidden_k": 1.4809609793861165,
+     "abs_k": 10.138029305784123,
+     "I_over_N2": 0.8721923714703763,
+     "at_half_window": 0.9233585574348658
+    },
+    {
+     "hidden_k": 1.4809609793861167,
+     "abs_k": 8.716435630664673,
+     "I_over_N2": 0.9475030292015345,
+     "at_half_window": 0.991113543636263
+    },
+    {
+     "hidden_k": 1.4809609793861171,
+     "abs_k": 9.663770342086455,
+     "I_over_N2": 0.9475030292014938,
+     "at_half_window": 0.9911135436362759
+    },
+    {
+     "hidden_k": 1.480960979386118,
+     "abs_k": 11.939904489848063,
+     "I_over_N2": 0.810849027118607,
+     "at_half_window": 0.9317902376826628
+    }
+   ],
+   "random_k_median": 0.028629115719008932,
+   "random_k_max": 0.6295730313703699
+  },
+  "spectre_rank": {
+   "vertex_address_rank": 4,
+   "reach_in_edges": 37.13254632205679
+  },
+  "spectre_L3": {
+   "counts": {
+    "hit": 0
+   },
+   "precision": 0.0,
+   "recall": 0.0,
+   "windows": {},
+   "L3b": {
+    "status": "EXPLORE, added after L3 was read: no window shape assumed, each lattice point is called by its nearest already-seen neighbour in the hidden view",
+    "counts": {},
+    "precision": 0.0,
+    "recall": 0.0,
+    "base_rate": 0.0
+   }
+  },
+  "spectre_L5": {
+   "shifts": 57,
+   "tiles": 149,
+   "rank_corr_overlap_hidden_length": -0.9508685506870624,
+   "rank_corr_overlap_visible_length": 0.2127301011148561,
+   "smallest_hidden": [
+    {
+     "hidden": 0.48121857634773413,
+     "overlap": 0.3959731543624161,
+     "visible": 9.548660352962596
+    },
+    {
+     "hidden": 0.48121857634773413,
+     "overlap": 0.4899328859060403,
+     "visible": 9.548660352962596
+    },
+    {
+     "hidden": 0.4812185763477344,
+     "overlap": 0.47651006711409394,
+     "visible": 9.548660352962596
+    },
+    {
+     "hidden": 0.4812185763477344,
+     "overlap": 0.5167785234899329,
+     "visible": 9.548660352962596
+    },
+    {
+     "hidden": 0.48121857634773485,
+     "overlap": 0.46308724832214765,
+     "visible": 9.548660352962596
+    },
+    {
+     "hidden": 0.48121857634773485,
+     "overlap": 0.5234899328859061,
+     "visible": 9.548660352962596
+    }
+   ],
+   "largest_hidden": [
+    {
+     "hidden": 2.4356958003640203,
+     "overlap": 0.04697986577181208,
+     "visible": 15.268871561556411
+    },
+    {
+     "hidden": 2.5422711571436043,
+     "overlap": 0.013422818791946308,
+     "visible": 13.113410091469966
+    },
+    {
+     "hidden": 2.7004867204429748,
+     "overlap": 0.020134228187919462,
+     "visible": 4.898979485566356
+    }
+   ]
+  },
+  "spectre_L6": {
+   "predicted": [
+    {
+     "n": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "hidden_k": 3.51814638780791,
+     "abs_k": 10.072074266175278,
+     "I_over_N2": 0.017986687572040735,
+     "at_half_window": 0.03298883519909798
+    },
+    {
+     "n": [
+      0,
+      0,
+      1,
+      0
+     ],
+     "hidden_k": 3.51814638780791,
+     "abs_k": 10.072074266175278,
+     "I_over_N2": 0.01738250185877606,
+     "at_half_window": 0.01623148694873058
+    },
+    {
+     "n": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "hidden_k": 3.5181463878079104,
+     "abs_k": 10.072074266175278,
+     "I_over_N2": 0.01590580513810913,
+     "at_half_window": 0.017175617837000792
+    },
+    {
+     "n": [
+      -1,
+      0,
+      1,
+      0
+     ],
+     "hidden_k": 4.975410336051861,
+     "abs_k": 7.851820132603165,
+     "I_over_N2": 0.004170781598663867,
+     "at_half_window": 0.0010296448919476433
+    },
+    {
+     "n": [
+      1,
+      1,
+      -1,
+      -1
+     ],
+     "hidden_k": 4.975410336051861,
+     "abs_k": 7.851820132603165,
+     "I_over_N2": 0.00455880610127569,
+     "at_half_window": 0.004133445852466042
+    },
+    {
+     "n": [
+      0,
+      1,
+      0,
+      -1
+     ],
+     "hidden_k": 4.975410336051862,
+     "abs_k": 7.851820132603163,
+     "I_over_N2": 0.00408864287363218,
+     "at_half_window": 0.015668030869356322
+    },
+    {
+     "n": [
+      1,
+      1,
+      -1,
+      0
+     ],
+     "hidden_k": 6.796536913298513,
+     "abs_k": 5.5520752604207555,
+     "I_over_N2": 0.0036668737178367585,
+     "at_half_window": 0.007472604352309351
+    },
+    {
+     "n": [
+      1,
+      0,
+      0,
+      1
+     ],
+     "hidden_k": 6.796536913298514,
+     "abs_k": 5.552075260420757,
+     "I_over_N2": 0.005035811087131134,
+     "at_half_window": 0.0005868891154191214
+    },
+    {
+     "n": [
+      0,
+      1,
+      -1,
+      -1
+     ],
+     "hidden_k": 6.796536913298515,
+     "abs_k": 5.552075260420757,
+     "I_over_N2": 0.004475374639644338,
+     "at_half_window": 0.019489212091272138
+    },
+    {
+     "n": [
+      -1,
+      -1,
+      2,
+      1
+     ],
+     "hidden_k": 8.423041138800224,
+     "abs_k": 4.674984359990364,
+     "I_over_N2": 0.001338539885582638,
+     "at_half_window": 0.00013144378914523743
+    }
+   ],
+   "random_k_median": 0.0005395934506024032,
+   "random_k_max": 0.06689568790231677,
+   "N": 531
+  },
+  "spectre_L6b": {
+   "status": "EXPLORE, after L6",
+   "N": 13,
+   "predicted": [
+    {
+     "hidden_k": 0.7434718118792428,
+     "abs_k": 8.61764005516208,
+     "I_over_N2": 0.9664333892735822,
+     "at_half_window": 0.9916209811272254
+    },
+    {
+     "hidden_k": 0.7434718118792434,
+     "abs_k": 7.905284945275768,
+     "I_over_N2": 0.9745525499359674,
+     "at_half_window": 0.9824101935025306
+    },
+    {
+     "hidden_k": 0.7434718118792505,
+     "abs_k": 8.617640055162033,
+     "I_over_N2": 0.9538352539615966,
+     "at_half_window": 0.9762480116430569
+    },
+    {
+     "hidden_k": 0.7434718118792577,
+     "abs_k": 8.617640055162054,
+     "I_over_N2": 0.9915021045696185,
+     "at_half_window": 0.9932205385937112
+    },
+    {
+     "hidden_k": 0.7434718118792601,
+     "abs_k": 7.905284945275835,
+     "I_over_N2": 0.9873934626437877,
+     "at_half_window": 0.9978557614857811
+    },
+    {
+     "hidden_k": 0.743471811879267,
+     "abs_k": 7.9052849452758265,
+     "I_over_N2": 0.9498244807094457,
+     "at_half_window": 0.9808236665388619
+    },
+    {
+     "hidden_k": 1.0514279196017196,
+     "abs_k": 10.072074266175319,
+     "I_over_N2": 0.9000649588920456,
+     "at_half_window": 0.9548469114667488
+    },
+    {
+     "hidden_k": 1.0514279196017333,
+     "abs_k": 10.072074266175353,
+     "I_over_N2": 0.9700732825058836,
+     "at_half_window": 0.9759648128290428
+    },
+    {
+     "hidden_k": 1.0514279196017506,
+     "abs_k": 10.07207426617527,
+     "I_over_N2": 0.9561053318065778,
+     "at_half_window": 0.9918807152078668
+    },
+    {
+     "hidden_k": 1.4362772484241864,
+     "abs_k": 2.266625233593521,
+     "I_over_N2": 0.8682781826836524,
+     "at_half_window": 0.9202496509247209
+    }
+   ],
+   "random_k_median": 0.0331976173936978,
+   "random_k_max": 0.8994568291228683
+  },
+  "wobble": {
+   "hat_hidden_share_over_growing_share": 1.0,
+   "spectre_hidden_share_over_growing_share": 0.7678370971011069,
+   "reading": "0 would mean the drawn floor is exactly self-similar"
+  },
+  "control_A": {
+   "shift_lattice_rank": 2,
+   "basis": [
+    [
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     0,
+     6,
+     2,
+     8
+    ]
+   ],
+   "ratio_c_from_each_shift": [
+    [
+     "0",
+     "-1"
+    ],
+    [
+     "-1/3",
+     "-4/3"
+    ]
+   ],
+   "one_c_kills_both": false,
+   "reading": "a plane through whole-number points: the hidden view of the shifts is a point, so the floor repeats"
+  },
+  "biprism_3d": {
+   "V_E_F_chi": [
+    8,
+    14,
+    8,
+    2
+   ],
+   "cover_counts": {
+    "1": 60
+   },
+   "cover_counts_swapped_turn": {
+    "1": 18,
+    "0": 9,
+    "2": 3
+   },
+   "common_shift_index_by_layers": [
+    1,
+    5,
+    25,
+    125,
+    625,
+    3125
+   ],
+   "screw_maps_layer_to_next": true,
+   "straight_up_lands": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "heat_in_the_layers": [
+    {
+     "layers": 1,
+     "anisotropy": 8.000000000000002
+    },
+    {
+     "layers": 2,
+     "anisotropy": 3.5555555555555562
+    },
+    {
+     "layers": 4,
+     "anisotropy": 0.43664717348927873
+    },
+    {
+     "layers": 8,
+     "anisotropy": 0.35599410134468856
+    },
+    {
+     "layers": 16,
+     "anisotropy": 0.13620587369107162
+    },
+    {
+     "layers": 32,
+     "anisotropy": 0.08562340916579214
+    }
+   ],
+   "peak_along_stack": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "peak_in_layer": [
+    0.0625,
+    0.00390625,
+    0.000244140625
+   ]
+  },
+  "slab_3d": {
+   "strength": "WEAK",
+   "reading": "a stack of hat floors: the 2D result times a plain repeat along the height"
+  },
+  "verdicts": {
+   "L1": {
+    "verdict": "HOLDS"
+   },
+   "hat": {
+    "L2": {
+     "verdict": "HOLDS",
+     "reading": "hidden radius x1.021 while the floor grows x2.72"
+    },
+    "L3": {
+     "verdict": "NOT_RUN",
+     "reading": "too few tiles in this window to learn from"
+    },
+    "L4": {
+     "verdict": "HOLDS",
+     "reading": "v(n+2) = 3 v(n+1) - v(n)"
+    },
+    "F18_P03_boost": {
+     "verdict": "HOLDS",
+     "reading": "whole-number step, one plane x s, the other x 1/s, product kept; algebra only, no spacetime"
+    },
+    "L5": {
+     "verdict": "HOLDS",
+     "reading": "rank correlation -0.954 with hidden length, 0.211 with visible length"
+    },
+    "L6": {
+     "verdict": "BREAKS",
+     "reading": "ten computed peaks: 0.000 to 0.021 of N^2; random directions median 0.00016"
+    }
+   },
+   "spectre": {
+    "L2": {
+     "verdict": "HOLDS",
+     "reading": "hidden radius x1.068 while the floor grows x8.64"
+    },
+    "L3": {
+     "verdict": "NOT_RUN",
+     "reading": "too few tiles in this window to learn from"
+    },
+    "L4": {
+     "verdict": "HOLDS",
+     "reading": "v(n+4) = 8 v(n+2) - v(n)"
+    },
+    "F18_P03_boost": {
+     "verdict": "HOLDS",
+     "reading": "whole-number step, one plane x s, the other x 1/s, product kept; algebra only, no spacetime"
+    },
+    "L5": {
+     "verdict": "HOLDS",
+     "reading": "rank correlation -0.951 with hidden length, 0.213 with visible length"
+    },
+    "L6": {
+     "verdict": "BREAKS",
+     "reading": "ten computed peaks: 0.001 to 0.018 of N^2; random directions median 0.00054"
+    }
+   },
+   "3D": {
+    "D1": {
+     "verdict": "HOLDS",
+     "reading": "{'1': 60}"
+    },
+    "D2": {
+     "verdict": "HOLDS",
+     "reading": "screw yes, straight lift no"
+    },
+    "D3": {
+     "verdict": "HOLDS",
+     "reading": "[1, 5, 25, 125, 625, 3125]"
+    },
+    "D4": {
+     "verdict": "HOLDS",
+     "reading": "[8, 14, 8, 2]"
+    },
+    "Chair44": {
+     "verdict": "NOT_RUN",
+     "reading": "arXiv:2609.19214, not refereed, not built here"
+    }
+   }
+  }
+ },
+ "angles": null,
+ "human_interest": null,
+ "ai_interest": null,
+ "compressibility": null,
+ "nature_match": null,
+ "divergence_note": null
+}

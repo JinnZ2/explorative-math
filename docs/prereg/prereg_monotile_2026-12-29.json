@@ -1,0 +1,94 @@
+{
+ "prereg_version": "1",
+ "date": "2026-12-29",
+ "co_authored": "JinnZ2, Claude",
+ "status": "EXPERIMENTAL. Written and committed before any family, bridge, lift or 3D test was run.",
+ "written_before_running": true,
+ "already_seen_before_writing": [
+  "the two builders in exact/monotile.py were run once to check that they build: patches of 4, 25, 169, 1156, 7921 hats and 1, 9, 71, 559, 4401 spectres, each with one simple boundary loop; reflected hats 1, 3, 22, 147, 1009; odd-angle spectres 0, 1, 8, 63, 496. Every prediction about counts and growth (F04, P02, P09 growth part) is therefore a check, not a prediction, and is marked SEEN",
+  "the papers named below were read through a summarising fetch, not line by line. A prediction that restates a theorem is marked CARRIED; it tests this code, not the theorem"
+ ],
+ "question": "What do the 20 equation families and 12 principles of JinnZ2/Rosetta-Shape-Core, and the encoders of JinnZ2/Geometric-to-Binary-Computational-Bridge, read off the hat and the spectre that they do not read off a periodic floor of the same tile area?",
+ "tilings": {
+  "hat": "Tile(1, sqrt3), supertile patch, exact",
+  "spectre": "Tile(1,1) with straight edges, one handedness, supertile patch, exact. The curved edge of the true spectre is NOT modelled: it changes no vertex, contact or centre",
+  "spectre_shape_periodic": "control A: the same Tile(1,1), both handednesses, repeated by translation (found by search and checked with the same certificate). Same tile, different rule. If the search finds none, this control is NOT RUN",
+  "hexagon": "control B: regular hexagons",
+  "kite": "control C: the kite the hat is made of (Laves tiling [3.4.6.4])",
+  "penrose": "control D: Robinson triangles from exact/inflation.py, a known order without repeats. Point tests only; its triangles have three neighbours, so graph numbers are not comparable",
+  "random": "control E: uniform random points. Point tests only"
+ },
+ "normalisation": "length unit = sqrt(tile area), so every tiling has one tile per unit area. Reading window = tiles whose centre lies in a disc about an interior point: R = 10 (about 314 tiles) for graph dynamics, R = 17 for counts, R = 15 and 30 for diffraction",
+ "verdicts": {
+  "HOLDS": "the stated measurable form of the family's equation or insight passes its numeric line",
+  "BREAKS": "it was run and fails that line",
+  "NOT_APPLICABLE": "the equation needs a quantity a tile does not have (mass, charge, a learner, a clock); nothing is invented to feed it",
+  "NOT_RUN": "it could be run and was not"
+ },
+ "families": {
+  "F01": {"test": "a) strongest Bragg peak: intensity / N^2 at R = 30 over the same at R = 15, sharp if in [0.8, 1.25] (Fourier series). b) Kuramoto on the contact graph: coupling at which order r first reaches 0.5", "line": "HOLDS if sharp", "expect": {"hat": "HOLDS (CARRIED: pure point spectrum)", "spectre": "HOLDS (CARRIED)", "hexagon": "HOLDS", "random": "BREAKS"}, "note": "this contradicts the sentence that a pattern which never repeats cannot build up a matching echo; the expectation here is that it can", "kuramoto": "hat and spectre within 20% of the hexagon"},
+  "F02": {"test": "slow flow in the seams (every tile edge a channel, conductance 1/length, Kirchhoff at each vertex): the 2x2 conductivity tensor", "line": "HOLDS (isotropic) if largest/smallest eigenvalue - 1 < 0.05", "expect": {"hat": "HOLDS", "spectre": "HOLDS", "hexagon": "HOLDS", "kite": "HOLDS", "spectre_shape_periodic": "BREAKS"}, "note": "only the viscous limit; inertia (the u.grad u term) NOT_RUN"},
+  "F03": {"test": "Shannon entropy of the first-ring neighbourhood type, bits per tile; number of types", "line": "HOLDS (order carried by few types) if types < 5% of the tiles read", "expect": {"hat": "HOLDS, more than 5 types", "spectre": "HOLDS, more than 5 types", "hexagon": "1 type", "kite": "1 type", "random": "every tile its own type"}},
+  "F04": {"test": "logistic growth fitted to the tile count per substitution step", "line": "HOLDS if a finite ceiling K fits better than constant ratio", "expect": {"hat": "BREAKS (SEEN)", "spectre": "BREAKS (SEEN)"}},
+  "F05": {"test": "heat through a floor whose resistance is in the seams (conductance between tiles = shared edge length): 2x2 tensor, and size against the hexagon", "line": "HOLDS (isotropic) if anisotropy < 0.05", "expect": {"hat": "HOLDS, 1.1 to 1.6 times the hexagon", "spectre": "HOLDS, 1.1 to 1.6 times the hexagon", "spectre_shape_periodic": "BREAKS"}},
+  "F06": {"verdict_expected": "NOT_APPLICABLE", "why": "no learner, no weights, no error signal"},
+  "F07": {"verdict_expected": "NOT_APPLICABLE", "why": "no mass, no central body"},
+  "F08": {"test": "Ising spins on the contact graph: temperature at which mean |m| falls through 0.5, same window, same seeds", "line": "HOLDS (ordinary ordering transition) if within 15% of the hexagon", "expect": {"hat": "HOLDS", "spectre": "HOLDS"}},
+  "F09": {"test": "Gauss-Bonnet on one tile: turning adds to 360 degrees exactly", "line": "exact", "expect": {"all": "HOLDS"}, "note": "cannot tell the tilings apart"},
+  "F10": {"verdict_expected": "NOT_APPLICABLE", "why": "no field, no spin"},
+  "F11": {"test": "unit springs between the centres of touching tiles: plane stiffness, isotropy (C11 = C22, C66 = (C11 - C12)/2)", "line": "HOLDS (isotropic) if both within 0.10", "expect": {"hat": "HOLDS", "spectre": "HOLDS", "hexagon": "HOLDS", "kite": "floppy or much softer (four neighbours)"}},
+  "F12": {"test": "a) degree distribution against a power law. b) site percolation threshold against 1/<k>", "line": "HOLDS if hubs exist (max degree > 4 * mean) for a; if |pc * <k> - 1| < 0.15 for b", "expect": {"all": "BREAKS on both; pc near 0.5 for hat, spectre, hexagon"}},
+  "F13": {"verdict_expected": "NOT_APPLICABLE", "why": "no reagents, no rate"},
+  "F14": {"test": "error propagation: rebuild the largest patch in floating point and compare with the exact one", "line": "HOLDS if the largest miss < 1e-6 edge lengths", "expect": {"hat": "HOLDS", "spectre": "HOLDS"}},
+  "F15": {"test": "Dijkstra along the seams, 200 far pairs: path length over straight distance", "line": "report only; HOLDS if the detour is the same in all directions to 0.05", "expect": {"hat": "detour 1.15 to 1.35, HOLDS", "hexagon": "smaller detour, BREAKS on direction"}},
+  "F16": {"verdict_expected": "NOT_APPLICABLE", "why": "nothing here has states to integrate"},
+  "F17": {"test": "slope of the ring-averaged structure factor at small k against -5/3", "line": "HOLDS if within 0.15 of -5/3", "expect": {"all": "BREAKS"}},
+  "F18": {"test": "flat tile: NOT_APPLICABLE. In the 4D lift: is the growth step a boost (det 1, stretches one plane by s, shrinks the other by 1/s, keeps the product)", "expect": {"hat": "HOLDS in the lift, algebra only", "spectre": "HOLDS in the lift, algebra only"}},
+  "F19": {"test": "variance of the tile count in a disc of radius r, r = 2..8: exponent p in r^p", "line": "HOLDS (fluctuations held down) if p < 1.5", "expect": {"hat": "HOLDS", "spectre": "HOLDS", "hexagon": "HOLDS", "random": "BREAKS, p near 2"}},
+  "F20": {"test": "Euler characteristic of the patch, exact", "line": "V - E + F = 1", "expect": {"all": "HOLDS"}, "note": "SEEN for hat and spectre"}
+ },
+ "principles": {
+  "P01": {"test": "best translation t with 1 < |t| <= 15: share of tiles that land on a tile of the same orientation", "line": "HOLDS if >= 0.999", "expect": {"hat": "BREAKS, best 0.6 to 0.95", "spectre": "BREAKS, lower than the hat", "hexagon": "HOLDS", "kite": "HOLDS", "spectre_shape_periodic": "HOLDS", "penrose": "BREAKS", "random": "BREAKS, near 0"}},
+  "P02": {"test": "directed edges cancel in pairs inside the patch, exact", "expect": {"all": "HOLDS"}, "note": "SEEN for hat and spectre"},
+  "P03": {"same_as": "F18"},
+  "P04": {"test": "peak width times window size is the same at two sizes (to 15%)", "expect": {"hat": "HOLDS", "spectre": "HOLDS", "hexagon": "HOLDS", "random": "NOT_APPLICABLE, no peak"}},
+  "P05": {"test": "number of different neighbourhoods at ring 1 and ring 2", "line": "HOLDS (more structure at larger scale from the same rule) if ring 2 has more types than ring 1 and still under 20% of the tiles", "expect": {"hat": "HOLDS", "spectre": "HOLDS", "hexagon": "BREAKS", "kite": "BREAKS"}},
+  "P06": {"test": "ratio of two peaks on one line: whole-number ratio?", "line": "HOLDS if a ratio n/m with m <= 6 fits to 1/(4R)", "expect": {"hexagon": "HOLDS", "hat": "BREAKS", "spectre": "BREAKS"}},
+  "P07": {"test": "Kirchhoff residual in F02", "line": "< 1e-8", "expect": {"all": "HOLDS"}, "note": "checks the solver"},
+  "P08": {"test": "every vertex is a whole-number address", "expect": {"hat": "HOLDS, four integers", "spectre": "HOLDS, four integers", "hexagon": "HOLDS, two", "random": "BREAKS"}},
+  "P09": {"test": "limit of the growth ratio against powers of phi", "expect": {"hat": "HOLDS, phi^4 (CARRIED)", "spectre": "BREAKS, 4 + sqrt15 (CARRIED)"}},
+  "P10": {"test": "bits per tile at ring 2, divided by the tiles in the ring", "line": "HOLDS (predictable) if it falls from ring 1 to ring 2", "expect": {"hat": "HOLDS", "spectre": "HOLDS"}},
+  "P11": {"same_as": "F01a"},
+  "P12": {"test": "one address set, other edge lengths: does the hat patch stay a tiling as Tile(sqrt3, 1) and Tile(1, 1)", "line": "a-edges and b-edges each sum to zero, tile area * N = patch area", "expect": {"hat": "HOLDS"}}
+ },
+ "rosetta_own_code": {
+  "shape_read": "a record for the hat with solving-for, constraints, why-not-the-other and a removal test passes validate_read and classifies as shape_entry. Removal test: take away 'one handedness only' and the same Tile(1,1) repeats (control A)",
+  "operator": "with STRAIN as the only forcing term, at least one entry is licensed; none of them is a floor that does not repeat"
+ },
+ "lift_4d": {
+  "carried": "Baake, Gaehler, Sadun, arXiv:2305.05639, Theorem 2: a re-shaped relative of the hat tiling (CAP) is a cut-and-project set with internal space R^2 and a hexagonal total window over Z[xi, phi]; the hat itself is a re-projection of it. Same authors with Mazac, arXiv:2411.15503: the re-shaped spectre (CASPr) is a regular model set with fractal windows over Z[xi, 4 + sqrt15]",
+  "L1": "the vertex addresses span rank 4 for hat and spectre, 2 for hexagon and kite, 4 for control A but with its repeats spanning only a plane",
+  "L2": "there is one complex ratio rho with u + rho*i*w bounded over the whole patch: its radius grows by less than 15% from the 1156- to the 7921-hat patch while the patch radius grows about 2.6 times; same for the spectre from 559 to 4401. None for control A",
+  "L3": "window learned from the inner disc predicts which lattice points outside it carry a reflected hat: precision and recall both >= 0.90 for the hat with a convex window; for the spectre a convex window gives precision < 0.90 (its window is fractal)",
+  "L4": "growth acts on addresses by whole numbers: v(n+2) = 3 v(n+1) - v(n) for the hat; v(n+4) = 8 v(n+2) - v(n) for the spectre, up to a turn",
+  "L5": "how nearly a shift t repeats the pattern is set by its hidden length |t*| alone: rank correlation of overlap with |t*| <= -0.9",
+  "L6": "peak positions computed from the 4D dual lattice alone, with no search, are peaks: at the ten smallest hidden wave numbers with |k| <= 12, intensity / N^2 > 0.02 and stable with size"
+ },
+ "three_d": {
+  "scd": "Schmitt-Conway-Danzer biprism, coordinates from Baake and Frettloeh, arXiv:math-ph/0411052, eq. (1) and (2), with b = (4, 3), so the turn per layer has cos = 3/5",
+  "D1": "it fills space: every one of 400 rational test points not on a face lies in exactly one tile",
+  "D2": "P01 BREAKS for shifts inside the layers and HOLDS for one screw (up one layer and turn)",
+  "D3": "shifts common to m + 1 layers form a lattice of index 5^m: the repeats vanish, and no finite-dimensional lattice carries the whole thing (denominators 5^m), unlike hat and spectre",
+  "D4": "F20: V - E + F = 2",
+  "slab": "a stack of hat floors is the 2D result times a repeat along the height; recorded as the WEAK reading",
+  "not_run": "Chair44 (Tsiokos, arXiv:2609.19214, 2026, not refereed), a 3D tile claimed to forbid the screw too"
+ },
+ "bridge": {
+  "B1": "the six hat directions are the six cube corners seen along [111]; two corners are left over. HOLDS exactly for the hat (rot 60), BREAKS for the spectre (rot 30)",
+  "B2": "gies_codec, 7 bits a tile: direction in 3 bits, handedness in the operator, metatile kind in the symbol. Lossless round trip for the hat; the spectre's nine labels do not fit four symbols",
+  "B3": "the token stream compresses worse than the hexagon's and better than its own shuffle",
+  "B4": "Engine SymmetryDetector: finds symmetry in the hexagon window, none in the hat or spectre window",
+  "B5": "sound, wave, pressure, electric encoders fed with the measured peaks, stiffness and conductivity at a declared scale (1 m^2 tile, 343 m/s, others unit): bit strings of hat and hexagon differ in the sound encoder and agree in pressure and electric",
+  "not_applicable": "gravity, magnetic, chemical, thermal (no temperature is set), light (needs polarisation), community, coop, biomachine, cyclic, consciousness, emotion"
+ }
+}
