@@ -13,12 +13,15 @@ import os
 from pathlib import Path
 from typing import Any, Iterable, Iterator, Mapping
 
-from .core import OBSERVER_SLOTS, STATUSES, ValidationError
+from .core import OBSERVER_SLOTS, STATUSES, ValidationError, canonical_json
 from .storage import (DatasetError, append_jsonl, dataset_lock, decode_json,
                       find_record, load_manifest, read_jsonl)
 
 INTEREST_SLOTS = ("human_interest", "ai_interest")
+INTEREST_SCALE = (1, 2, 3, 4, 5)          # 5 = most curious; 1 = least
+GRADED_GAP = 2                            # PROPOSED, see docs/schema.md
 DIVERGENCE_RULE = "explicit_nonnull_boolean_disagreement:v1"
+GRADED_DIVERGENCE_RULE = "explicit_nonnull_graded_disagreement:v1"
 ANNOTATION_FIELDS = frozenset({"id", "entry_id", "slot", "value", "observer", "reason",
                               "method", "status", "timestamp"})
 NOTE_FIELDS = frozenset({"id", "status", "text", "references", "timestamp"})
@@ -52,8 +55,13 @@ def check_observer_value(slot: str, value: Any, method: str | None = None) -> No
     if method is not None:
         nonblank("method", method)
     if slot in INTEREST_SLOTS:
-        if value is not None and type(value) is not bool:
-            raise ValidationError("interest value must be true, false, or null")
+        if value is None or type(value) is bool:
+            pass                          # the original two-valued report
+        elif type(value) is int and value in INTEREST_SCALE:
+            pass                          # the graded report, 1 to 5, 5 = most curious
+        else:
+            raise ValidationError("interest value must be true, false, an integer "
+                                  "1 to 5 (5 = most curious), or null")
     elif slot == "compressibility":
         if value is not None:
             if isinstance(value, bool) or not isinstance(value, (int, float)):
@@ -94,9 +102,63 @@ def check_annotation(row: Mapping[str, Any], sequence: int | None = None) -> Non
     check_observer_value(row["slot"], row["value"], row["method"])
 
 
+def same_report(left: Any, right: Any) -> bool:
+    """Two reported values are the same report only when their types match too.
+
+    Python treats True == 1 and False == 0, so a slot moving between the
+    boolean and the graded scale would otherwise read as no change at all.
+    Found by GPT's WO-GRADEINT1 review, 2026-12-29 (REVIEW_FAIL), reproduced
+    on four orderings; see tests/test_graded_interest.py.
+    """
+    if type(left) is not type(right):
+        return False
+    return left == right
+
+
+def same_pair(before: Mapping[str, Any], after: Mapping[str, Any]) -> bool:
+    """Type-strict comparison of the two interest slots."""
+    return all(same_report(before[slot], after[slot]) for slot in INTEREST_SLOTS)
+
+
+def interest_pair_kind(values: Mapping[str, Any]) -> str:
+    """Which scale both reports are on: 'boolean', 'graded', or 'not_comparable'.
+
+    A pair with one boolean and one graded value is not comparable: the two
+    scales are not the same instrument, and nothing here maps one onto the
+    other. See the anchor point in docs/schema.md.
+    """
+    human, ai = values["human_interest"], values["ai_interest"]
+    if type(human) is bool and type(ai) is bool:
+        return "boolean"
+    if type(human) is int and type(ai) is int:
+        return "graded"
+    return "not_comparable"
+
+
 def is_divergent(values: Mapping[str, Any]) -> bool:
+    """The original two-valued rule, unchanged: explicit_nonnull_boolean_disagreement:v1."""
     human, ai = values["human_interest"], values["ai_interest"]
     return type(human) is bool and type(ai) is bool and human != ai
+
+
+def is_graded_divergent(values: Mapping[str, Any]) -> bool:
+    """explicit_nonnull_graded_disagreement:v1 (PROPOSED): both reports are on the
+    1 to 5 scale and they are at least GRADED_GAP apart."""
+    human, ai = values["human_interest"], values["ai_interest"]
+    if interest_pair_kind(values) != "graded":
+        return False
+    return abs(human - ai) >= GRADED_GAP
+
+
+def divergence_state(values: Mapping[str, Any]) -> tuple[bool, str | None]:
+    """(is a disagreement open, which rule says so). The rule id for a boolean
+    pair is the one it has always been."""
+    kind = interest_pair_kind(values)
+    if kind == "boolean":
+        return is_divergent(values), DIVERGENCE_RULE
+    if kind == "graded":
+        return is_graded_divergent(values), GRADED_DIVERGENCE_RULE
+    return False, None
 
 
 def derive_divergence(annotation: Mapping[str, Any], previous: Mapping[str, Any],
@@ -105,18 +167,20 @@ def derive_divergence(annotation: Mapping[str, Any], previous: Mapping[str, Any]
     """Derive an event only when effective disagreement or its values change."""
     before = {slot: previous[slot] for slot in INTEREST_SLOTS}
     after = {slot: current[slot] for slot in INTEREST_SLOTS}
-    if before == after:
+    if same_pair(before, after):
         return None
-    was_open, now_open = is_divergent(before), is_divergent(after)
+    (was_open, rule_before) = divergence_state(before)
+    (now_open, rule_after) = divergence_state(after)
     if not was_open and not now_open:
         return None
     event = "opened" if not was_open else ("changed" if now_open else "resolved")
+    rule = rule_after if now_open else rule_before
     return {"id": f"divergence-{sequence:012d}", "entry_id": annotation["entry_id"],
             "status": "DERIVED", "event": event, "values": after,
             "previous_values": before,
             "annotation_ids": {slot: annotation_ids[slot] for slot in INTEREST_SLOTS},
             "cause_event": "explicit_annotation", "cause_annotation_id": annotation["id"],
-            "derivation_rule": DIVERGENCE_RULE, "timestamp": annotation["timestamp"]}
+            "derivation_rule": rule, "timestamp": annotation["timestamp"]}
 
 
 def iter_expected_divergence(annotations: Iterable[Mapping[str, Any]]) -> Iterator[dict[str, Any]]:
@@ -143,7 +207,8 @@ def _annotation_snapshot(path: Path) -> tuple[list[dict[str, Any]], list[dict[st
         check_annotation(row, sequence)
     expected = list(iter_expected_divergence(annotations))
     actual = list(read_jsonl(path / "divergence.jsonl"))
-    if actual != expected:
+    if ([canonical_json(row) for row in actual]
+            != [canonical_json(row) for row in expected]):
         raise DatasetError("divergence log does not match explicit annotations; run validate")
     return annotations, actual
 
