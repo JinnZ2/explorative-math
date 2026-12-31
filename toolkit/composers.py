@@ -3,7 +3,14 @@
 CC0. Co-authored. Stdlib only.
 
   rotate_project   rotate in chosen planes, then project
-  phi_scale        scale a shape by phi^k (optionally overlay the copies)
+  phi_scale        scale a shape by phi^k (scale only, no rotation)
+  scale_stack      overlay of copies scaled by phi^k, NOT rotated
+                   (the former phi_stack behaviour, now under an explicit name)
+  phi_stack        overlay of copies scaled by phi^k, each copy with k > 0
+                   ALSO rotated in-plane by the golden angle, matching Build
+                   A's phi composition convention (repair 2026-12-23, after
+                   the Vibe explorative-math audit: "phi composition" was a
+                   welded term, one label for two different operations)
   cut_and_project  keep lattice points inside a window in the perpendicular
                    space, project them onto the parallel space; optionally
                    weight each kept point by a function of its perpendicular
@@ -26,11 +33,41 @@ def phi_scale(points, k=1):
     return [P.scale(p, f) for p in points]
 
 
-def phi_stack(points, ks=(0, 1)):
-    """Overlay copies scaled by phi^k for each k."""
+# The golden angle, the same constant Build A's explorative_math/projections.py
+# names GOLDEN_ANGLE_DEGREES. Uniform scaling alone does not change angles, so
+# a "phi composition" that only scales is angle-preserving; the rotation is
+# what makes the composed union carry new angular structure.
+GOLDEN_ANGLE_DEG = 360.0 / (P.PHI * P.PHI)
+
+
+def scale_stack(points, ks=(0, 1)):
+    """Overlay copies scaled by phi^k for each k, NOT rotated.
+
+    This is the former phi_stack behaviour, kept under an explicit name:
+    uniform scaling leaves every polar angle unchanged, so the union of the
+    copies adds no new directions beyond the original shape's own.
+    """
     out = []
     for k in ks:
         out.extend(overlay_tagged(phi_scale(points, k), f"phi^{k}"))
+    return out
+
+
+def phi_stack(points, ks=(0, 1)):
+    """Overlay copies scaled by phi^k; every copy with k > 0 is also rotated
+    in-plane by the golden angle (360/phi^2 deg), matching Build A's phi
+    composition: copy scaled by phi AND rotated in-plane by the golden angle.
+
+    Points are treated as 2D (the in-plane rotation uses coordinates 0 and 1).
+    The k = 0 copy is never rotated, so the original shape is always present
+    unchanged in the union.
+    """
+    out = []
+    for k in ks:
+        copy = phi_scale(points, k)
+        if k != 0:
+            copy = P.rotate(copy, 0, 1, math.radians(GOLDEN_ANGLE_DEG))
+        out.extend(overlay_tagged(copy, f"phi^{k}"))
     return out
 
 

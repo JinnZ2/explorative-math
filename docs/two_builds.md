@@ -36,7 +36,7 @@ Neither build is unified with, refactored into, or deduplicated against the othe
 | Nature catalog | `nature_catalog.json`: target angles, source URLs, `DERIVED`, every match and miss kept | `nature_catalog.py`: three entries marked CARRIED; a run names at most one match |
 | Random streams | each run seeds `random.Random(sha256(canonical params))` | `random.Random(seed)` directly |
 | Polytope normalisation | centred, **unit circumradius** | raw coordinates (simplex edge √2; hypercube ±1; cross-polytope ±1) |
-| φ composition | copy scaled by φ **and** rotated in-plane by the golden angle (A states that uniform scaling alone leaves angles unchanged) | `phi_stack`: copies scaled by φ, **not** rotated |
+| φ composition | copy scaled by φ **and** rotated in-plane by the golden angle (A states that uniform scaling alone leaves angles unchanged) | `phi_stack` (repaired 2026-12-23): copies scaled by φ, each k > 0 copy **also rotated in-plane** by the golden angle; the former scale-only behaviour is kept as `scale_stack` |
 | Implemented, not in the other | superposition packing, random walk, iterated affine map, finite simple-rule enumeration (CA, substitutions, affine), CLI, zipapp phone build | cut-and-project, Fibonacci chain, golden-angle packing, symmetry / mirror probes, 24-cell, icosahedron, lattices |
 | Cut-and-project | documented as **not implemented** (`docs/methods.md`) | implemented for Z² with a strip window |
 
@@ -46,12 +46,12 @@ A welded term is one label that names two different operations. The two builds u
 
 | Label in both builds | Build A (Manus) operation | Build B (Claude Code) operation | Name in `compare/` output |
 |---|---|---|---|
-| "φ composition" | scale the copy by φ **and** rotate it in-plane by the golden angle | scale the copy by φ, no rotation (`phi_stack`) | A: `phi_scale_rotate`; B: `phi_scale`; comparison: `phi_scale_vs_phi_scale_rotate` |
+| "φ composition" | scale the copy by φ **and** rotate it in-plane by the golden angle | scale the copy by φ, no rotation (`scale_stack`, the former `phi_stack` behaviour; `phi_stack` itself was repaired 2026-12-23 to scale and rotate) | A: `phi_scale_rotate`; B: `phi_scale` (scale-only row); comparison: `phi_scale_vs_phi_scale_rotate` (historical divergence, kept as data) and `phi_stack_vs_phi_scale_rotate` (added 2026-12-23: AGREE=136, DIFFER=0 after the repair) |
 
 Notes:
 - The split names exist only in `compare/` output: the record ids, the jsonl file name, and the `A_operation` / `B_operation` params. Each record also keeps `label_in_both_builds` so the shared label stays visible.
 - `phi_scale` is also the name of Build B's own scale-only composer (`toolkit/composers.py`), so the B-side label matches B's code. Build A has no function by either name.
-- Neither build's own code, functions, parameters or docs are renamed. Build A still says `composition="phi"`; Build B still says `phi_stack`.
+- Neither build's own code, functions, parameters or docs are renamed. Build A still says `composition="phi"`; Build B still says `phi_stack`. (Note 2026-12-23: Build B's `phi_stack` behaviour was repaired, not renamed — it now scales and golden-angle-rotates like A, and the former scale-only behaviour moved to a new explicit function `scale_stack`; see the φ rows above. The "welded term" is closed as of that repair, and the pre-repair divergence stays recorded in `phi_scale_vs_phi_scale_rotate`.)
 - Whether the two operations are distinguishable by the symmetry probe is `open_questions.md` Q12 (PROPOSED).
 
 ## First comparison results (OBSERVED, seed 0)

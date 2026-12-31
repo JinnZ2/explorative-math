@@ -79,7 +79,7 @@ def sweep(shape, frames=FRAMES, rel_tol=REL_TOL):
     for f in fs:
         pts = f["projected_points"]
         sets = {"shape": pts, "a_union": f["composed_points"],
-                "b_union": [r["point"] for r in C.phi_stack(pts, (0, 1))]}
+                "b_union": [r["point"] for r in C.scale_stack(pts, (0, 1))]}
         axes = {k: Q.mirror_symmetry_from_pairs(v, rel_tol) for k, v in sets.items()}
         for k in SETS:
             counts[k].append(len(axes[k]))
