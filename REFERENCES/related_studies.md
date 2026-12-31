@@ -49,6 +49,21 @@ Pointer to: `toolkit/composers.py` `cut_and_project(weight=...)`,
 `experiments/weighted_window.py`. The Gaussian weight implemented here was
 not taken from the paper's text; its form in the paper, if any, is void.
 
+Addendum, 2026-12-29 (FULL TEXT READ, `arXiv:2601.07769v2` HTML; details in
+`REFERENCES/r2_r5_full_read_2026-12-29.md`):
+- Body uses both "cut-and-project" (Secs. III.1–III.2, IV.2) and "window"
+  (Secs. III.1.1, IV.2.3); "symmetric cut-and-project" HOLDS.
+- Terminology CORRECTED: Sec. III.1.1 (eqs. 23–25) distinguishes the
+  "window scheme" (subset of internal space) from the "weighting scheme"
+  (weighting function W: V_in -> C), not a "weighting-function window".
+- Weighting functions in the body (Secs. III.2.3, III.3.6, IV.3.4, Fig. 11):
+  self-dual Gaussian W(v_in) = exp(-pi v_in^2) (sigma = 1/sqrt(2 pi), eq. 34)
+  and globally scale-invariant power law W(v_in) ~ v_in^-(d_in + k) (eq. 42).
+  `experiments/weighted_window.py` uses the same Gaussian family but sets
+  sigma to half the hard-strip width (~0.6882) rather than 1/sqrt(2 pi)
+  (~0.3989) and reads gap counts at thresholds rather than Fourier/diffraction
+  amplitudes (eq. 29c).
+
 ## R3. Holographic Foliations: Self-Similar Quasicrystals from Hyperbolic Honeycombs
 
 ```text
@@ -64,6 +79,24 @@ abstract  a regular tessellation of (d+1)-dimensional hyperbolic space gives
 ```
 
 Pointer to: nothing in the toolkit yet. No hyperbolic primitive exists here.
+
+Addendum, 2026-12-29 (FULL TEXT READ, `arXiv:2408.15316v2` HTML; details in
+`REFERENCES/r2_r5_full_read_2026-12-29.md`):
+- All abstract claims HOLD (covers all four compact regular H^3 honeycombs:
+  {3,5,3}, {5,3,5}, {4,3,5}/{5,3,4}).
+- {3,5,3} boundary quasicrystal (Secs. IV.1–IV.3): half-step inflation wraps
+  each vertex in a dual icosahedron; asymptotically 1-, 3-, and 4-vertices
+  survive with 3x3 matrix M_353 (eq. 59; eigenvalues phi_+/-^4 and 1, the
+  unit mode conserving Euler characteristic chi = (V_1 - 3 V_3 - 4 V_4)/6)
+  reducing to M'_353 = [[5,3],[3,2]] = M_Pen^2 (eqs. 82, 85). It is not MLD
+  with the Penrose tiling because the 4 globally 5-fold Penrose tilings form
+  a 4-cycle under inflation (eq. 86) whereas a globally 5-fold {3,5,3}
+  quasicrystal is fixed by 1 half-step (contradicting 1 half-step = 2 Penrose
+  inflations).
+- Minimal hyperbolic primitive for the toolkit: hyperboloid model H^d in
+  R^(d,1) with Lorentzian inner product and Minkowski reflections (eqs. 3,
+  13–15, shared with R2), plus exact integer/rational half-step substitution
+  matrices.
 
 ## R4. The inscribed 4-polytope of maximal volume with ten vertices
 
@@ -89,6 +122,21 @@ Computed there in exact a + b*phi forms: two regular pentagons in orthogonal
 planes have volume exactly 25/384 (10 + 2 sqrt 5); the hull of a regular
 5-cell and its negative has volume 25 sqrt 5 / 64, about 0.8735, below it.
 The theorem itself is not checked here; only those two volumes are.
+
+Addendum, 2026-12-29 (FULL TEXT READ, `arXiv:2611.14674v1` HTML; details in
+`REFERENCES/r2_r5_full_read_2026-12-29.md`):
+- Complete abstract recovered and all abstract claims HOLD (Theorem 4.5,
+  eq. 3: V* = (25/384)(10 + 2 sqrt 5) = 0.942196..., unique up to O(4) on
+  type J_{5,5} = `firsching-10-11`).
+- Proof breakdown (Secs. 2–4): Horvath & Langi [10] give simpliciality;
+  Firsching [5] gives 162,004 simplicial types. The other 162,003 types are
+  bounded <= 471/500 = 0.942 < V* via exact rational SOS certificates:
+  162,002 by plain signed-volume SOS and 1 type (the cyclic polytope C_4(10),
+  `firsching-10-157156`) by a convexity certificate adding nonnegative
+  multiples of facet polynomials A_{F,j}(x) > 0 (Def. 3.3, Remark 4.4).
+- Note on `experiments/ten_vertex_volume.py`: the exact ZPhi volume matches
+  V* exactly, but docstring line 7 rounds it as "about 0.9420" instead of
+  0.9422 (0.942196...).
 
 
 ## R5. The Simplicial Helix and the Equation tan n theta = n tan theta
@@ -154,6 +202,23 @@ DERIVED here from the relayed equation, n = 4: the bracket is
 3 lambda^2 + 4 lambda + 3, whose roots have modulus 1 and real part -2/3,
 so 2 theta = acos(-2/3) = 131.81 degrees, the turn of the R^3 tetrahedral
 helix logged in `runs/corkscrew_seed0.json`.
+
+Addendum, 2026-12-29 (FULL TEXT READ, Cambridge Core open-access PDF, all 9
+scanned pages pp. 385–393 visually inspected; details in
+`REFERENCES/r2_r5_full_read_2026-12-29.md`):
+- All carried claims HOLD: abstract characteristic equation and 2026-11-15
+  `2(n-2) lambda` correction (p. 385, eq. 6.2 on p. 391), mapping (Secs. 1,
+  6), eq. 5.1 `tan n theta = (1 + sec 2 pi / w) tan theta` in spherical
+  (n-1)-space (p. 390), w = 3 and w = 4 families (pp. 390–391; minor symbol
+  note: Coxeter writes xi_nu, not phi_v), and n = 4 edge pi/5 skew 30-gon
+  Petrie polygon of {3,3,5} with xi_1 = pi/15, xi_2 = 11 pi/15 (Sec. 2,
+  p. 386).
+- OCR-garbled formulas recovered directly from the print scans: Hurley's
+  general Euclidean translation-to-edge ratio C(n+1, 3)^(-1/2) (Sec. 4,
+  p. 389), tridiagonal Chebyshev/Petrie determinants (Sec. 5, pp. 389–390),
+  odd-n characteristic equation eq. 6.3 `(lambda-1)^2 (lambda+1) sum_{v=1}^{n-2}
+  [(n-v)/2][(v+1)/2] lambda^(v-1) = 0` (p. 392), and Sec. 7 polynomial in
+  t = tan theta (pp. 392–393).
 
 ---
 
