@@ -1,0 +1,2310 @@
+{
+ "params": {
+  "box": 2,
+  "pair_bound": 60,
+  "nmax": 200,
+  "rep_max": 100,
+  "radius_dim1": 120,
+  "radius_dim2": 120,
+  "radius_dim4": 10,
+  "small": true,
+  "seed": 0,
+  "prereg": "docs/prereg/prereg_q27_q28_2026-12-29.json",
+  "prereg_sha256": "cad04757ba401fa2fd4262213490aaa11f0095e1d021bd0930e8882c6e5a0d0a",
+  "runtime_only_parameters": "box, pair_bound, nmax, rep_max and the three search radii are set here at run time; the pre-registration fixes the box as -3..3, nmax 2000 and the pair bound 300, and leaves the search radius to be declared, which is what these three radius values are"
+ },
+ "outputs": {
+  "question": "Q28: one quadratic form instead of a square root, and addition beside multiplication, in the blade-spanned commuting closed charts of Cl(3,0)",
+  "family": {
+   "n_charts": 11,
+   "dimensions": [
+    4,
+    2,
+    1
+   ],
+   "largest_dimension": 4,
+   "computed_by": "exact/clifford.py commuting_blade_sets()"
+  },
+  "charts": [
+   {
+    "blades": [
+     "1",
+     "e1",
+     "e23",
+     "e123"
+    ],
+    "dimension": 4,
+    "n_box_elements": 625,
+    "automorphism_sign_maps": 4,
+    "forms": [
+     {
+      "sign_map": {
+       "1": 1,
+       "e1": 1,
+       "e23": 1,
+       "e123": 1
+      },
+      "quadratic_form": {
+       "c0^2": 1,
+       "c1^2": 1,
+       "c2^2": -1,
+       "c3^2": -1
+      },
+      "scalar_valued_on_box": false,
+      "first_non_scalar_value": {
+       "components": [
+        -2,
+        -2,
+        -2,
+        -2
+       ],
+       "non_scalar_part": [
+        0,
+        16,
+        16
+       ]
+      },
+      "multiplicative_pairs_checked": 0,
+      "multiplicative_failures": 0,
+      "first_multiplicative_failure": null,
+      "multiplicative_on_box": false,
+      "square_root_free": true,
+      "search_radius": 10,
+      "represented_count_in_1_to_rep_max": 10,
+      "first_20_not_represented_inside_the_radius": [
+       2,
+       3,
+       5,
+       6,
+       7,
+       8,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24
+      ],
+      "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+      "radius_caveat": "a value not found inside the radius is logged as not found inside the radius, not as unrepresentable"
+     },
+     {
+      "sign_map": {
+       "1": 1,
+       "e1": 1,
+       "e23": -1,
+       "e123": -1
+      },
+      "quadratic_form": {
+       "c0^2": 1,
+       "c1^2": 1,
+       "c2^2": 1,
+       "c3^2": 1
+      },
+      "scalar_valued_on_box": false,
+      "first_non_scalar_value": {
+       "components": [
+        -2,
+        -2,
+        -2,
+        -2
+       ],
+       "non_scalar_part": [
+        16,
+        0,
+        0
+       ]
+      },
+      "multiplicative_pairs_checked": 0,
+      "multiplicative_failures": 0,
+      "first_multiplicative_failure": null,
+      "multiplicative_on_box": false,
+      "square_root_free": true,
+      "search_radius": 10,
+      "represented_count_in_1_to_rep_max": 43,
+      "first_20_not_represented_inside_the_radius": [
+       3,
+       6,
+       7,
+       11,
+       12,
+       14,
+       15,
+       19,
+       21,
+       22,
+       23,
+       24,
+       27,
+       28,
+       30,
+       31,
+       33,
+       35,
+       38,
+       39
+      ],
+      "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+      "radius_caveat": "a value not found inside the radius is logged as not found inside the radius, not as unrepresentable"
+     },
+     {
+      "sign_map": {
+       "1": 1,
+       "e1": -1,
+       "e23": 1,
+       "e123": -1
+      },
+      "quadratic_form": {
+       "c0^2": 1,
+       "c1^2": -1,
+       "c2^2": -1,
+       "c3^2": 1
+      },
+      "scalar_valued_on_box": false,
+      "first_non_scalar_value": {
+       "components": [
+        -2,
+        -2,
+        -2,
+        -1
+       ],
+       "non_scalar_part": [
+        0,
+        4,
+        0
+       ]
+      },
+      "multiplicative_pairs_checked": 0,
+      "multiplicative_failures": 0,
+      "first_multiplicative_failure": null,
+      "multiplicative_on_box": false,
+      "square_root_free": true,
+      "search_radius": 10,
+      "represented_count_in_1_to_rep_max": 79,
+      "first_20_not_represented_inside_the_radius": [
+       23,
+       31,
+       43,
+       44,
+       46,
+       47,
+       57,
+       59,
+       62,
+       67,
+       69,
+       71,
+       76,
+       79,
+       83,
+       86,
+       88,
+       92,
+       93,
+       94
+      ],
+      "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+      "radius_caveat": "a value not found inside the radius is logged as not found inside the radius, not as unrepresentable"
+     },
+     {
+      "sign_map": {
+       "1": 1,
+       "e1": -1,
+       "e23": -1,
+       "e123": 1
+      },
+      "quadratic_form": {
+       "c0^2": 1,
+       "c1^2": -1,
+       "c2^2": 1,
+       "c3^2": -1
+      },
+      "scalar_valued_on_box": false,
+      "first_non_scalar_value": {
+       "components": [
+        -2,
+        -2,
+        -2,
+        -1
+       ],
+       "non_scalar_part": [
+        0,
+        0,
+        -4
+       ]
+      },
+      "multiplicative_pairs_checked": 0,
+      "multiplicative_failures": 0,
+      "first_multiplicative_failure": null,
+      "multiplicative_on_box": false,
+      "square_root_free": true,
+      "search_radius": 10,
+      "represented_count_in_1_to_rep_max": 79,
+      "first_20_not_represented_inside_the_radius": [
+       23,
+       31,
+       43,
+       44,
+       46,
+       47,
+       57,
+       59,
+       62,
+       67,
+       69,
+       71,
+       76,
+       79,
+       83,
+       86,
+       88,
+       92,
+       93,
+       94
+      ],
+      "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+      "radius_caveat": "a value not found inside the radius is logged as not found inside the radius, not as unrepresentable"
+     }
+    ]
+   },
+   {
+    "blades": [
+     "1",
+     "e2",
+     "e13",
+     "e123"
+    ],
+    "dimension": 4,
+    "n_box_elements": 625,
+    "automorphism_sign_maps": 4,
+    "forms": [
+     {
+      "sign_map": {
+       "1": 1,
+       "e2": 1,
+       "e13": 1,
+       "e123": 1
+      },
+      "quadratic_form": {
+       "c0^2": 1,
+       "c1^2": 1,
+       "c2^2": -1,
+       "c3^2": -1
+      },
+      "scalar_valued_on_box": false,
+      "first_non_scalar_value": {
+       "components": [
+        -2,
+        -2,
+        -2,
+        -2
+       ],
+       "non_scalar_part": [
+        16,
+        0,
+        0
+       ]
+      },
+      "multiplicative_pairs_checked": 0,
+      "multiplicative_failures": 0,
+      "first_multiplicative_failure": null,
+      "multiplicative_on_box": false,
+      "square_root_free": true,
+      "search_radius": 10,
+      "represented_count_in_1_to_rep_max": 10,
+      "first_20_not_represented_inside_the_radius": [
+       2,
+       3,
+       5,
+       6,
+       7,
+       8,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24
+      ],
+      "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+      "radius_caveat": "a value not found inside the radius is logged as not found inside the radius, not as unrepresentable"
+     },
+     {
+      "sign_map": {
+       "1": 1,
+       "e2": 1,
+       "e13": -1,
+       "e123": -1
+      },
+      "quadratic_form": {
+       "c0^2": 1,
+       "c1^2": 1,
+       "c2^2": 1,
+       "c3^2": 1
+      },
+      "scalar_valued_on_box": false,
+      "first_non_scalar_value": {
+       "components": [
+        -2,
+        -2,
+        -2,
+        -1
+       ],
+       "non_scalar_part": [
+        4,
+        0,
+        0
+       ]
+      },
+      "multiplicative_pairs_checked": 0,
+      "multiplicative_failures": 0,
+      "first_multiplicative_failure": null,
+      "multiplicative_on_box": false,
+      "square_root_free": true,
+      "search_radius": 10,
+      "represented_count_in_1_to_rep_max": 43,
+      "first_20_not_represented_inside_the_radius": [
+       3,
+       6,
+       7,
+       11,
+       12,
+       14,
+       15,
+       19,
+       21,
+       22,
+       23,
+       24,
+       27,
+       28,
+       30,
+       31,
+       33,
+       35,
+       38,
+       39
+      ],
+      "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+      "radius_caveat": "a value not found inside the radius is logged as not found inside the radius, not as unrepresentable"
+     },
+     {
+      "sign_map": {
+       "1": 1,
+       "e2": -1,
+       "e13": 1,
+       "e123": -1
+      },
+      "quadratic_form": {
+       "c0^2": 1,
+       "c1^2": -1,
+       "c2^2": -1,
+       "c3^2": 1
+      },
+      "scalar_valued_on_box": false,
+      "first_non_scalar_value": {
+       "components": [
+        -2,
+        -2,
+        -2,
+        -2
+       ],
+       "non_scalar_part": [
+        0,
+        16,
+        0
+       ]
+      },
+      "multiplicative_pairs_checked": 0,
+      "multiplicative_failures": 0,
+      "first_multiplicative_failure": null,
+      "multiplicative_on_box": false,
+      "square_root_free": true,
+      "search_radius": 10,
+      "represented_count_in_1_to_rep_max": 79,
+      "first_20_not_represented_inside_the_radius": [
+       23,
+       31,
+       43,
+       44,
+       46,
+       47,
+       57,
+       59,
+       62,
+       67,
+       69,
+       71,
+       76,
+       79,
+       83,
+       86,
+       88,
+       92,
+       93,
+       94
+      ],
+      "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+      "radius_caveat": "a value not found inside the radius is logged as not found inside the radius, not as unrepresentable"
+     },
+     {
+      "sign_map": {
+       "1": 1,
+       "e2": -1,
+       "e13": -1,
+       "e123": 1
+      },
+      "quadratic_form": {
+       "c0^2": 1,
+       "c1^2": -1,
+       "c2^2": 1,
+       "c3^2": -1
+      },
+      "scalar_valued_on_box": false,
+      "first_non_scalar_value": {
+       "components": [
+        -2,
+        -2,
+        -2,
+        -2
+       ],
+       "non_scalar_part": [
+        0,
+        0,
+        16
+       ]
+      },
+      "multiplicative_pairs_checked": 0,
+      "multiplicative_failures": 0,
+      "first_multiplicative_failure": null,
+      "multiplicative_on_box": false,
+      "square_root_free": true,
+      "search_radius": 10,
+      "represented_count_in_1_to_rep_max": 79,
+      "first_20_not_represented_inside_the_radius": [
+       23,
+       31,
+       43,
+       44,
+       46,
+       47,
+       57,
+       59,
+       62,
+       67,
+       69,
+       71,
+       76,
+       79,
+       83,
+       86,
+       88,
+       92,
+       93,
+       94
+      ],
+      "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+      "radius_caveat": "a value not found inside the radius is logged as not found inside the radius, not as unrepresentable"
+     }
+    ]
+   },
+   {
+    "blades": [
+     "1",
+     "e12",
+     "e3",
+     "e123"
+    ],
+    "dimension": 4,
+    "n_box_elements": 625,
+    "automorphism_sign_maps": 4,
+    "forms": [
+     {
+      "sign_map": {
+       "1": 1,
+       "e12": 1,
+       "e3": 1,
+       "e123": 1
+      },
+      "quadratic_form": {
+       "c0^2": 1,
+       "c1^2": -1,
+       "c2^2": 1,
+       "c3^2": -1
+      },
+      "scalar_valued_on_box": false,
+      "first_non_scalar_value": {
+       "components": [
+        -2,
+        -2,
+        -2,
+        -2
+       ],
+       "non_scalar_part": [
+        16,
+        0,
+        16
+       ]
+      },
+      "multiplicative_pairs_checked": 0,
+      "multiplicative_failures": 0,
+      "first_multiplicative_failure": null,
+      "multiplicative_on_box": false,
+      "square_root_free": true,
+      "search_radius": 10,
+      "represented_count_in_1_to_rep_max": 10,
+      "first_20_not_represented_inside_the_radius": [
+       2,
+       3,
+       5,
+       6,
+       7,
+       8,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24
+      ],
+      "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+      "radius_caveat": "a value not found inside the radius is logged as not found inside the radius, not as unrepresentable"
+     },
+     {
+      "sign_map": {
+       "1": 1,
+       "e12": 1,
+       "e3": -1,
+       "e123": -1
+      },
+      "quadratic_form": {
+       "c0^2": 1,
+       "c1^2": -1,
+       "c2^2": -1,
+       "c3^2": 1
+      },
+      "scalar_valued_on_box": false,
+      "first_non_scalar_value": {
+       "components": [
+        -2,
+        -2,
+        -2,
+        -1
+       ],
+       "non_scalar_part": [
+        4,
+        0,
+        0
+       ]
+      },
+      "multiplicative_pairs_checked": 0,
+      "multiplicative_failures": 0,
+      "first_multiplicative_failure": null,
+      "multiplicative_on_box": false,
+      "square_root_free": true,
+      "search_radius": 10,
+      "represented_count_in_1_to_rep_max": 79,
+      "first_20_not_represented_inside_the_radius": [
+       23,
+       31,
+       43,
+       44,
+       46,
+       47,
+       57,
+       59,
+       62,
+       67,
+       69,
+       71,
+       76,
+       79,
+       83,
+       86,
+       88,
+       92,
+       93,
+       94
+      ],
+      "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+      "radius_caveat": "a value not found inside the radius is logged as not found inside the radius, not as unrepresentable"
+     },
+     {
+      "sign_map": {
+       "1": 1,
+       "e12": -1,
+       "e3": 1,
+       "e123": -1
+      },
+      "quadratic_form": {
+       "c0^2": 1,
+       "c1^2": 1,
+       "c2^2": 1,
+       "c3^2": 1
+      },
+      "scalar_valued_on_box": false,
+      "first_non_scalar_value": {
+       "components": [
+        -2,
+        -2,
+        -2,
+        -2
+       ],
+       "non_scalar_part": [
+        0,
+        16,
+        0
+       ]
+      },
+      "multiplicative_pairs_checked": 0,
+      "multiplicative_failures": 0,
+      "first_multiplicative_failure": null,
+      "multiplicative_on_box": false,
+      "square_root_free": true,
+      "search_radius": 10,
+      "represented_count_in_1_to_rep_max": 43,
+      "first_20_not_represented_inside_the_radius": [
+       3,
+       6,
+       7,
+       11,
+       12,
+       14,
+       15,
+       19,
+       21,
+       22,
+       23,
+       24,
+       27,
+       28,
+       30,
+       31,
+       33,
+       35,
+       38,
+       39
+      ],
+      "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+      "radius_caveat": "a value not found inside the radius is logged as not found inside the radius, not as unrepresentable"
+     },
+     {
+      "sign_map": {
+       "1": 1,
+       "e12": -1,
+       "e3": -1,
+       "e123": 1
+      },
+      "quadratic_form": {
+       "c0^2": 1,
+       "c1^2": 1,
+       "c2^2": -1,
+       "c3^2": -1
+      },
+      "scalar_valued_on_box": false,
+      "first_non_scalar_value": {
+       "components": [
+        -2,
+        -2,
+        -2,
+        -1
+       ],
+       "non_scalar_part": [
+        0,
+        0,
+        -4
+       ]
+      },
+      "multiplicative_pairs_checked": 0,
+      "multiplicative_failures": 0,
+      "first_multiplicative_failure": null,
+      "multiplicative_on_box": false,
+      "square_root_free": true,
+      "search_radius": 10,
+      "represented_count_in_1_to_rep_max": 79,
+      "first_20_not_represented_inside_the_radius": [
+       23,
+       31,
+       43,
+       44,
+       46,
+       47,
+       57,
+       59,
+       62,
+       67,
+       69,
+       71,
+       76,
+       79,
+       83,
+       86,
+       88,
+       92,
+       93,
+       94
+      ],
+      "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+      "radius_caveat": "a value not found inside the radius is logged as not found inside the radius, not as unrepresentable"
+     }
+    ]
+   },
+   {
+    "blades": [
+     "1",
+     "e1"
+    ],
+    "dimension": 2,
+    "n_box_elements": 25,
+    "automorphism_sign_maps": 2,
+    "forms": [
+     {
+      "sign_map": {
+       "1": 1,
+       "e1": 1
+      },
+      "quadratic_form": {
+       "c0^2": 1,
+       "c1^2": 1
+      },
+      "scalar_valued_on_box": false,
+      "first_non_scalar_value": {
+       "components": [
+        -2,
+        -2
+       ],
+       "non_scalar_part": [
+        8
+       ]
+      },
+      "multiplicative_pairs_checked": 0,
+      "multiplicative_failures": 0,
+      "first_multiplicative_failure": null,
+      "multiplicative_on_box": false,
+      "square_root_free": true,
+      "search_radius": 120,
+      "represented_count_in_1_to_rep_max": 10,
+      "first_20_not_represented_inside_the_radius": [
+       2,
+       3,
+       5,
+       6,
+       7,
+       8,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24
+      ],
+      "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+      "radius_caveat": "a value not found inside the radius is logged as not found inside the radius, not as unrepresentable"
+     },
+     {
+      "sign_map": {
+       "1": 1,
+       "e1": -1
+      },
+      "quadratic_form": {
+       "c0^2": 1,
+       "c1^2": -1
+      },
+      "scalar_valued_on_box": true,
+      "first_non_scalar_value": null,
+      "multiplicative_pairs_checked": 625,
+      "multiplicative_failures": 0,
+      "first_multiplicative_failure": null,
+      "multiplicative_on_box": true,
+      "square_root_free": true,
+      "search_radius": 120,
+      "represented_count_in_1_to_rep_max": 75,
+      "first_20_not_represented_inside_the_radius": [
+       2,
+       6,
+       10,
+       14,
+       18,
+       22,
+       26,
+       30,
+       34,
+       38,
+       42,
+       46,
+       50,
+       54,
+       58,
+       62,
+       66,
+       70,
+       74,
+       78
+      ],
+      "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+      "radius_caveat": "a value not found inside the radius is logged as not found inside the radius, not as unrepresentable"
+     }
+    ]
+   },
+   {
+    "blades": [
+     "1",
+     "e2"
+    ],
+    "dimension": 2,
+    "n_box_elements": 25,
+    "automorphism_sign_maps": 2,
+    "forms": [
+     {
+      "sign_map": {
+       "1": 1,
+       "e2": 1
+      },
+      "quadratic_form": {
+       "c0^2": 1,
+       "c1^2": 1
+      },
+      "scalar_valued_on_box": false,
+      "first_non_scalar_value": {
+       "components": [
+        -2,
+        -2
+       ],
+       "non_scalar_part": [
+        8
+       ]
+      },
+      "multiplicative_pairs_checked": 0,
+      "multiplicative_failures": 0,
+      "first_multiplicative_failure": null,
+      "multiplicative_on_box": false,
+      "square_root_free": true,
+      "search_radius": 120,
+      "represented_count_in_1_to_rep_max": 10,
+      "first_20_not_represented_inside_the_radius": [
+       2,
+       3,
+       5,
+       6,
+       7,
+       8,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24
+      ],
+      "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+      "radius_caveat": "a value not found inside the radius is logged as not found inside the radius, not as unrepresentable"
+     },
+     {
+      "sign_map": {
+       "1": 1,
+       "e2": -1
+      },
+      "quadratic_form": {
+       "c0^2": 1,
+       "c1^2": -1
+      },
+      "scalar_valued_on_box": true,
+      "first_non_scalar_value": null,
+      "multiplicative_pairs_checked": 625,
+      "multiplicative_failures": 0,
+      "first_multiplicative_failure": null,
+      "multiplicative_on_box": true,
+      "square_root_free": true,
+      "search_radius": 120,
+      "represented_count_in_1_to_rep_max": 75,
+      "first_20_not_represented_inside_the_radius": [
+       2,
+       6,
+       10,
+       14,
+       18,
+       22,
+       26,
+       30,
+       34,
+       38,
+       42,
+       46,
+       50,
+       54,
+       58,
+       62,
+       66,
+       70,
+       74,
+       78
+      ],
+      "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+      "radius_caveat": "a value not found inside the radius is logged as not found inside the radius, not as unrepresentable"
+     }
+    ]
+   },
+   {
+    "blades": [
+     "1",
+     "e12"
+    ],
+    "dimension": 2,
+    "n_box_elements": 25,
+    "automorphism_sign_maps": 2,
+    "forms": [
+     {
+      "sign_map": {
+       "1": 1,
+       "e12": 1
+      },
+      "quadratic_form": {
+       "c0^2": 1,
+       "c1^2": -1
+      },
+      "scalar_valued_on_box": false,
+      "first_non_scalar_value": {
+       "components": [
+        -2,
+        -2
+       ],
+       "non_scalar_part": [
+        8
+       ]
+      },
+      "multiplicative_pairs_checked": 0,
+      "multiplicative_failures": 0,
+      "first_multiplicative_failure": null,
+      "multiplicative_on_box": false,
+      "square_root_free": true,
+      "search_radius": 120,
+      "represented_count_in_1_to_rep_max": 10,
+      "first_20_not_represented_inside_the_radius": [
+       2,
+       3,
+       5,
+       6,
+       7,
+       8,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24
+      ],
+      "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+      "radius_caveat": "a value not found inside the radius is logged as not found inside the radius, not as unrepresentable"
+     },
+     {
+      "sign_map": {
+       "1": 1,
+       "e12": -1
+      },
+      "quadratic_form": {
+       "c0^2": 1,
+       "c1^2": 1
+      },
+      "scalar_valued_on_box": true,
+      "first_non_scalar_value": null,
+      "multiplicative_pairs_checked": 625,
+      "multiplicative_failures": 0,
+      "first_multiplicative_failure": null,
+      "multiplicative_on_box": true,
+      "square_root_free": true,
+      "search_radius": 120,
+      "represented_count_in_1_to_rep_max": 43,
+      "first_20_not_represented_inside_the_radius": [
+       3,
+       6,
+       7,
+       11,
+       12,
+       14,
+       15,
+       19,
+       21,
+       22,
+       23,
+       24,
+       27,
+       28,
+       30,
+       31,
+       33,
+       35,
+       38,
+       39
+      ],
+      "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+      "radius_caveat": "a value not found inside the radius is logged as not found inside the radius, not as unrepresentable"
+     }
+    ]
+   },
+   {
+    "blades": [
+     "1",
+     "e3"
+    ],
+    "dimension": 2,
+    "n_box_elements": 25,
+    "automorphism_sign_maps": 2,
+    "forms": [
+     {
+      "sign_map": {
+       "1": 1,
+       "e3": 1
+      },
+      "quadratic_form": {
+       "c0^2": 1,
+       "c1^2": 1
+      },
+      "scalar_valued_on_box": false,
+      "first_non_scalar_value": {
+       "components": [
+        -2,
+        -2
+       ],
+       "non_scalar_part": [
+        8
+       ]
+      },
+      "multiplicative_pairs_checked": 0,
+      "multiplicative_failures": 0,
+      "first_multiplicative_failure": null,
+      "multiplicative_on_box": false,
+      "square_root_free": true,
+      "search_radius": 120,
+      "represented_count_in_1_to_rep_max": 10,
+      "first_20_not_represented_inside_the_radius": [
+       2,
+       3,
+       5,
+       6,
+       7,
+       8,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24
+      ],
+      "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+      "radius_caveat": "a value not found inside the radius is logged as not found inside the radius, not as unrepresentable"
+     },
+     {
+      "sign_map": {
+       "1": 1,
+       "e3": -1
+      },
+      "quadratic_form": {
+       "c0^2": 1,
+       "c1^2": -1
+      },
+      "scalar_valued_on_box": true,
+      "first_non_scalar_value": null,
+      "multiplicative_pairs_checked": 625,
+      "multiplicative_failures": 0,
+      "first_multiplicative_failure": null,
+      "multiplicative_on_box": true,
+      "square_root_free": true,
+      "search_radius": 120,
+      "represented_count_in_1_to_rep_max": 75,
+      "first_20_not_represented_inside_the_radius": [
+       2,
+       6,
+       10,
+       14,
+       18,
+       22,
+       26,
+       30,
+       34,
+       38,
+       42,
+       46,
+       50,
+       54,
+       58,
+       62,
+       66,
+       70,
+       74,
+       78
+      ],
+      "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+      "radius_caveat": "a value not found inside the radius is logged as not found inside the radius, not as unrepresentable"
+     }
+    ]
+   },
+   {
+    "blades": [
+     "1",
+     "e13"
+    ],
+    "dimension": 2,
+    "n_box_elements": 25,
+    "automorphism_sign_maps": 2,
+    "forms": [
+     {
+      "sign_map": {
+       "1": 1,
+       "e13": 1
+      },
+      "quadratic_form": {
+       "c0^2": 1,
+       "c1^2": -1
+      },
+      "scalar_valued_on_box": false,
+      "first_non_scalar_value": {
+       "components": [
+        -2,
+        -2
+       ],
+       "non_scalar_part": [
+        8
+       ]
+      },
+      "multiplicative_pairs_checked": 0,
+      "multiplicative_failures": 0,
+      "first_multiplicative_failure": null,
+      "multiplicative_on_box": false,
+      "square_root_free": true,
+      "search_radius": 120,
+      "represented_count_in_1_to_rep_max": 10,
+      "first_20_not_represented_inside_the_radius": [
+       2,
+       3,
+       5,
+       6,
+       7,
+       8,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24
+      ],
+      "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+      "radius_caveat": "a value not found inside the radius is logged as not found inside the radius, not as unrepresentable"
+     },
+     {
+      "sign_map": {
+       "1": 1,
+       "e13": -1
+      },
+      "quadratic_form": {
+       "c0^2": 1,
+       "c1^2": 1
+      },
+      "scalar_valued_on_box": true,
+      "first_non_scalar_value": null,
+      "multiplicative_pairs_checked": 625,
+      "multiplicative_failures": 0,
+      "first_multiplicative_failure": null,
+      "multiplicative_on_box": true,
+      "square_root_free": true,
+      "search_radius": 120,
+      "represented_count_in_1_to_rep_max": 43,
+      "first_20_not_represented_inside_the_radius": [
+       3,
+       6,
+       7,
+       11,
+       12,
+       14,
+       15,
+       19,
+       21,
+       22,
+       23,
+       24,
+       27,
+       28,
+       30,
+       31,
+       33,
+       35,
+       38,
+       39
+      ],
+      "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+      "radius_caveat": "a value not found inside the radius is logged as not found inside the radius, not as unrepresentable"
+     }
+    ]
+   },
+   {
+    "blades": [
+     "1",
+     "e23"
+    ],
+    "dimension": 2,
+    "n_box_elements": 25,
+    "automorphism_sign_maps": 2,
+    "forms": [
+     {
+      "sign_map": {
+       "1": 1,
+       "e23": 1
+      },
+      "quadratic_form": {
+       "c0^2": 1,
+       "c1^2": -1
+      },
+      "scalar_valued_on_box": false,
+      "first_non_scalar_value": {
+       "components": [
+        -2,
+        -2
+       ],
+       "non_scalar_part": [
+        8
+       ]
+      },
+      "multiplicative_pairs_checked": 0,
+      "multiplicative_failures": 0,
+      "first_multiplicative_failure": null,
+      "multiplicative_on_box": false,
+      "square_root_free": true,
+      "search_radius": 120,
+      "represented_count_in_1_to_rep_max": 10,
+      "first_20_not_represented_inside_the_radius": [
+       2,
+       3,
+       5,
+       6,
+       7,
+       8,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24
+      ],
+      "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+      "radius_caveat": "a value not found inside the radius is logged as not found inside the radius, not as unrepresentable"
+     },
+     {
+      "sign_map": {
+       "1": 1,
+       "e23": -1
+      },
+      "quadratic_form": {
+       "c0^2": 1,
+       "c1^2": 1
+      },
+      "scalar_valued_on_box": true,
+      "first_non_scalar_value": null,
+      "multiplicative_pairs_checked": 625,
+      "multiplicative_failures": 0,
+      "first_multiplicative_failure": null,
+      "multiplicative_on_box": true,
+      "square_root_free": true,
+      "search_radius": 120,
+      "represented_count_in_1_to_rep_max": 43,
+      "first_20_not_represented_inside_the_radius": [
+       3,
+       6,
+       7,
+       11,
+       12,
+       14,
+       15,
+       19,
+       21,
+       22,
+       23,
+       24,
+       27,
+       28,
+       30,
+       31,
+       33,
+       35,
+       38,
+       39
+      ],
+      "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+      "radius_caveat": "a value not found inside the radius is logged as not found inside the radius, not as unrepresentable"
+     }
+    ]
+   },
+   {
+    "blades": [
+     "1",
+     "e123"
+    ],
+    "dimension": 2,
+    "n_box_elements": 25,
+    "automorphism_sign_maps": 2,
+    "forms": [
+     {
+      "sign_map": {
+       "1": 1,
+       "e123": 1
+      },
+      "quadratic_form": {
+       "c0^2": 1,
+       "c1^2": -1
+      },
+      "scalar_valued_on_box": false,
+      "first_non_scalar_value": {
+       "components": [
+        -2,
+        -2
+       ],
+       "non_scalar_part": [
+        8
+       ]
+      },
+      "multiplicative_pairs_checked": 0,
+      "multiplicative_failures": 0,
+      "first_multiplicative_failure": null,
+      "multiplicative_on_box": false,
+      "square_root_free": true,
+      "search_radius": 120,
+      "represented_count_in_1_to_rep_max": 10,
+      "first_20_not_represented_inside_the_radius": [
+       2,
+       3,
+       5,
+       6,
+       7,
+       8,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24
+      ],
+      "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+      "radius_caveat": "a value not found inside the radius is logged as not found inside the radius, not as unrepresentable"
+     },
+     {
+      "sign_map": {
+       "1": 1,
+       "e123": -1
+      },
+      "quadratic_form": {
+       "c0^2": 1,
+       "c1^2": 1
+      },
+      "scalar_valued_on_box": true,
+      "first_non_scalar_value": null,
+      "multiplicative_pairs_checked": 625,
+      "multiplicative_failures": 0,
+      "first_multiplicative_failure": null,
+      "multiplicative_on_box": true,
+      "square_root_free": true,
+      "search_radius": 120,
+      "represented_count_in_1_to_rep_max": 43,
+      "first_20_not_represented_inside_the_radius": [
+       3,
+       6,
+       7,
+       11,
+       12,
+       14,
+       15,
+       19,
+       21,
+       22,
+       23,
+       24,
+       27,
+       28,
+       30,
+       31,
+       33,
+       35,
+       38,
+       39
+      ],
+      "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+      "radius_caveat": "a value not found inside the radius is logged as not found inside the radius, not as unrepresentable"
+     }
+    ]
+   },
+   {
+    "blades": [
+     "1"
+    ],
+    "dimension": 1,
+    "n_box_elements": 5,
+    "automorphism_sign_maps": 1,
+    "forms": [
+     {
+      "sign_map": {
+       "1": 1
+      },
+      "quadratic_form": {
+       "c0^2": 1
+      },
+      "scalar_valued_on_box": true,
+      "first_non_scalar_value": null,
+      "multiplicative_pairs_checked": 25,
+      "multiplicative_failures": 0,
+      "first_multiplicative_failure": null,
+      "multiplicative_on_box": true,
+      "square_root_free": true,
+      "search_radius": 120,
+      "represented_count_in_1_to_rep_max": 10,
+      "first_20_not_represented_inside_the_radius": [
+       2,
+       3,
+       5,
+       6,
+       7,
+       8,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24
+      ],
+      "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+      "radius_caveat": "a value not found inside the radius is logged as not found inside the radius, not as unrepresentable"
+     }
+    ]
+   }
+  ],
+  "quadratic_forms_that_are_scalar_valued_and_multiplicative": [
+   {
+    "chart": [
+     "1",
+     "e1"
+    ],
+    "sign_map": {
+     "1": 1,
+     "e1": -1
+    },
+    "quadratic_form": {
+     "c0^2": 1,
+     "c1^2": -1
+    },
+    "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+    "first_20_not_represented_inside_the_radius": [
+     2,
+     6,
+     10,
+     14,
+     18,
+     22,
+     26,
+     30,
+     34,
+     38,
+     42,
+     46,
+     50,
+     54,
+     58,
+     62,
+     66,
+     70,
+     74,
+     78
+    ]
+   },
+   {
+    "chart": [
+     "1",
+     "e2"
+    ],
+    "sign_map": {
+     "1": 1,
+     "e2": -1
+    },
+    "quadratic_form": {
+     "c0^2": 1,
+     "c1^2": -1
+    },
+    "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+    "first_20_not_represented_inside_the_radius": [
+     2,
+     6,
+     10,
+     14,
+     18,
+     22,
+     26,
+     30,
+     34,
+     38,
+     42,
+     46,
+     50,
+     54,
+     58,
+     62,
+     66,
+     70,
+     74,
+     78
+    ]
+   },
+   {
+    "chart": [
+     "1",
+     "e12"
+    ],
+    "sign_map": {
+     "1": 1,
+     "e12": -1
+    },
+    "quadratic_form": {
+     "c0^2": 1,
+     "c1^2": 1
+    },
+    "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+    "first_20_not_represented_inside_the_radius": [
+     3,
+     6,
+     7,
+     11,
+     12,
+     14,
+     15,
+     19,
+     21,
+     22,
+     23,
+     24,
+     27,
+     28,
+     30,
+     31,
+     33,
+     35,
+     38,
+     39
+    ]
+   },
+   {
+    "chart": [
+     "1",
+     "e3"
+    ],
+    "sign_map": {
+     "1": 1,
+     "e3": -1
+    },
+    "quadratic_form": {
+     "c0^2": 1,
+     "c1^2": -1
+    },
+    "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+    "first_20_not_represented_inside_the_radius": [
+     2,
+     6,
+     10,
+     14,
+     18,
+     22,
+     26,
+     30,
+     34,
+     38,
+     42,
+     46,
+     50,
+     54,
+     58,
+     62,
+     66,
+     70,
+     74,
+     78
+    ]
+   },
+   {
+    "chart": [
+     "1",
+     "e13"
+    ],
+    "sign_map": {
+     "1": 1,
+     "e13": -1
+    },
+    "quadratic_form": {
+     "c0^2": 1,
+     "c1^2": 1
+    },
+    "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+    "first_20_not_represented_inside_the_radius": [
+     3,
+     6,
+     7,
+     11,
+     12,
+     14,
+     15,
+     19,
+     21,
+     22,
+     23,
+     24,
+     27,
+     28,
+     30,
+     31,
+     33,
+     35,
+     38,
+     39
+    ]
+   },
+   {
+    "chart": [
+     "1",
+     "e23"
+    ],
+    "sign_map": {
+     "1": 1,
+     "e23": -1
+    },
+    "quadratic_form": {
+     "c0^2": 1,
+     "c1^2": 1
+    },
+    "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+    "first_20_not_represented_inside_the_radius": [
+     3,
+     6,
+     7,
+     11,
+     12,
+     14,
+     15,
+     19,
+     21,
+     22,
+     23,
+     24,
+     27,
+     28,
+     30,
+     31,
+     33,
+     35,
+     38,
+     39
+    ]
+   },
+   {
+    "chart": [
+     "1",
+     "e123"
+    ],
+    "sign_map": {
+     "1": 1,
+     "e123": -1
+    },
+    "quadratic_form": {
+     "c0^2": 1,
+     "c1^2": 1
+    },
+    "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+    "first_20_not_represented_inside_the_radius": [
+     3,
+     6,
+     7,
+     11,
+     12,
+     14,
+     15,
+     19,
+     21,
+     22,
+     23,
+     24,
+     27,
+     28,
+     30,
+     31,
+     33,
+     35,
+     38,
+     39
+    ]
+   },
+   {
+    "chart": [
+     "1"
+    ],
+    "sign_map": {
+     "1": 1
+    },
+    "quadratic_form": {
+     "c0^2": 1
+    },
+    "represents_every_n_in_1_to_rep_max_inside_the_radius": false,
+    "first_20_not_represented_inside_the_radius": [
+     2,
+     3,
+     5,
+     6,
+     7,
+     8,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24
+    ]
+   }
+  ],
+  "answer_question_1_forms_reading_every_n_back_with_no_square_root": [],
+  "operations": {
+   "E1_digit_spread": {
+    "chart": "all 8 blades (not commuting, not in the family)",
+    "pair_bound": 60,
+    "carries_addition": false,
+    "carries_multiplication": false,
+    "carries_both": false,
+    "carries_addition_decode_side": true,
+    "carries_multiplication_decode_side": true,
+    "carries_both_decode_side": true,
+    "addition_encode_side": {
+     "pairs": 1770,
+     "ok": 1041,
+     "fail": 729,
+     "undefined": 0,
+     "first_failures": [
+      {
+       "a": 1,
+       "b": 9,
+       "reason": "E(a) + E(b) != E(a + b)"
+      },
+      {
+       "a": 1,
+       "b": 19,
+       "reason": "E(a) + E(b) != E(a + b)"
+      },
+      {
+       "a": 1,
+       "b": 29,
+       "reason": "E(a) + E(b) != E(a + b)"
+      },
+      {
+       "a": 1,
+       "b": 39,
+       "reason": "E(a) + E(b) != E(a + b)"
+      },
+      {
+       "a": 1,
+       "b": 49,
+       "reason": "E(a) + E(b) != E(a + b)"
+      }
+     ]
+    },
+    "multiplication_encode_side": {
+     "pairs": 261,
+     "ok": 169,
+     "fail": 92,
+     "undefined": 0,
+     "first_failures": [
+      {
+       "a": 2,
+       "b": 5,
+       "reason": "E(a) E(b) != E(a b)"
+      },
+      {
+       "a": 2,
+       "b": 6,
+       "reason": "E(a) E(b) != E(a b)"
+      },
+      {
+       "a": 2,
+       "b": 7,
+       "reason": "E(a) E(b) != E(a b)"
+      },
+      {
+       "a": 2,
+       "b": 8,
+       "reason": "E(a) E(b) != E(a b)"
+      },
+      {
+       "a": 2,
+       "b": 9,
+       "reason": "E(a) E(b) != E(a b)"
+      }
+     ]
+    },
+    "addition_decode_side": {
+     "pairs": 1770,
+     "ok": 1770,
+     "fail": 0,
+     "undefined": 0,
+     "first_failures": []
+    },
+    "multiplication_decode_side": {
+     "pairs": 261,
+     "ok": 261,
+     "fail": 0,
+     "undefined": 0,
+     "first_failures": []
+    },
+    "round_trip_1_to_nmax": {
+     "exact": 200,
+     "failed": 0,
+     "undefined": 0,
+     "nmax": 200
+    }
+   },
+   "E2a_centre": {
+    "chart": "1, e123",
+    "pair_bound": 60,
+    "carries_addition": false,
+    "carries_multiplication": false,
+    "carries_both": false,
+    "carries_addition_decode_side": false,
+    "carries_multiplication_decode_side": false,
+    "carries_both_decode_side": false,
+    "addition_encode_side": {
+     "pairs": 1770,
+     "ok": 12,
+     "fail": 69,
+     "undefined": 1689,
+     "first_failures": [
+      {
+       "a": 1,
+       "b": 1,
+       "reason": "E(a) + E(b) != E(a + b)"
+      },
+      {
+       "a": 1,
+       "b": 16,
+       "reason": "E(a) + E(b) != E(a + b)"
+      },
+      {
+       "a": 1,
+       "b": 25,
+       "reason": "E(a) + E(b) != E(a + b)"
+      },
+      {
+       "a": 1,
+       "b": 40,
+       "reason": "E(a) + E(b) != E(a + b)"
+      },
+      {
+       "a": 1,
+       "b": 52,
+       "reason": "E(a) + E(b) != E(a + b)"
+      }
+     ]
+    },
+    "multiplication_encode_side": {
+     "pairs": 261,
+     "ok": 80,
+     "fail": 0,
+     "undefined": 181,
+     "first_failures": []
+    },
+    "addition_decode_side": {
+     "pairs": 1770,
+     "ok": 12,
+     "fail": 69,
+     "undefined": 1689,
+     "first_failures": [
+      {
+       "a": 1,
+       "b": 1,
+       "decoded": 4,
+       "reason": "decode(E(a) + E(b)) != a + b"
+      },
+      {
+       "a": 1,
+       "b": 16,
+       "decoded": 9,
+       "reason": "decode(E(a) + E(b)) != a + b"
+      },
+      {
+       "a": 1,
+       "b": 25,
+       "decoded": 20,
+       "reason": "decode(E(a) + E(b)) != a + b"
+      },
+      {
+       "a": 1,
+       "b": 40,
+       "decoded": 29,
+       "reason": "decode(E(a) + E(b)) != a + b"
+      },
+      {
+       "a": 1,
+       "b": 52,
+       "decoded": 41,
+       "reason": "decode(E(a) + E(b)) != a + b"
+      }
+     ]
+    },
+    "multiplication_decode_side": {
+     "pairs": 261,
+     "ok": 80,
+     "fail": 0,
+     "undefined": 181,
+     "first_failures": []
+    },
+    "round_trip_1_to_nmax": {
+     "exact": 63,
+     "failed": 0,
+     "undefined": 137,
+     "nmax": 200
+    }
+   },
+   "E2b_split": {
+    "chart": "1, e1",
+    "pair_bound": 60,
+    "carries_addition": false,
+    "carries_multiplication": false,
+    "carries_both": false,
+    "carries_addition_decode_side": false,
+    "carries_multiplication_decode_side": false,
+    "carries_both_decode_side": false,
+    "addition_encode_side": {
+     "pairs": 1770,
+     "ok": 0,
+     "fail": 0,
+     "undefined": 1770,
+     "first_failures": []
+    },
+    "multiplication_encode_side": {
+     "pairs": 261,
+     "ok": 84,
+     "fail": 0,
+     "undefined": 177,
+     "first_failures": []
+    },
+    "addition_decode_side": {
+     "pairs": 1770,
+     "ok": 0,
+     "fail": 0,
+     "undefined": 1770,
+     "first_failures": []
+    },
+    "multiplication_decode_side": {
+     "pairs": 261,
+     "ok": 84,
+     "fail": 0,
+     "undefined": 177,
+     "first_failures": []
+    },
+    "round_trip_1_to_nmax": {
+     "exact": 100,
+     "failed": 0,
+     "undefined": 100,
+     "nmax": 200
+    }
+   },
+   "E2c_four": {
+    "chart": "1, e1, e23, e123",
+    "pair_bound": 60,
+    "carries_addition": false,
+    "carries_multiplication": true,
+    "carries_both": false,
+    "carries_addition_decode_side": false,
+    "carries_multiplication_decode_side": true,
+    "carries_both_decode_side": false,
+    "addition_encode_side": {
+     "pairs": 1770,
+     "ok": 0,
+     "fail": 1770,
+     "undefined": 0,
+     "first_failures": [
+      {
+       "a": 1,
+       "b": 1,
+       "reason": "E(a) + E(b) != E(a + b)"
+      },
+      {
+       "a": 1,
+       "b": 2,
+       "reason": "E(a) + E(b) != E(a + b)"
+      },
+      {
+       "a": 1,
+       "b": 3,
+       "reason": "E(a) + E(b) != E(a + b)"
+      },
+      {
+       "a": 1,
+       "b": 4,
+       "reason": "E(a) + E(b) != E(a + b)"
+      },
+      {
+       "a": 1,
+       "b": 5,
+       "reason": "E(a) + E(b) != E(a + b)"
+      }
+     ]
+    },
+    "multiplication_encode_side": {
+     "pairs": 261,
+     "ok": 261,
+     "fail": 0,
+     "undefined": 0,
+     "first_failures": []
+    },
+    "addition_decode_side": {
+     "pairs": 1770,
+     "ok": 24,
+     "fail": 1746,
+     "undefined": 0,
+     "first_failures": [
+      {
+       "a": 1,
+       "b": 1,
+       "decoded": 4,
+       "reason": "decode(E(a) + E(b)) != a + b"
+      },
+      {
+       "a": 1,
+       "b": 2,
+       "decoded": 5,
+       "reason": "decode(E(a) + E(b)) != a + b"
+      },
+      {
+       "a": 1,
+       "b": 3,
+       "decoded": 8,
+       "reason": "decode(E(a) + E(b)) != a + b"
+      },
+      {
+       "a": 1,
+       "b": 5,
+       "decoded": 12,
+       "reason": "decode(E(a) + E(b)) != a + b"
+      },
+      {
+       "a": 1,
+       "b": 6,
+       "decoded": null,
+       "reason": "decode(E(a) + E(b)) != a + b"
+      }
+     ]
+    },
+    "multiplication_decode_side": {
+     "pairs": 261,
+     "ok": 261,
+     "fail": 0,
+     "undefined": 0,
+     "first_failures": []
+    },
+    "round_trip_1_to_nmax": {
+     "exact": 200,
+     "failed": 0,
+     "undefined": 0,
+     "nmax": 200
+    }
+   }
+  },
+  "answer_question_2_encodings_carrying_both_operations": [],
+  "answer_question_2_by_side": {
+   "decode_side_as_Q28_words_it": {
+    "carrying_both": [
+     "E1_digit_spread"
+    ],
+    "carrying_addition_only": [],
+    "carrying_multiplication_only": [
+     "E2c_four"
+    ],
+    "reading": "Q28 asks whether the sum of two shapes decodes to the sum of the two numbers and the product to the product: this is that reading, over every ordered pair inside the bound"
+   },
+   "encode_side_stricter": {
+    "carrying_both": [],
+    "reading": "E(a) + E(b) == E(a + b) and E(a) E(b) == E(a b) as elements, which is stricter than the decode-side reading because a shape can decode right without being the same shape (the digit spread's carries)"
+   }
+  },
+  "additive_forcing": {
+   "statement": "additivity with E(1) = 1 forces E(n) = n * 1, and every quadratic decode of n * 1 is n^2 times the decode of 1 (DERIVED; the probe beside it is computed)",
+   "per_encoding": [
+    {
+     "encoding": "E1_digit_spread",
+     "E_of_1_is_the_chart_one": true,
+     "E_of_n_equals_n_times_E_of_1_for_n_up_to_50": false,
+     "how_many_of_the_first_50_match": 9
+    },
+    {
+     "encoding": "E2a_centre",
+     "E_of_1_is_the_chart_one": true,
+     "E_of_n_equals_n_times_E_of_1_for_n_up_to_50": false,
+     "how_many_of_the_first_50_match": 1
+    },
+    {
+     "encoding": "E2b_split",
+     "E_of_1_is_the_chart_one": true,
+     "E_of_n_equals_n_times_E_of_1_for_n_up_to_50": false,
+     "how_many_of_the_first_50_match": 1
+    },
+    {
+     "encoding": "E2c_four",
+     "E_of_1_is_the_chart_one": true,
+     "E_of_n_equals_n_times_E_of_1_for_n_up_to_50": false,
+     "how_many_of_the_first_50_match": 1
+    }
+   ],
+   "probe_on_n_times_one": [
+    {
+     "n": 1,
+     "M": "n times 1",
+     "norm2": 1,
+     "four_norm": 1,
+     "split_norm": 1
+    },
+    {
+     "n": 2,
+     "M": "n times 1",
+     "norm2": 4,
+     "four_norm": 16,
+     "split_norm": 4
+    },
+    {
+     "n": 3,
+     "M": "n times 1",
+     "norm2": 9,
+     "four_norm": 81,
+     "split_norm": 9
+    },
+    {
+     "n": 5,
+     "M": "n times 1",
+     "norm2": 25,
+     "four_norm": 625,
+     "split_norm": 25
+    },
+    {
+     "n": 10,
+     "M": "n times 1",
+     "norm2": 100,
+     "four_norm": 10000,
+     "split_norm": 100
+    }
+   ]
+  },
+  "digit_spread_bound_dependence": {
+   "smallest_product_that_stops_decoding": {
+    "a": 10,
+    "b": 10,
+    "product": 100,
+    "decoded": 1
+   },
+   "why": "e1 e1 = 1 in Cl(3,0), so two blade-1 digits fold back into the scalar slot; the first pair that reaches it is 10 x 10 (OBSERVED)",
+   "consequence": "a pair bound below that product makes the digit spread look like it carries both operations on the decode side; it is the bound, not the encoding. Any claim here has to name its bound.",
+   "search_limit_on_the_product": 2000
+  },
+  "no_sampling": "every chart, every automorphism sign map, every element of the declared box, every ordered pair of them, and every ordered pair of integers inside the pair bound"
+ },
+ "angles": null,
+ "human_interest": null,
+ "ai_interest": "AI reading (Claude), labelled: the four-dimensional chart's two directions do the same work twice, which is why its decode reads n^2 and why halving the degree to a quadratic form costs the coverage back. A chart carrying both operations would be a ring map from the integers into eight commuting components, and the run says where that breaks inside the bound.",
+ "compressibility": {
+  "definition": "per (chart, sign map) in the order studied: '1' if the quadratic form is scalar-valued and multiplicative on the box",
+  "n": 27,
+  "phrases": 3,
+  "zlib_ratio": 0.5555555555555556
+ },
+ "nature_match": null,
+ "divergence_note": null
+}

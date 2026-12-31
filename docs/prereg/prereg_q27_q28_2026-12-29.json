@@ -1,0 +1,67 @@
+{
+  "prereg_version": "1",
+  "mode": "CONFIRM: the readings (Q27) and the charts and decodes (Q28) below are fixed before either sweep is run. Anything else the runs show is EXPLORE.",
+  "repo": "https://github.com/JinnZ2/explorative-math",
+  "repo_commit": "c0adbc3 (main, 2026-12-29)",
+  "written_before_running": true,
+  "date": "2026-12-29",
+  "co_authored": "JinnZ2, Claude",
+  "answers": "open_questions.md Q27 and Q28, both PROPOSED (not run) before this file",
+  "no_pre_registered_line_is_edited": "Q27 and Q28 keep the falsifiers already written in open_questions.md. This file only fills the slots those falsifiers require to be declared before a run: the path readings (Q27) and the algebra and the decode (Q28).",
+
+  "Q27": {
+    "question": "Does a reading of the path back from a root rank with ABC quality on the surface (u - v)^2 + 4uv = (u + v)^2, and does it hold as the bound grows?",
+    "population": "every coprime pair u > v >= 1 whose reduced c = y^2 has y <= ymax. No sampling: every point inside the bound.",
+    "bounds": {"small": "reduced y <= 100 (the bound of runs/abc_shadow_surface_seed0.json.gz)", "large": "reduced y <= 300 (Q27 asks for >= 300)"},
+    "quality": "q = log(y^2) / log(rad(x^2 * z * y^2)) of the reduced triple x^2 + z = y^2, as experiments/abc_shadow.py computes it. Floats only for the rank; no flag is decided on a float here.",
+    "readings_declared": {
+      "P0_word_length": "Stern-Brocot word length of u/v = sum of the continued-fraction run lengths, last run shortened by 1. The reading Q27 reports as not ranking (-0.019 at y <= 100); kept as the baseline.",
+      "P1_run_count": "number of positive runs in the run-length form R^a0 L^a1 R^a2 ... = continued-fraction length after the last run is shortened. The reading Q27 reports as ranking weakly (-0.232 at y <= 100).",
+      "P2_longest_run": "max(a_i) over the positive runs a_0 .. a_m of that same form.",
+      "P3a_run_square_content_per_run": "product over the positive runs of k(a_i), where k(n) = n / rad(n) is the repo's square content of an integer (experiments/abc_shadow.py).",
+      "P3b_run_square_content_of_product": "k(P) where P = product of the positive runs a_i, same k. Q27's phrase 'run lengths' square content' does not say which of P3a and P3b it means, so both are declared here and both are reported; neither is chosen after seeing the numbers.",
+      "P4_berggren_length": "length of the Hall/Berggren word in U, A, D from (3, 4, 5) to the primitive Pythagorean triple (x, sqrt z, y), defined only at the points where the reduced z is a perfect square; the rank for P4 is taken over those points alone and the count is logged."
+    },
+    "statistic": "Spearman rank correlation rho of q against each reading, ties by mid-rank, over every point in the bound (for P4, over every point that has a Berggren word).",
+    "decision_rule_declared_now": {
+      "ranks": "a reading RANKS with q only if |rho| >= 0.20 at BOTH bounds, the sign is the same at both, and |rho| at y <= 300 is at least 0.5 times |rho| at y <= 100 (it has not washed out as the bound grew).",
+      "weak": "0.10 <= |rho| < 0.20 at both bounds with the same sign: WEAK, which is not a rank.",
+      "no_rank": "|rho| < 0.10 at either bound, or the sign flips between bounds, or the magnitude at the larger bound is under half the smaller bound's: NO RANK.",
+      "note": "these cuts are set before the run and are not moved afterwards. 0.20 is above the -0.232 that Q27 already calls weak, so a reading that only matches the run count does not clear it."
+    },
+    "resolves": "Q27 is answered NO for the declared set if no reading RANKS; it is answered YES for a named reading if that reading RANKS. Either way every rho is logged, and the y <= 100 values recomputed here are reported beside the ones already in runs/abc_shadow_surface_seed0.json.gz as a cross-check of the instrument."
+  },
+
+  "Q28": {
+    "question": "Is there an algebra of the blade-spanned commuting closed family in Cl(3,0) in which ONE quadratic form reads the number back directly, with no square root, and every positive integer represented; and does any chart of that family carry addition and multiplication at the same time?",
+    "family_declared": "every subset of the eight basis blades of Cl(3,0) that contains 1, commutes pairwise, and is closed under the product up to sign: exact/clifford.py commuting_blade_sets(). Computed, not assumed; 12 charts, the largest of dimension 4.",
+    "decodes_declared": {
+      "quadratic_forms": "for each chart, every map Q_s(M) = <M s(M)>_0 where s is a sign flip of the chart's non-scalar blades that is an automorphism of the chart (s(bc) = s(b)s(c) on the chart's blades). Q_s is degree 2 in the components, so it is a quadratic form, and it involves no square root. The identity flip is included (Q(M) = <M M>_0).",
+      "scalar_valued": "Q_s counts only if M s(M) has no non-scalar part for every M in the chart; checked exactly over the declared box.",
+      "multiplicative": "Q_s counts as multiplicative only if Q_s(M N) = Q_s(M) Q_s(N) for EVERY pair M, N in the declared box, exactly, no sampling.",
+      "box": "every chart element whose components are integers in -3 .. 3 (dimension 1: 7 elements; 2: 49; 4: 2401), both for the scalar-valued check and, over all ordered pairs, for the multiplicativity check.",
+      "representation": "n is represented in a chart under Q_s if some element M of that chart with integer components has Q_s(M) = n. Searched by the per-prime product (encode_multiplicative, experiments/number_shape.py) and, for n <= rep_search_max, by exhaustive search over the chart's integer box with components bounded by the declared search radius."
+    },
+    "operations_declared": {
+      "carries_multiplication": "an encoding E carries multiplication only if E(a) E(b) == E(a b) exactly for every ordered pair a, b >= 1 with a b <= nmax inside the bound: no sampling.",
+      "carries_addition": "an encoding E carries addition only if E(a) + E(b) == E(a + b) exactly for every ordered pair a, b >= 1 with a + b <= nmax: no sampling.",
+      "decode_side": "the same two conditions are also checked on the decode side, which is what Q28 asks for: decode(E(a) + E(b)) == a + b and decode(E(a) E(b)) == a b.",
+      "encodings_tested": "E1 digit spread; E2a centre span{1, e123}; E2b split line span{1, e1}; E2c the four-dimensional chart span{1, e1, e23, e123}; and every (chart, Q_s) pair that passes scalar-valued and multiplicative above, with its per-prime encoding.",
+      "range": "n in 1 .. nmax, nmax = 2000 for the round trip and 1 .. 300 for the exhaustive pair tests (every pair in the bound, counted and logged)."
+    },
+    "predictions": {
+      "R1": "No chart of this family carries addition and multiplication at the same time. Reason to be checked, not assumed: additivity with E(1) = 1 forces E(n) = n * E(1) = n, so a degree-2 decode reads n^2 and a degree-1 decode is not multiplicative. The run is to show this exhaustively inside the bound and keep every failure.",
+      "R2": "No quadratic form of this family reads every positive integer back directly. The centre reads back exactly the n whose primes 3 mod 4 all occur to even powers; the split line misses the even n; the four-dimensional chart reads n^2 and needs the square root. Whether some other Q_s does better is what the sweep is for.",
+      "R3": "The largest blade-spanned commuting closed subalgebra stays 4-dimensional, as experiments/number_shape.py already records."
+    },
+    "resolves": "Q28's first half is answered YES only if some (chart, Q_s) is scalar-valued, multiplicative, square-root-free and represents every n in the stated range; NO otherwise, with the first missing n given. Its second half is answered YES only if some encoding carries both operations over every pair in the bound; NO otherwise, with the failures and their reasons kept."
+  },
+
+  "not_claimed": [
+    "anything outside the stated bounds",
+    "that a rank correlation over a bounded population is a statement about the whole surface",
+    "that Cl(3,0) is the right or the only algebra; Cl(3,0) is what Q28 is written about",
+    "that the box -3..3 exhausts the charts; it is a declared finite box and a failure inside it is decisive while a pass inside it is not a proof outside it"
+  ],
+  "next_starting_points_rule": "A prediction that misses is kept as written with the observed value beside it, and becomes the next starting point. No prediction is edited after the run."
+}
